@@ -8,6 +8,8 @@
 
 namespace ACFW\Tests\Unit;
 
+use Brain\Monkey\Functions;
+
 class SanitizeIconTest extends TestCase {
 
 	/**
@@ -49,5 +51,20 @@ class SanitizeIconTest extends TestCase {
 			$clean = acfw_sanitize_icon( $payload );
 			$this->assertDoesNotMatchRegularExpression( '/["\'<>=()]/', $clean, 'Leaked a dangerous character' );
 		}
+	}
+
+	public function test_dashicons_are_labelled_apart_from_font_awesome(): void {
+		$this->assertSame( 'Cart', acfw_icon_label( 'fas fa-cart' ) );
+		$this->assertSame( 'Cart (Dashicons)', acfw_icon_label( 'dashicons-cart' ) );
+		$this->assertSame( 'dashicons-cart', acfw_sanitize_icon( 'dashicons-cart' ) );
+	}
+
+	public function test_the_library_offers_dashicons_in_the_stored_form(): void {
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+		$list = acfw_icon_list();
+
+		$this->assertContains( 'fas fa-user', $list );
+		$this->assertContains( 'dashicons-cart', $list );
+		$this->assertSame( count( $list ), count( array_unique( $list ) ), 'No icon is listed twice' );
 	}
 }

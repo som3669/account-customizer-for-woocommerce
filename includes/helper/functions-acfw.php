@@ -284,8 +284,13 @@ function acfw_icon_choices() {
  * @return string
  */
 function acfw_icon_label( $class_name ) {
-	$name = preg_replace( '/^.*(fa|dashicons)-/', '', (string) $class_name );
-	return ucwords( str_replace( '-', ' ', $name ) );
+	$name  = preg_replace( '/^.*(fa|dashicons)-/', '', (string) $class_name );
+	$label = ucwords( str_replace( '-', ' ', $name ) );
+	if ( acfw_is_fa_icon( $class_name ) || '' === $label ) {
+		return $label;
+	}
+	/* translators: %s: icon name. */
+	return sprintf( __( '%s (Dashicons)', 'my-account-dashboard-builder' ), $label );
 }
 
 /**

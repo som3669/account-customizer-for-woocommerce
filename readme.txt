@@ -164,6 +164,7 @@ Yes. They are WooCommerce coupons, listed under Marketing → Coupons, limited t
 == Changelog ==
 
 = Unreleased =
+* New - Pick menu and banner icons from WordPress Dashicons as well as Font Awesome.
 
 * New - Smart tags for billing and shipping addresses, companies, today's date, time and customer ID.
 * New - Show menu items and banners to everyone except some roles, or to chosen customers.

@@ -178,7 +178,8 @@
 				if ( ! data.id ) {
 					return data.text;
 				}
-				return $( '<span class="acfw-icon-opt"><i class="' + data.id + '"></i> <span>' + data.text + '</span></span>' );
+				var cls = -1 !== data.id.indexOf( 'fa-' ) ? data.id : 'dashicons ' + data.id;
+				return $( '<span class="acfw-icon-opt"><i class="' + cls + '"></i> <span>' + data.text + '</span></span>' );
 			};
 			// Every picker searches one shared list ( printed once as
 			// acfwIconChoices ), paged 60 at a time, so none of them carries a
