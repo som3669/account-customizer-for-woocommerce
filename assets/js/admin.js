@@ -1591,6 +1591,43 @@
 			syncEditors();
 			$( this ).find( '.acfw-order-input' ).val( JSON.stringify( serialize( $( '.acfw-sortable-root' ) ) ) );
 		} );
+
+		/* ---- Switch from another plugin: copy customers in batches ---- */
+		( function () {
+			var $box = $( '.acfw-migrate-progress' );
+			if ( ! $box.length || ! window.ajaxurl ) {
+				return;
+			}
+			var $text = $box.find( '.acfw-migrate-progress-text' );
+			var $bar = $box.find( 'progress' );
+			function say( template, a, b ) {
+				return String( template ).replace( '%1$s', a ).replace( '%2$s', b ).replace( '%s', a );
+			}
+			function failed() {
+				$text.text( $box.data( 'failed' ) );
+			}
+			function step() {
+				$.post( window.ajaxurl, { action: 'acfw_migrate_customers', nonce: $box.data( 'nonce' ) } )
+					.done( function ( res ) {
+						if ( ! res || ! res.success ) {
+							failed();
+							return;
+						}
+						var d = res.data;
+						$bar.val( d.total ? Math.min( 100, Math.round( ( d.processed / d.total ) * 100 ) ) : 100 );
+						if ( d.done ) {
+							$bar.val( 100 );
+							$text.text( say( $box.data( 'done' ), d.copied ) );
+							$box.addClass( 'is-done' );
+							return;
+						}
+						$text.text( say( $box.data( 'running' ), d.processed, d.total ) );
+						step();
+					} )
+					.fail( failed );
+			}
+			step();
+		}() );
 	} );
 
 } )( jQuery );

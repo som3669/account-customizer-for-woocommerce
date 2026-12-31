@@ -5416,3 +5416,126 @@ body.acfw-guide-open {
     animation: none;
   }
 }
+/* ---- Settings → Import / Export: switch from another plugin ---- */
+.acfw-migrate-sources {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acfw-migrate-sources li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--acfw-border);
+}
+
+.acfw-migrate-sources li.is-current .acfw-migrate-source-name {
+  font-weight: 700;
+}
+
+.acfw-migrate-sources .button {
+  margin-left: auto;
+}
+
+.acfw-migrate-box {
+  margin: 12px 0;
+  padding: 8px 14px;
+  border: 1px solid var(--acfw-border);
+  border-left: 4px solid var(--acfw-accent);
+  border-radius: 4px;
+  background: var(--acfw-tint);
+}
+
+.acfw-migrate-box p {
+  margin: 6px 0;
+}
+
+.acfw-migrate-box.is-done {
+  border-left-color: #1a7a4b;
+}
+
+.acfw-migrate-box progress {
+  width: 100%;
+  max-width: 420px;
+  margin: 4px 0 8px;
+}
+
+.acfw-migrate-preview {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--acfw-border);
+}
+
+.acfw-migrate-preview h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.acfw-migrate-preview h4 {
+  margin: 18px 0 6px;
+  font-size: 13px;
+}
+
+.acfw-migrate-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acfw-migrate-menu li {
+  margin: 4px 0;
+}
+
+.acfw-migrate-menu .acfw-migrate-menu {
+  margin: 4px 0 4px 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--acfw-border);
+}
+
+.acfw-migrate-item {
+  font-weight: 500;
+}
+
+.acfw-migrate-list {
+  margin: 0 0 0 18px;
+  list-style: disc;
+}
+
+.acfw-migrate-list li {
+  margin: 2px 0;
+}
+
+.acfw-migrate-notes li {
+  color: var(--acfw-muted);
+}
+
+.acfw-migrate-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.acfw-migrate-form {
+  margin-top: 18px;
+}
+
+.acfw-migrate-form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.acfw-migrate-form legend {
+  margin-bottom: 6px;
+  font-weight: 600;
+}

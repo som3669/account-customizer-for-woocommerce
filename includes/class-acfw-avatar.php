@@ -23,6 +23,21 @@ if ( ! class_exists( 'ACFW_Avatar' ) ) {
 		const META = 'acfw_avatar_id';
 
 		/**
+		 * User meta key: a picture brought over from another plugin, as that
+		 * plugin's attachment ID. Ours to show, never ours to delete.
+		 *
+		 * @var string
+		 */
+		const REF = 'acfw_avatar_ref';
+
+		/**
+		 * User meta key: a picture brought over from another plugin, as a URL.
+		 *
+		 * @var string
+		 */
+		const SRC = 'acfw_avatar_src';
+
+		/**
 		 * AJAX nonce action.
 		 *
 		 * @var string
@@ -81,11 +96,22 @@ if ( ! class_exists( 'ACFW_Avatar' ) ) {
 		 */
 		public static function url( $user_id, $size = 'thumbnail' ) {
 			$id = (int) get_user_meta( $user_id, self::META, true );
-			if ( ! $id ) {
-				return '';
+			$id = $id ? $id : (int) get_user_meta( $user_id, self::REF, true );
+			if ( $id ) {
+				$url = wp_get_attachment_image_url( $id, $size );
+				return $url ? $url : '';
 			}
-			$url = wp_get_attachment_image_url( $id, $size );
-			return $url ? $url : '';
+			return (string) get_user_meta( $user_id, self::SRC, true );
+		}
+
+		/**
+		 * Forget a picture brought over from another plugin ( its file stays theirs ).
+		 *
+		 * @param int $user_id User ID.
+		 */
+		protected static function forget_borrowed( $user_id ) {
+			delete_user_meta( $user_id, self::REF );
+			delete_user_meta( $user_id, self::SRC );
 		}
 
 		/**
@@ -201,6 +227,7 @@ if ( ! class_exists( 'ACFW_Avatar' ) ) {
 
 			$this->delete_stored_attachment( $user_id );
 			update_user_meta( $user_id, self::META, (int) $attachment_id );
+			self::forget_borrowed( $user_id );
 
 			$size = absint( get_option( 'acfw_avatar_size', 72 ) );
 			wp_send_json_success(
@@ -224,6 +251,7 @@ if ( ! class_exists( 'ACFW_Avatar' ) ) {
 			$user_id = get_current_user_id();
 			$this->delete_stored_attachment( $user_id );
 			delete_user_meta( $user_id, self::META );
+			self::forget_borrowed( $user_id );
 
 			wp_send_json_success(
 				array(
@@ -327,6 +355,10 @@ if ( ! class_exists( 'ACFW_Avatar' ) ) {
 			if ( $user && get_user_meta( $user->ID, self::META, true ) ) {
 				$this->delete_stored_attachment( $user->ID );
 				delete_user_meta( $user->ID, self::META );
+				$removed = true;
+			}
+			if ( $user && ( get_user_meta( $user->ID, self::REF, true ) || get_user_meta( $user->ID, self::SRC, true ) ) ) {
+				self::forget_borrowed( $user->ID );
 				$removed = true;
 			}
 			return array(

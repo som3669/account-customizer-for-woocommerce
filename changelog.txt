@@ -10,6 +10,7 @@ Unreleased
 * New - Customers can crop their profile picture or take one with their camera.
 * New - Show a saved Elementor template as the content of any account page.
 * New - Block email domains, confirm new sign-ups by email, and add reCAPTCHA or Turnstile.
+* New - Switch from six other My Account plugins, bringing menu, design and customer data.
 
 2026-10-15 - version 1.0.3
 * Fix - Works cleanly alongside Advanced Coupons ( its menu no longer shows "undefined" ).

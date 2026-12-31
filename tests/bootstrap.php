@@ -30,3 +30,8 @@ require_once ACFW_DIR . 'includes/class-acfw-banners.php';
 require_once ACFW_DIR . 'includes/class-acfw-design.php';
 require_once ACFW_DIR . 'includes/class-acfw-registration.php';
 require_once ACFW_DIR . 'includes/admin/class-acfw-import-export.php';
+require_once ACFW_DIR . 'includes/class-acfw-migrate.php';
+require_once ACFW_DIR . 'includes/migrate/abstract-acfw-migrate-source.php';
+foreach ( glob( ACFW_DIR . 'includes/migrate/class-acfw-migrate-*.php' ) as $acfw_reader ) {
+	require_once $acfw_reader;
+}

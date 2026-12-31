@@ -89,6 +89,7 @@ Render the customised menu outside the account page with the `[acfw_account_menu
 * A **How to use** guide in the admin header: every feature in a few steps, with a button to the screen where it is done. It opens on the section for the tab you are on and can be searched.
 * Optional AJAX navigation between endpoints.
 * **Import / Export** the whole configuration as JSON, and a full reset tool.
+* **Switch from another plugin**: bring the menu, design, settings and customers' profile pictures over from six other My Account plugins, with a preview first and an Undo.
 * Translation-ready, with string registration for **WPML** and **Polylang**.
 * Account pages from **WooCommerce Subscriptions**, **Memberships**, **Bookings**, points, wallet and ticket plugins show in the menu with fitting icons; **YITH** and **TI WooCommerce Wishlist** get a Wishlist page inside My Account.
 * Declares **HPOS** (custom order tables) and cart/checkout blocks compatibility.
@@ -161,6 +162,10 @@ Yes. They are WooCommerce coupons, listed under Marketing → Coupons, limited t
 
 Yes, in **Settings → Sign-up & login**: block email domains, ask people who sign up on the My Account page to confirm their email address before they can log in, and add Google reCAPTCHA or Cloudflare Turnstile to the My Account log-in, sign-up and lost password forms. All three are off until you set them up, and existing accounts are never asked to confirm.
 
+= I use another My Account plugin. Can I switch without starting over? =
+
+Yes, from **Settings → Import / Export → Switch from another plugin**. It reads the set-up these plugins saved, even after they are switched off or deleted: Customize My Account for WooCommerce ( SysBasics ), Customize My Account for WooCommerce ( Coder IT Solution ), Customize My Account Page ( ThemeGrill, free and paid ), Advanced Accounts for WooCommerce, My Account Menu Builder for WooCommerce and Gou Manage My Account Menu. You see what comes over and what does not before you import. The other plugin's data is only read, never changed, and Undo puts your earlier set-up back.
+
 == External services ==
 
 The plugin connects to an outside service only when you switch one on.
@@ -191,6 +196,7 @@ The plugin connects to an outside service only when you switch one on.
 * New - Customers can crop their profile picture or take one with their camera.
 * New - Show a saved Elementor template as the content of any account page.
 * New - Block email domains, confirm new sign-ups by email, and add reCAPTCHA or Turnstile.
+* New - Switch from six other My Account plugins, bringing menu, design and customer data.
 
 = 1.0.3 =
 

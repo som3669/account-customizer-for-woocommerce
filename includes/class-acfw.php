@@ -75,6 +75,7 @@ if ( ! class_exists( 'ACFW' ) ) {
 			require_once ACFW_DIR . 'includes/class-acfw-profiles.php';
 			require_once ACFW_DIR . 'includes/class-acfw-compat.php';
 			require_once ACFW_DIR . 'includes/class-acfw-registration.php';
+			require_once ACFW_DIR . 'includes/class-acfw-migrate.php';
 			require_once ACFW_DIR . 'includes/customize/class-acfw-customizer.php';
 
 			$this->items = new ACFW_Items();
@@ -94,6 +95,7 @@ if ( ! class_exists( 'ACFW' ) ) {
 			new ACFW_Profiles();
 			new ACFW_Compat();
 			new ACFW_Registration();
+			new ACFW_Migrate();
 			new ACFW_View_As();
 
 			if ( is_admin() ) {

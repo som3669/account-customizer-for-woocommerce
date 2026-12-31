@@ -201,6 +201,19 @@ if ( ! class_exists( 'ACFW_Guide' ) ) {
 					),
 					'link'  => array( self::tab_url( 'general' ), __( 'Open Settings', 'my-account-dashboard-builder' ) ),
 				),
+				'switch'   => array(
+					'title' => __( 'Switch from another plugin', 'my-account-dashboard-builder' ),
+					'icon'  => 'migrate',
+					'tabs'  => array(),
+					'intro' => __( 'Bring over what another My Account plugin set up, even after it was switched off or deleted.', 'my-account-dashboard-builder' ),
+					'steps' => array(
+						__( 'Open <strong>Settings → Import / Export</strong>. Plugins whose set-up was found are listed at the top.', 'my-account-dashboard-builder' ),
+						__( '<strong>See what comes over</strong> shows the menu, design, settings, customer fields and customers it brings, and what has no match here.', 'my-account-dashboard-builder' ),
+						__( 'Tick the parts and <strong>Import</strong>. Your set-up is saved first; customers’ pictures and answers are copied while the page stays open.', 'my-account-dashboard-builder' ),
+						__( 'Check it with <strong>View as a customer</strong>, then switch the other plugin off. <strong>Undo import</strong> puts your earlier set-up back.', 'my-account-dashboard-builder' ),
+					),
+					'link'  => array( self::tab_url( 'general', 'tools' ), __( 'Open Import / Export', 'my-account-dashboard-builder' ) ),
+				),
 				'tags'     => array(
 					'title' => __( 'Smart tags', 'my-account-dashboard-builder' ),
 					'icon'  => 'tag',

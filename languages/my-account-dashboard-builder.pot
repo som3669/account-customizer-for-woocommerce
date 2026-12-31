@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T07:03:25+00:00\n"
+"POT-Creation-Date: 2026-12-31T14:09:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-account-dashboard-builder\n"
@@ -156,6 +156,8 @@ msgstr ""
 
 #: includes/admin/class-acfw-admin.php:109
 #: includes/admin/class-acfw-admin.php:582
+#: includes/admin/tabs/class-acfw-tab-tools.php:236
+#: includes/admin/tabs/class-acfw-tab-tools.php:279
 msgid "Settings"
 msgstr ""
 
@@ -345,6 +347,8 @@ msgid "Menu Items"
 msgstr ""
 
 #: includes/admin/class-acfw-admin.php:577
+#: includes/admin/tabs/class-acfw-tab-tools.php:235
+#: includes/admin/tabs/class-acfw-tab-tools.php:270
 msgid "Design"
 msgstr ""
 
@@ -374,7 +378,7 @@ msgid "Insights"
 msgstr ""
 
 #: includes/admin/class-acfw-admin.php:609
-#: includes/admin/class-acfw-guide.php:253
+#: includes/admin/class-acfw-guide.php:266
 msgid "How to use"
 msgstr ""
 
@@ -584,6 +588,8 @@ msgstr ""
 
 #: includes/admin/class-acfw-guide.php:124
 #: includes/admin/tabs/class-acfw-tab-fields.php:57
+#: includes/admin/tabs/class-acfw-tab-tools.php:237
+#: includes/admin/tabs/class-acfw-tab-tools.php:288
 #: includes/class-acfw-fields.php:279
 #: includes/class-acfw-fields.php:392
 #: includes/class-acfw-fields.php:406
@@ -742,46 +748,75 @@ msgid "Open Settings"
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:205
-msgid "Smart tags"
+#: includes/admin/tabs/class-acfw-tab-tools.php:151
+msgid "Switch from another plugin"
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:208
-msgid "Placeholders filled in for each customer: in page content, banners, the dashboard heading and badges."
+msgid "Bring over what another My Account plugin set up, even after it was switched off or deleted."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:210
-msgid "Names: <code>{first_name}</code>, <code>{last_name}</code>, <code>{display_name}</code>, <code>{username}</code>, <code>{user_email}</code>."
+msgid "Open <strong>Settings → Import / Export</strong>. Plugins whose set-up was found are listed at the top."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:211
-msgid "Numbers: <code>{order_count}</code>, <code>{download_count}</code>, <code>{total_spent}</code>, <code>{cart_count}</code>, <code>{points_balance}</code>."
+msgid "<strong>See what comes over</strong> shows the menu, design, settings, customer fields and customers it brings, and what has no match here."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:212
-msgid "More: <code>{member_since}</code>, <code>{last_login}</code>, <code>{billing_address}</code>, <code>{shipping_address}</code>, <code>{current_date}</code>, <code>{shop_url}</code>, and <code>{field_…}</code> for your customer fields."
+msgid "Tick the parts and <strong>Import</strong>. Your set-up is saved first; customers’ pictures and answers are copied while the page stays open."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:213
+msgid "Check it with <strong>View as a customer</strong>, then switch the other plugin off. <strong>Undo import</strong> puts your earlier set-up back."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:215
+msgid "Open Import / Export"
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:218
+msgid "Smart tags"
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:221
+msgid "Placeholders filled in for each customer: in page content, banners, the dashboard heading and badges."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:223
+msgid "Names: <code>{first_name}</code>, <code>{last_name}</code>, <code>{display_name}</code>, <code>{username}</code>, <code>{user_email}</code>."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:224
+msgid "Numbers: <code>{order_count}</code>, <code>{download_count}</code>, <code>{total_spent}</code>, <code>{cart_count}</code>, <code>{points_balance}</code>."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:225
+msgid "More: <code>{member_since}</code>, <code>{last_login}</code>, <code>{billing_address}</code>, <code>{shipping_address}</code>, <code>{current_date}</code>, <code>{shop_url}</code>, and <code>{field_…}</code> for your customer fields."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:226
 msgid "In the Classic editor, the <strong>Add smart tags</strong> button beside Add Media inserts them."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:254
+#: includes/admin/class-acfw-guide.php:267
 msgid "Every feature in a few steps, with a link to where it is done."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:256
+#: includes/admin/class-acfw-guide.php:269
 msgid "Close the guide"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:260
+#: includes/admin/class-acfw-guide.php:273
 msgid "Search the guide, e.g. coupon"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:260
+#: includes/admin/class-acfw-guide.php:273
 msgid "Search the guide"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:285
+#: includes/admin/class-acfw-guide.php:298
 msgid "Nothing in the guide matches that. Try another word."
 msgstr ""
 
@@ -868,6 +903,7 @@ msgstr ""
 #: includes/admin/tabs/class-acfw-tab-banners.php:213
 #: includes/admin/tabs/class-acfw-tab-items.php:724
 #: includes/admin/tabs/class-acfw-tab-items.php:1025
+#: includes/admin/tabs/class-acfw-tab-tools.php:352
 msgid "Link"
 msgstr ""
 
@@ -1572,6 +1608,7 @@ msgstr ""
 #: includes/admin/tabs/class-acfw-tab-items.php:516
 #: includes/admin/tabs/class-acfw-tab-items.php:727
 #: includes/admin/tabs/class-acfw-tab-items.php:1028
+#: includes/admin/tabs/class-acfw-tab-tools.php:354
 msgid "Separator"
 msgstr ""
 
@@ -1655,6 +1692,7 @@ msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-items.php:723
 #: includes/admin/tabs/class-acfw-tab-items.php:1024
+#: includes/admin/tabs/class-acfw-tab-tools.php:351
 msgid "Group"
 msgstr ""
 
@@ -1672,6 +1710,7 @@ msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-items.php:726
 #: includes/admin/tabs/class-acfw-tab-items.php:1027
+#: includes/admin/tabs/class-acfw-tab-tools.php:353
 #: includes/class-acfw-design.php:316
 #: includes/helper/functions-acfw.php:1492
 msgid "Heading"
@@ -2282,6 +2321,7 @@ msgid "CAPTCHA"
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-settings.php:507
+#: includes/admin/tabs/class-acfw-tab-tools.php:418
 msgid "Off"
 msgstr ""
 
@@ -2301,40 +2341,245 @@ msgstr ""
 msgid "Shown on the My Account forms ( not wp-login.php ) once both keys are filled in. Each answer, with the visitor's IP address, is sent to Google or Cloudflare to check it: mention this in your privacy policy. The secret key is never exported."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:54
+#: includes/admin/tabs/class-acfw-tab-tools.php:61
 msgid "Configuration imported."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:69
+#. translators: %s: plugin name.
+#: includes/admin/tabs/class-acfw-tab-tools.php:77
+#: includes/admin/tabs/class-acfw-tab-tools.php:470
+#, php-format
+msgid "Imported from %s."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:88
+msgid "Import undone: your earlier set-up is back."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:103
 msgid "Export"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:70
+#: includes/admin/tabs/class-acfw-tab-tools.php:104
 msgid "Download all endpoints, design settings and banners as a JSON file."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:77
+#: includes/admin/tabs/class-acfw-tab-tools.php:111
 msgid "Export configuration"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:84
+#: includes/admin/tabs/class-acfw-tab-tools.php:118
+#: includes/admin/tabs/class-acfw-tab-tools.php:332
 msgid "Import"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:85
+#: includes/admin/tabs/class-acfw-tab-tools.php:119
 msgid "Upload a JSON file, or paste its contents. This overwrites your current configuration."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:90
+#: includes/admin/tabs/class-acfw-tab-tools.php:124
 msgid "JSON file"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:94
+#: includes/admin/tabs/class-acfw-tab-tools.php:128
 msgid "Or paste JSON"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-tools.php:98
+#: includes/admin/tabs/class-acfw-tab-tools.php:132
 msgid "Import configuration"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:152
+msgid "Bring over the menu, design, settings and customers’ profile pictures another My Account plugin set up. Its own data is only read, never changed, so you can switch back."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/admin/tabs/class-acfw-tab-tools.php:167
+#, php-format
+msgid "Last import: %s."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:169
+msgid "Undo puts back the menu, design and settings you had before the first import, and takes away the pictures and answers it copied to customers. Changes made since then are lost."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:175
+msgid "Put back your set-up from before the import?"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:175
+msgid "Undo import"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:185
+msgid "Active"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:185
+#: includes/admin/tabs/class-acfw-tab-tools.php:369
+#: includes/class-acfw-view-as.php:459
+msgid "Switched off"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:186
+msgid "See what comes over"
+msgstr ""
+
+#. translators: %s: plugin names, comma separated.
+#: includes/admin/tabs/class-acfw-tab-tools.php:196
+#, php-format
+msgid "No set-up from a plugin we can read was found. We read: %s."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:234
+#: includes/admin/tabs/class-acfw-tab-tools.php:254
+#: includes/class-acfw-design.php:468
+#: includes/class-acfw-view-as.php:472
+msgid "Menu"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:238
+msgid "Customers’ pictures and answers"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/admin/tabs/class-acfw-tab-tools.php:246
+#, php-format
+msgid "What comes over from %s"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:250
+msgid "It is still active. Switch it off after the import: two menu builders change the same menu."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:257
+msgid "Account pages their menu left out come over switched off."
+msgstr ""
+
+#. translators: 1: old page address part, 2: new one.
+#: includes/admin/tabs/class-acfw-tab-tools.php:264
+#, php-format
+msgid "Page address “%1$s” becomes “%2$s”, as it was there."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:297
+msgid "Customers"
+msgstr ""
+
+#. translators: %s: number of customers.
+#: includes/admin/tabs/class-acfw-tab-tools.php:301
+#, php-format
+msgid "Profile picture of %s customer"
+msgid_plural "Profile pictures of %s customers"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of customers.
+#: includes/admin/tabs/class-acfw-tab-tools.php:305
+#, php-format
+msgid "Field answers of %s customer"
+msgid_plural "Field answers of %s customers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:308
+msgid "A customer who already has a picture or an answer here keeps theirs."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:312
+msgid "Does not come over"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:326
+msgid "Bring over"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:331
+msgid "The menu replaces yours, and design and settings overwrite the same options. Your set-up is saved first, so Undo can put it back."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:332
+msgid "Import now? Your current set-up is saved first, so you can undo it."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:335
+msgid "There is nothing from this plugin to bring over."
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/admin/tabs/class-acfw-tab-tools.php:379
+#, php-format
+msgid "Not for: %s"
+msgstr ""
+
+#. translators: %s: role names.
+#: includes/admin/tabs/class-acfw-tab-tools.php:379
+#, php-format
+msgid "Only: %s"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:382
+msgid "Chosen customers"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:385
+msgid "Has content"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:418
+msgid "On"
+msgstr ""
+
+#. translators: %s: page name.
+#: includes/admin/tabs/class-acfw-tab-tools.php:445
+#, php-format
+msgid "My Account opens on: %s"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:448
+msgid "Pages open without a full reload: on"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:448
+msgid "Pages open without a full reload: off"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:451
+msgid "Dashboard notice text"
+msgstr ""
+
+#. translators: 1: menu items, 2: design options, 3: settings, 4: customer fields.
+#: includes/admin/tabs/class-acfw-tab-tools.php:475
+#, php-format
+msgid "Menu items: %1$d. Design options: %2$d. Settings: %3$d. Customer fields: %4$d."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:479
+msgid "Not brought over:"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:486
+msgid "Next: open My Account with “View as a customer” to check it, then switch the other plugin off."
+msgstr ""
+
+#. translators: 1: customers checked so far, 2: customers in all.
+#: includes/admin/tabs/class-acfw-tab-tools.php:499
+#, php-format
+msgid "Customers checked: %1$s of %2$s…"
+msgstr ""
+
+#. translators: %s: number of customers.
+#: includes/admin/tabs/class-acfw-tab-tools.php:501
+#, php-format
+msgid "Done. Customers given a picture or answers: %s."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:502
+msgid "The copy stopped. Reload this page to carry on."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-tools.php:503
+msgid "Copying customers’ profile pictures and answers…"
 msgstr ""
 
 #: includes/class-acfw-addresses.php:116
@@ -2423,51 +2668,52 @@ msgstr ""
 msgid "Choose an address to fill in…"
 msgstr ""
 
-#: includes/class-acfw-avatar.php:148
-#: includes/class-acfw-avatar.php:220
+#: includes/class-acfw-avatar.php:174
+#: includes/class-acfw-avatar.php:247
 #: includes/class-acfw-commerce.php:263
 #: includes/class-acfw-commerce.php:298
+#: includes/class-acfw-migrate.php:772
 #: includes/class-acfw-registration.php:395
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-acfw-avatar.php:153
+#: includes/class-acfw-avatar.php:179
 msgid "No file was uploaded."
 msgstr ""
 
 #. translators: %s: maximum size, e.g. "2 MB".
-#: includes/class-acfw-avatar.php:163
+#: includes/class-acfw-avatar.php:189
 #, php-format
 msgid "The image is too large. Maximum size is %s."
 msgstr ""
 
-#: includes/class-acfw-avatar.php:171
+#: includes/class-acfw-avatar.php:197
 msgid "Please upload a JPG, PNG, GIF or WebP image."
 msgstr ""
 
-#: includes/class-acfw-avatar.php:177
+#: includes/class-acfw-avatar.php:203
 msgid "The file is not a valid image."
 msgstr ""
 
-#: includes/class-acfw-avatar.php:209
+#: includes/class-acfw-avatar.php:236
 msgid "Profile picture updated."
 msgstr ""
 
-#: includes/class-acfw-avatar.php:231
+#: includes/class-acfw-avatar.php:259
 msgid "Profile picture removed."
 msgstr ""
 
-#: includes/class-acfw-avatar.php:267
-#: includes/class-acfw-avatar.php:312
+#: includes/class-acfw-avatar.php:295
+#: includes/class-acfw-avatar.php:340
 msgid "My Account Dashboard Builder avatar"
 msgstr ""
 
-#: includes/class-acfw-avatar.php:287
+#: includes/class-acfw-avatar.php:315
 #: includes/frontend/class-acfw-frontend.php:349
 msgid "Profile picture"
 msgstr ""
 
-#: includes/class-acfw-avatar.php:291
+#: includes/class-acfw-avatar.php:319
 msgid "Uploaded profile picture"
 msgstr ""
 
@@ -3152,11 +3398,6 @@ msgstr ""
 msgid "Look"
 msgstr ""
 
-#: includes/class-acfw-design.php:468
-#: includes/class-acfw-view-as.php:472
-msgid "Menu"
-msgstr ""
-
 #: includes/class-acfw-design.php:472
 msgid "Profile card"
 msgstr ""
@@ -3240,6 +3481,22 @@ msgstr ""
 
 #: includes/class-acfw-items.php:149
 msgid "Log out"
+msgstr ""
+
+#: includes/class-acfw-migrate.php:207
+msgid "No set-up from that plugin was found."
+msgstr ""
+
+#: includes/class-acfw-migrate.php:211
+msgid "Choose at least one part to bring over."
+msgstr ""
+
+#: includes/class-acfw-migrate.php:658
+msgid "There is no import to undo."
+msgstr ""
+
+#: includes/class-acfw-migrate.php:756
+msgid "Hello, {first_name}!"
 msgstr ""
 
 #: includes/class-acfw-nav-menu.php:65
@@ -3733,10 +3990,6 @@ msgstr ""
 msgid "Read-only: nothing changes for the customer."
 msgstr ""
 
-#: includes/class-acfw-view-as.php:459
-msgid "Switched off"
-msgstr ""
-
 #: includes/class-acfw-view-as.php:461
 msgid "Its feature is switched off in Settings"
 msgstr ""
@@ -4210,6 +4463,112 @@ msgstr ""
 #: includes/helper/functions-acfw.php:2515
 #, php-format
 msgid "%s: enter a valid value."
+msgstr ""
+
+#. translators: %s: smart tags such as {page_url}, comma separated.
+#: includes/migrate/abstract-acfw-migrate-source.php:338
+#, php-format
+msgid "These smart tags have no match here and stay as typed: %s."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-advanced-accounts.php:48
+msgid "Advanced Accounts for WooCommerce ( YoOhw Studio )"
+msgstr ""
+
+#. translators: %d: number of tabs.
+#: includes/migrate/class-acfw-migrate-advanced-accounts.php:159
+#, php-format
+msgid "%d content tab from their Premium edition cannot be read and is left out."
+msgid_plural "%d content tabs from their Premium edition cannot be read and are left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/migrate/class-acfw-migrate-advanced-accounts.php:162
+msgid "Icons sit before the label here; showing them after it has no match."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-coderit.php:35
+msgid "Customize My Account for WooCommerce ( Coder IT Solution )"
+msgstr ""
+
+#. translators: %d: number of tabs.
+#: includes/migrate/class-acfw-migrate-coderit.php:179
+#, php-format
+msgid "%d tab was switched on but hidden by their free version, so it comes over switched off."
+msgid_plural "%d tabs were switched on but hidden by their free version, so they come over switched off."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/migrate/class-acfw-migrate-coderit.php:182
+msgid "Tabs built with Elementor or Bricks keep only their text content: rebuild their layout by hand."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-coderit.php:185
+msgid "The custom login page design has no match here."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-coderit.php:188
+msgid "The promo banner does not come over: add it again under Banners."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-coderit.php:192
+msgid "Two-step login, magic links, passkeys and session limits have no match here."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-gou.php:34
+msgid "Gou Manage My Account Menu – User Roles"
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-gou.php:178
+msgid "Their menu was switched off on this site, so customers saw WooCommerce’s own menu."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-gou.php:181
+msgid "Items nested more than one level deep move up into their top group."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-gou.php:184
+msgid "Pages built with Elementor keep only their text content: rebuild their layout by hand."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-menu-builder.php:33
+msgid "My Account Menu Builder for WooCommerce"
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-menu-builder.php:145
+msgid "Descriptions under menu labels have no match here."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-sysbasics.php:48
+msgid "Customize My Account for WooCommerce ( SysBasics )"
+msgstr ""
+
+#. translators: %d: number of pages.
+#: includes/migrate/class-acfw-migrate-sysbasics.php:244
+#, php-format
+msgid "%d custom page is saved but only shows with their Pro version, so it comes over switched off."
+msgid_plural "%d custom pages are saved but only show with their Pro version, so they come over switched off."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/migrate/class-acfw-migrate-sysbasics.php:247
+msgid "Hiding an item from chosen customers has no match here: those items show to everyone."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-sysbasics.php:269
+msgid "The guest dashboard for visitors who are not logged in has no match here."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-sysbasics.php:272
+msgid "Google and Facebook login have no match here, and their keys are not copied."
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-themegrill.php:53
+msgid "Customize My Account Page ( ThemeGrill )"
+msgstr ""
+
+#: includes/migrate/class-acfw-migrate-themegrill.php:144
+msgid "Log out was a button in the profile block. Here it stays in the menu."
 msgstr ""
 
 #: my-account-dashboard-builder.php:40
