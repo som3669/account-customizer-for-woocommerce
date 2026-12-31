@@ -163,6 +163,11 @@ Yes. They are WooCommerce coupons, listed under Marketing → Coupons, limited t
 
 == Changelog ==
 
+= Unreleased =
+
+* New - Smart tags for billing and shipping addresses, companies, today's date, time and customer ID.
+* New - Show menu items and banners to everyone except some roles, or to chosen customers.
+
 = 1.0.3 =
 
 * Fix - Works cleanly alongside Advanced Coupons ( its menu no longer shows "undefined" ).

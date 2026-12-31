@@ -289,7 +289,8 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 									? 'override'
 									: ( isset( $data['content_position'] ) ? sanitize_key( $data['content_position'] ) : 'before' ),
 								'usr_roles'         => $roles,
-								'visibility'        => empty( $roles ) ? 'all' : 'roles',
+								'visibility'        => acfw_roles_visibility( $roles, isset( $data['roles_mode'] ) ? sanitize_key( $data['roles_mode'] ) : 'only' ),
+								'vis_users'         => acfw_parse_id_list( $data['vis_users'] ?? array() ),
 								'url'               => isset( $data['url'] ) ? esc_url_raw( $data['url'] ) : '',
 								'page_id'           => isset( $data['page_id'] ) ? absint( $data['page_id'] ) : 0,
 								'target_blank'      => ! empty( $data['target_blank'] ),
@@ -769,7 +770,14 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 				foreach ( (array) $item['usr_roles'] as $role ) {
 					$roles[] = isset( $names[ $role ] ) ? translate_user_role( $names[ $role ] ) : $role;
 				}
-				$parts[] = implode( ', ', $roles );
+				/* translators: %s: roles an item is hidden from. */
+				$parts[] = 'except' === ( $item['visibility'] ?? '' ) ? sprintf( __( 'Not %s', 'my-account-dashboard-builder' ), implode( ', ', $roles ) ) : implode( ', ', $roles );
+			}
+
+			$users = count( acfw_rule_user_ids( $item ) );
+			if ( $users ) {
+				/* translators: %d: number of customers. */
+				$parts[] = sprintf( _n( '%d customer', '%d customers', $users, 'my-account-dashboard-builder' ), $users );
 			}
 
 			$orders = absint( $item['vis_min_orders'] ?? 0 );
@@ -911,6 +919,7 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 		 */
 		protected function rule_count( $item ) {
 			$count  = ! empty( $item['usr_roles'] ) ? 1 : 0;
+			$count += acfw_rule_user_ids( $item ) ? 1 : 0;
 			$count += ( ! empty( $item['vis_from'] ) || ! empty( $item['vis_to'] ) ) ? 1 : 0;
 			$count += acfw_rule_product_ids( $item ) ? 1 : 0;
 			$count += ! empty( $item['vis_min_orders'] ) ? 1 : 0;
@@ -1214,12 +1223,15 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 
 					<div class="acfw-field">
 						<label for="<?php echo esc_attr( $uid . '-roles' ); ?>"><?php esc_html_e( 'User roles', 'my-account-dashboard-builder' ); ?></label>
+						<?php $this->roles_mode_select( $name . '[roles_mode]', $item['visibility'] ?? 'all', $uid ); ?>
 						<select id="<?php echo esc_attr( $uid . '-roles' ); ?>" name="<?php echo esc_attr( $name ); ?>[usr_roles][]" multiple size="4" class="acfw-roles-select acfw-rule-input" data-placeholder="<?php esc_attr_e( 'Everyone', 'my-account-dashboard-builder' ); ?>">
 							<?php foreach ( $roles as $role_key => $role_label ) : ?>
 								<option value="<?php echo esc_attr( $role_key ); ?>" <?php selected( in_array( $role_key, $sel_roles, true ) ); ?>><?php echo esc_html( translate_user_role( $role_label ) ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					</div>
+
+					<?php $this->customer_rule_field( $name . '[vis_users]', $item, $uid ); ?>
 
 					<div class="acfw-field">
 						<span class="acfw-field-label"><?php esc_html_e( 'Dates', 'my-account-dashboard-builder' ); ?></span>

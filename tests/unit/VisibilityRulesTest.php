@@ -80,6 +80,34 @@ class VisibilityRulesTest extends TestCase {
 		$this->assertFalse( acfw_visibility_passes( array( 'visibility' => 'roles', 'usr_roles' => array( 'wholesale' ) ) ) );
 	}
 
+	public function test_everyone_except_some_roles(): void {
+		$this->assertFalse( acfw_visibility_passes( array( 'visibility' => 'except', 'usr_roles' => array( 'customer' ) ) ) );
+		$this->assertTrue( acfw_visibility_passes( array( 'visibility' => 'except', 'usr_roles' => array( 'wholesale' ) ) ) );
+		$this->assertTrue( acfw_visibility_passes( array( 'visibility' => 'except', 'usr_roles' => array() ) ), 'No roles picked hides it from nobody' );
+		$this->assertSame( array( 'roles_except' ), array_keys( acfw_visibility_check( array( 'visibility' => 'except', 'usr_roles' => array( 'customer', 'subscriber' ) ) ) ) );
+	}
+
+	public function test_rules_saved_before_the_except_mode_behave_as_before(): void {
+		// Older saves only wrote "all" ( no roles ) or "roles".
+		$this->assertTrue( acfw_visibility_passes( array( 'visibility' => 'all', 'usr_roles' => array() ) ) );
+		$this->assertTrue( acfw_visibility_passes( array( 'visibility' => 'all', 'usr_roles' => array( 'wholesale' ) ) ) );
+		$this->assertSame( array( 'roles' ), array_keys( acfw_visibility_check( array( 'visibility' => 'roles', 'usr_roles' => array( 'wholesale' ) ) ) ) );
+	}
+
+	public function test_only_chosen_customers(): void {
+		$this->assertTrue( acfw_visibility_passes( array( 'vis_users' => array( 42 ) ) ) );
+		$this->assertTrue( acfw_visibility_passes( array( 'vis_users' => '7, 42' ) ), 'A typed list is read too' );
+		$this->assertFalse( acfw_visibility_passes( array( 'vis_users' => array( 7, 8 ) ) ) );
+		$this->assertSame( array( 'users' ), array_keys( acfw_visibility_check( array( 'vis_users' => array( 7 ) ) ) ) );
+	}
+
+	public function test_the_roles_mode_is_stored_only_with_roles(): void {
+		$this->assertSame( 'all', acfw_roles_visibility( array(), 'except' ) );
+		$this->assertSame( 'except', acfw_roles_visibility( array( 'customer' ), 'except' ) );
+		$this->assertSame( 'roles', acfw_roles_visibility( array( 'customer' ), 'only' ) );
+		$this->assertSame( 'roles', acfw_roles_visibility( array( 'customer' ), 'anything else' ) );
+	}
+
 	public function test_bought_any_of_the_products(): void {
 		Functions\when( 'wc_customer_bought_product' )->alias(
 			function ( $email, $user_id, $product_id ) {
@@ -126,5 +154,6 @@ class VisibilityRulesTest extends TestCase {
 
 		$this->assertFalse( acfw_visibility_passes( array( 'vis_min_orders' => 1 ) ) );
 		$this->assertFalse( acfw_visibility_passes( array( 'visibility' => 'roles', 'usr_roles' => array( 'customer' ) ) ) );
+		$this->assertFalse( acfw_visibility_passes( array( 'vis_users' => array( 42 ) ) ) );
 	}
 }

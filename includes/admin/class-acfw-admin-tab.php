@@ -207,6 +207,45 @@ if ( ! class_exists( 'ACFW_Admin_Tab' ) ) {
 		}
 
 		/**
+		 * Whether the picked roles are the only ones that see it, or the ones that do not.
+		 *
+		 * @param string $name       Field name.
+		 * @param string $visibility Saved mode: all | roles | except.
+		 * @param string $uid        Unique id prefix.
+		 */
+		protected function roles_mode_select( $name, $visibility, $uid ) {
+			?>
+			<select id="<?php echo esc_attr( $uid . '-roles-mode' ); ?>" name="<?php echo esc_attr( $name ); ?>" class="acfw-roles-mode acfw-rule-input" aria-label="<?php esc_attr_e( 'How the roles apply', 'my-account-dashboard-builder' ); ?>">
+				<option value="only" <?php selected( 'except' !== $visibility ); ?>><?php esc_html_e( 'Only these roles', 'my-account-dashboard-builder' ); ?></option>
+				<option value="except" <?php selected( 'except', $visibility ); ?>><?php esc_html_e( 'Everyone except these roles', 'my-account-dashboard-builder' ); ?></option>
+			</select>
+			<?php
+		}
+
+		/**
+		 * The "Only these customers" rule: a customer search ( WooCommerce's own
+		 * customer search ). Shared by menu items and banners.
+		 *
+		 * @param string $name   Field name ( "[]" is added ).
+		 * @param array  $values Saved rules.
+		 * @param string $uid    Unique id prefix.
+		 */
+		protected function customer_rule_field( $name, $values, $uid ) {
+			?>
+			<div class="acfw-field">
+				<label for="<?php echo esc_attr( $uid . '-customers' ); ?>"><?php esc_html_e( 'Only these customers', 'my-account-dashboard-builder' ); ?></label>
+				<select id="<?php echo esc_attr( $uid . '-customers' ); ?>" name="<?php echo esc_attr( $name ); ?>[]" class="acfw-customer-select acfw-rule-input" multiple data-placeholder="<?php esc_attr_e( 'Search by name or email…', 'my-account-dashboard-builder' ); ?>">
+					<?php foreach ( acfw_rule_user_ids( $values ) as $acfw_user_id ) : ?>
+						<?php $acfw_customer = get_userdata( $acfw_user_id ); ?>
+						<option value="<?php echo esc_attr( $acfw_user_id ); ?>" selected><?php echo esc_html( $acfw_customer ? sprintf( '%1$s (#%2$d – %3$s)', $acfw_customer->display_name, $acfw_user_id, $acfw_customer->user_email ) : '#' . $acfw_user_id ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<p class="acfw-hint"><?php esc_html_e( 'Leave empty for every customer. Customer numbers differ between sites, so check this after importing a configuration.', 'my-account-dashboard-builder' ); ?></p>
+			</div>
+			<?php
+		}
+
+		/**
 		 * The "Bought any of" rule: a product search ( select2, WooCommerce's own
 		 * product search ). Shared by menu items and banners.
 		 *

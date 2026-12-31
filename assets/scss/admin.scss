@@ -1481,6 +1481,12 @@
 	min-height: 90px !important;
 }
 
+// "Only these roles / Everyone except these roles" sits above the role list.
+.acfw-field .acfw-roles-mode {
+	display: block;
+	margin-bottom: 6px;
+}
+
 .acfw-detail-actions {
 	margin-top: 20px;
 }

@@ -101,6 +101,45 @@ class SmartTagsTest extends TestCase {
 		$this->assertSame( 'You have 7', acfw_apply_smart_tags( 'You have {order_count}', $user ) );
 	}
 
+	public function test_company_customer_id_date_and_time_tags(): void {
+		Functions\when( 'get_user_meta' )->alias(
+			function ( $uid, $key ) {
+				return array(
+					'billing_company'  => 'Bloggs Ltd',
+					'shipping_company' => 'Bloggs Depot',
+				)[ $key ] ?? '';
+			}
+		);
+		Functions\when( 'get_option' )->alias(
+			function ( $name ) {
+				return 'date_format' === $name ? 'Y-m-d' : 'H:i';
+			}
+		);
+		Functions\when( 'wp_date' )->alias(
+			function ( $format ) {
+				return 'Y-m-d' === $format ? '2026-12-31' : '09:30';
+			}
+		);
+
+		$this->assertSame(
+			'Bloggs Ltd / Bloggs Depot / #110 / 2026-12-31 09:30',
+			acfw_apply_smart_tags( '{billing_company} / {shipping_company} / #{user_id} / {current_date} {current_time}', $this->customer( 110 ) )
+		);
+	}
+
+	public function test_address_tags_are_empty_without_woocommerce(): void {
+		$this->assertSame( 'Ship to: .', acfw_apply_smart_tags( 'Ship to: {shipping_address}{billing_address}.', $this->customer( 111 ) ) );
+	}
+
+	public function test_every_new_tag_is_offered_in_the_editor_list(): void {
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+		$tags = acfw_smart_tags();
+
+		foreach ( array( '{billing_company}', '{billing_address}', '{shipping_company}', '{shipping_address}', '{user_id}', '{current_date}', '{current_time}' ) as $tag ) {
+			$this->assertArrayHasKey( $tag, $tags );
+		}
+	}
+
 	public function test_the_older_customer_name_token_still_works(): void {
 		$this->assertSame( 'Dear Jo Bloggs', acfw_apply_smart_tags( 'Dear %%customer_name%%', $this->customer( 107 ) ) );
 	}

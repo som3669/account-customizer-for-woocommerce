@@ -49,8 +49,9 @@ if ( ! class_exists( 'ACFW_Banners' ) ) {
 				'link_endpoint'       => '',
 				'link'                => '',
 				'link_text'           => '',
-				'visibility'          => 'all', // all | roles.
+				'visibility'          => 'all', // all | roles | except.
 				'roles'               => array(),
+				'vis_users'           => array(),
 				'vis_from'            => '',
 				'vis_to'              => '',
 				// Order-based rules, shared with menu items.
@@ -181,8 +182,9 @@ if ( ! class_exists( 'ACFW_Banners' ) ) {
 				'link_endpoint'     => isset( $data['link_endpoint'] ) ? acfw_sanitize_key( $data['link_endpoint'] ) : '',
 				'link'              => isset( $data['link'] ) ? esc_url_raw( $data['link'] ) : '',
 				'link_text'         => isset( $data['link_text'] ) ? sanitize_text_field( $data['link_text'] ) : '',
-				'visibility'        => empty( $roles ) ? 'all' : 'roles',
+				'visibility'        => acfw_roles_visibility( $roles, isset( $data['roles_mode'] ) ? (string) $data['roles_mode'] : 'only' ),
 				'roles'             => $roles,
+				'vis_users'         => acfw_parse_id_list( $data['vis_users'] ?? array() ),
 				'vis_from'          => isset( $data['vis_from'] ) ? preg_replace( '/[^0-9-]/', '', (string) $data['vis_from'] ) : '',
 				'vis_to'            => isset( $data['vis_to'] ) ? preg_replace( '/[^0-9-]/', '', (string) $data['vis_to'] ) : '',
 				'vis_products'      => acfw_parse_id_list( $data['vis_products'] ?? array() ),
@@ -323,6 +325,7 @@ if ( ! class_exists( 'ACFW_Banners' ) ) {
 			return array(
 				'visibility'        => $banner['visibility'],
 				'usr_roles'         => (array) $banner['roles'],
+				'vis_users'         => (array) $banner['vis_users'],
 				'vis_from'          => $banner['vis_from'],
 				'vis_to'            => $banner['vis_to'],
 				'vis_products'      => (array) $banner['vis_products'],
@@ -348,7 +351,7 @@ if ( ! class_exists( 'ACFW_Banners' ) ) {
 
 			// The same rules as menu items: roles, dates, purchases, order history.
 			$rules       = self::rules( $banner );
-			$needs_login = 'roles' === $banner['visibility'] || acfw_rule_product_ids( $rules ) || $banner['vis_min_orders'] || null !== acfw_rule_max_orders( $rules ) || $banner['vis_min_spent'] || $banner['vis_inactive_days'];
+			$needs_login = 'roles' === $banner['visibility'] || acfw_rule_user_ids( $rules ) || acfw_rule_product_ids( $rules ) || $banner['vis_min_orders'] || null !== acfw_rule_max_orders( $rules ) || $banner['vis_min_spent'] || $banner['vis_inactive_days'];
 			$visible     = ( ! $needs_login || is_user_logged_in() ) && acfw_visibility_passes( $rules );
 			if ( ! apply_filters( 'acfw_banner_is_visible', $visible, $banner, $slug ) ) {
 				return '';

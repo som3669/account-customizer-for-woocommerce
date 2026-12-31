@@ -45,6 +45,8 @@ if ( ! class_exists( 'ACFW_Tab_Banners' ) ) {
 						'link'          => isset( $_POST['banner_link'] ) ? esc_url_raw( wp_unslash( $_POST['banner_link'] ) ) : '',
 						'link_text'     => isset( $_POST['banner_link_text'] ) ? sanitize_text_field( wp_unslash( $_POST['banner_link_text'] ) ) : '',
 						'roles'         => $roles,
+						'roles_mode'    => isset( $_POST['banner_roles_mode'] ) ? sanitize_key( wp_unslash( $_POST['banner_roles_mode'] ) ) : 'only',
+						'vis_users'     => isset( $_POST['banner_vis_users'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['banner_vis_users'] ) ) : array(),
 						'vis_from'      => isset( $_POST['banner_vis_from'] ) ? sanitize_text_field( wp_unslash( $_POST['banner_vis_from'] ) ) : '',
 						'vis_to'        => isset( $_POST['banner_vis_to'] ) ? sanitize_text_field( wp_unslash( $_POST['banner_vis_to'] ) ) : '',
 					);
@@ -413,6 +415,7 @@ if ( ! class_exists( 'ACFW_Tab_Banners' ) ) {
 				<section class="acfw-section" id="<?php echo esc_attr( $uid . '-visibility' ); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr( $uid . '-tab-visibility' ); ?>" data-section="visibility">
 					<div class="acfw-field">
 						<label><?php esc_html_e( 'Show banner to', 'my-account-dashboard-builder' ); ?></label>
+						<?php $this->roles_mode_select( 'banner_roles_mode', $banner['visibility'] ?? 'all', $uid ); ?>
 						<select name="banner_roles[]" multiple size="4" class="acfw-roles-select acfw-rule-input">
 							<?php foreach ( $roles as $role_key => $role_label ) : ?>
 								<option value="<?php echo esc_attr( $role_key ); ?>" <?php selected( in_array( $role_key, $sel_roles, true ) ); ?>><?php echo esc_html( $role_label ); ?></option>
@@ -420,6 +423,7 @@ if ( ! class_exists( 'ACFW_Tab_Banners' ) ) {
 						</select>
 						<p class="acfw-hint"><?php esc_html_e( 'Leave empty to show to all users.', 'my-account-dashboard-builder' ); ?></p>
 					</div>
+					<?php $this->customer_rule_field( 'banner_vis_users', $banner, $uid ); ?>
 					<div class="acfw-field">
 						<label><?php esc_html_e( 'Show from', 'my-account-dashboard-builder' ); ?></label>
 						<input type="date" class="acfw-rule-input" name="banner_vis_from" value="<?php echo esc_attr( $banner['vis_from'] ?? '' ); ?>" />

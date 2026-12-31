@@ -213,50 +213,54 @@
 				} );
 			} );
 
-			// Purchased-products rule: search the catalogue through WooCommerce's
-			// own product search ( names, SKUs, variations ).
-			$( '.acfw-product-select' ).each( function () {
-				var $el = $( this );
-				$el.select2( {
-					width: '100%',
-					placeholder: $el.data( 'placeholder' ) || '',
-					closeOnSelect: false,
-					minimumInputLength: 3,
-					language: {
-						inputTooShort: function () {
-							return madbAdmin.productMinChar;
+			// The purchased-products and chosen-customers rules search through
+			// WooCommerce's own product and customer searches.
+			function searchSelect( selector, action, nonce, noResults ) {
+				$( selector ).each( function () {
+					var $el = $( this );
+					$el.select2( {
+						width: '100%',
+						placeholder: $el.data( 'placeholder' ) || '',
+						closeOnSelect: false,
+						minimumInputLength: 3,
+						language: {
+							inputTooShort: function () {
+								return madbAdmin.productMinChar;
+							},
+							searching: function () {
+								return madbAdmin.searching;
+							},
+							noResults: function () {
+								return noResults;
+							}
 						},
-						searching: function () {
-							return madbAdmin.searching;
-						},
-						noResults: function () {
-							return madbAdmin.noResults;
+						ajax: {
+							url: madbAdmin.ajaxUrl,
+							dataType: 'json',
+							delay: 250,
+							data: function ( params ) {
+								return {
+									action: action,
+									security: nonce,
+									term: params.term
+								};
+							},
+							processResults: function ( data ) {
+								var results = [];
+								$.each( data || {}, function ( id, text ) {
+									// Names come back with entities ( &ndash; … ); select2 escapes
+									// its text, so decode them to plain characters first.
+									results.push( { id: id, text: $( '<textarea/>' ).html( text ).text() } );
+								} );
+								return { results: results };
+							},
+							cache: true
 						}
-					},
-					ajax: {
-						url: madbAdmin.ajaxUrl,
-						dataType: 'json',
-						delay: 250,
-						data: function ( params ) {
-							return {
-								action: 'woocommerce_json_search_products_and_variations',
-								security: madbAdmin.productNonce,
-								term: params.term
-							};
-						},
-						processResults: function ( data ) {
-							var results = [];
-							$.each( data || {}, function ( id, text ) {
-								// Names come back with entities ( &ndash; … ); select2 escapes
-								// its text, so decode them to plain characters first.
-								results.push( { id: id, text: $( '<textarea/>' ).html( text ).text() } );
-							} );
-							return { results: results };
-						},
-						cache: true
-					}
+					} );
 				} );
-			} );
+			}
+			searchSelect( '.acfw-product-select', 'woocommerce_json_search_products_and_variations', madbAdmin.productNonce, madbAdmin.noResults );
+			searchSelect( '.acfw-customer-select', 'woocommerce_json_search_customers', madbAdmin.customerNonce, madbAdmin.noCustomers );
 		}
 
 		var $details = $( '.acfw-builder-detail' );
@@ -579,6 +583,7 @@
 		function countRules( $pane ) {
 			var n = 0;
 			n += ( $pane.find( '.acfw-roles-select' ).val() || [] ).length ? 1 : 0;
+			n += ( $pane.find( '.acfw-customer-select' ).val() || [] ).length ? 1 : 0;
 			n += ( $pane.find( 'input[name$="[vis_from]"]' ).val() || $pane.find( 'input[name$="[vis_to]"]' ).val() ) ? 1 : 0;
 			n += ( $pane.find( '.acfw-product-select' ).val() || [] ).length ? 1 : 0;
 			n += parseInt( $pane.find( 'input[name$="[vis_min_orders]"]' ).val(), 10 ) > 0 ? 1 : 0;
@@ -611,11 +616,15 @@
 			var idle     = parseInt( $pane.find( 'input[name$="[vis_inactive_days]"]' ).val(), 10 ) || 0;
 			var spent    = $.trim( $pane.find( 'input[name$="[vis_min_spent]"]' ).val() || '' );
 			var products = ( $pane.find( '.acfw-product-select' ).val() || [] ).length;
+			var users    = ( $pane.find( '.acfw-customer-select' ).val() || [] ).length;
 			var from     = $pane.find( 'input[name$="[vis_from]"]' ).val();
 			var to       = $pane.find( 'input[name$="[vis_to]"]' ).val();
 
 			if ( roles.length ) {
-				parts.push( roles.join( ', ' ) );
+				parts.push( 'except' === $pane.find( '.acfw-roles-mode' ).val() ? fmt( c.notRoles, roles.join( ', ' ) ) : roles.join( ', ' ) );
+			}
+			if ( users > 0 ) {
+				parts.push( fmt( 1 === users ? c.customer : c.customers, users ) );
 			}
 			if ( orders > 0 ) {
 				parts.push( fmt( 1 === orders ? c.order : c.orders, orders ) );
@@ -856,6 +865,7 @@
 		$( document ).on( 'input change', '.acfw-banner-form .acfw-rule-input', function () {
 			var $form = $( this ).closest( '.acfw-banner-form' );
 			var n     = ( $form.find( '.acfw-roles-select' ).val() || [] ).length ? 1 : 0;
+			n += ( $form.find( '.acfw-customer-select' ).val() || [] ).length ? 1 : 0;
 			n += ( $form.find( 'input[name="banner_vis_from"]' ).val() || $form.find( 'input[name="banner_vis_to"]' ).val() ) ? 1 : 0;
 			n += ( $form.find( '.acfw-product-select' ).val() || [] ).length ? 1 : 0;
 			n += parseInt( $form.find( 'input[name="banner_vis_min_orders"]' ).val(), 10 ) > 0 ? 1 : 0;

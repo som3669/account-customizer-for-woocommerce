@@ -240,6 +240,8 @@ if ( ! class_exists( 'ACFW_Admin' ) ) {
 					'productMinChar' => __( 'Type at least 3 characters to search.', 'my-account-dashboard-builder' ),
 					'searching'      => __( 'Searching…', 'my-account-dashboard-builder' ),
 					'noResults'      => __( 'No products found.', 'my-account-dashboard-builder' ),
+					'customerNonce'  => wp_create_nonce( 'search-customers' ),
+					'noCustomers'    => __( 'No customers found.', 'my-account-dashboard-builder' ),
 					'everyone'       => __( 'Everyone', 'my-account-dashboard-builder' ),
 					'viewAs'         => array(
 						'nonce'     => wp_create_nonce( ACFW_View_As::NONCE ),
@@ -416,6 +418,12 @@ if ( ! class_exists( 'ACFW_Admin' ) ) {
 				/* translators: %s: minimum amount spent, with its currency. */
 				'spent'       => __( '%s+ spent', 'my-account-dashboard-builder' ),
 				'noOrders'    => __( 'No orders yet', 'my-account-dashboard-builder' ),
+				/* translators: %s: roles an item is hidden from. */
+				'notRoles'    => __( 'Not %s', 'my-account-dashboard-builder' ),
+				/* translators: %d: number of customers. */
+				'customer'    => _n( '%d customer', '%d customers', 1, 'my-account-dashboard-builder' ),
+				/* translators: %d: number of customers. */
+				'customers'   => _n( '%d customer', '%d customers', 2, 'my-account-dashboard-builder' ),
 				/* translators: %d: maximum number of orders. */
 				'maxOrder'    => _n( 'At most %d order', 'At most %d orders', 1, 'my-account-dashboard-builder' ),
 				/* translators: %d: maximum number of orders. */

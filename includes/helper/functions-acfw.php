@@ -945,6 +945,30 @@ function acfw_parse_id_list( $raw ) {
 }
 
 /**
+ * Customer IDs a visibility rule set is limited to.
+ *
+ * @param array $rules Rules.
+ * @return int[]
+ */
+function acfw_rule_user_ids( $rules ) {
+	return acfw_parse_id_list( $rules['vis_users'] ?? array() );
+}
+
+/**
+ * The stored visibility mode for a role list and the mode picked for it.
+ *
+ * @param string[] $roles Roles picked.
+ * @param string   $mode  Posted mode: only | except.
+ * @return string all | roles | except.
+ */
+function acfw_roles_visibility( $roles, $mode ) {
+	if ( empty( $roles ) ) {
+		return 'all';
+	}
+	return 'except' === $mode ? 'except' : 'roles';
+}
+
+/**
  * Product IDs a visibility rule set requires the customer to have bought.
  *
  * @param array $rules Rules ( vis_products, or vis_product from before 1.1 ).
@@ -999,7 +1023,9 @@ function acfw_day_timestamp( $date, $zone, $end_of_day ) {
  * Whether a set of visibility rules lets a user see something.
  *
  * Shared by menu items and banners. Every rule is optional:
- *  - visibility + usr_roles: 'roles' with a role list limits it to those roles.
+ *  - visibility + usr_roles: 'roles' with a role list limits it to those roles,
+ *    'except' hides it from them.
+ *  - vis_users: only these customers ( user IDs ).
  *  - vis_from / vis_to: whole-day window in the site's timezone.
  *  - vis_products ( or the older single vis_product ): bought at least one.
  *  - vis_min_orders: at least this many orders.
@@ -1059,15 +1085,25 @@ function acfw_visibility_check( $rules, $user = null, $first_only = false, $date
 	$user = ( $user instanceof WP_User ) ? $user : wp_get_current_user();
 	$uid  = acfw_user_id( $user );
 
-	if ( isset( $rules['visibility'] ) && 'roles' === $rules['visibility'] && ! empty( $rules['usr_roles'] ) ) {
-		if ( ! array_intersect( (array) $rules['usr_roles'], (array) $user->roles ) ) {
-			$fails['roles'] = array(
-				'need' => array_values( (array) $rules['usr_roles'] ),
-				'has'  => array_values( (array) $user->roles ),
-			);
-			if ( $first_only ) {
-				return $fails;
-			}
+	$roles    = array_values( (array) ( $rules['usr_roles'] ?? array() ) );
+	$mode     = (string) ( $rules['visibility'] ?? 'all' );
+	$has      = array_values( (array) $user->roles );
+	$excluded = 'except' === $mode && array_intersect( $roles, $has );
+	if ( $roles && ( $excluded || ( 'roles' === $mode && ! array_intersect( $roles, $has ) ) ) ) {
+		$fails[ $excluded ? 'roles_except' : 'roles' ] = array(
+			'need' => $roles,
+			'has'  => $has,
+		);
+		if ( $first_only ) {
+			return $fails;
+		}
+	}
+
+	$users = acfw_rule_user_ids( $rules );
+	if ( $users && ! in_array( $uid, $users, true ) ) {
+		$fails['users'] = array( 'need' => $users );
+		if ( $first_only ) {
+			return $fails;
 		}
 	}
 
@@ -1168,6 +1204,13 @@ function acfw_visibility_reason( $rule, $data ) {
 		case 'roles':
 			/* translators: 1: roles the item is for, 2: the customer's roles. */
 			return sprintf( __( 'Only for %1$s (this customer is %2$s)', 'my-account-dashboard-builder' ), acfw_role_names( $data['need'] ?? array() ), acfw_role_names( $data['has'] ?? array() ) );
+		case 'roles_except':
+			/* translators: 1: roles the item is hidden from, 2: the customer's roles. */
+			return sprintf( __( 'Hidden from %1$s (this customer is %2$s)', 'my-account-dashboard-builder' ), acfw_role_names( $data['need'] ?? array() ), acfw_role_names( $data['has'] ?? array() ) );
+		case 'users':
+			$count = count( (array) ( $data['need'] ?? array() ) );
+			/* translators: %d: number of customers. */
+			return sprintf( _n( 'Only for %d chosen customer', 'Only for %d chosen customers', $count, 'my-account-dashboard-builder' ), $count );
 		case 'products':
 			$ids = (array) ( $data['need'] ?? array() );
 			if ( 1 === count( $ids ) ) {
@@ -1739,28 +1782,60 @@ function acfw_smart_tags() {
 	return apply_filters(
 		'acfw_smart_tags',
 		array(
-			'{display_name}'    => __( 'Display name', 'my-account-dashboard-builder' ),
-			'{first_name}'      => __( 'First name', 'my-account-dashboard-builder' ),
-			'{last_name}'       => __( 'Last name', 'my-account-dashboard-builder' ),
-			'{username}'        => __( 'Username', 'my-account-dashboard-builder' ),
-			'{user_email}'      => __( 'Email address', 'my-account-dashboard-builder' ),
-			'{site_title}'      => __( 'Site title', 'my-account-dashboard-builder' ),
-			'{order_count}'     => __( 'Order count', 'my-account-dashboard-builder' ),
-			'{download_count}'  => __( 'Download count', 'my-account-dashboard-builder' ),
-			'{last_login}'      => __( 'Last login date', 'my-account-dashboard-builder' ),
-			'{member_since}'    => __( 'Registration date', 'my-account-dashboard-builder' ),
-			'{total_spent}'     => __( 'Total spent', 'my-account-dashboard-builder' ),
-			'{cart_count}'      => __( 'Items in cart', 'my-account-dashboard-builder' ),
-			'{billing_phone}'   => __( 'Billing phone', 'my-account-dashboard-builder' ),
-			'{billing_city}'    => __( 'Billing city', 'my-account-dashboard-builder' ),
-			'{billing_country}' => __( 'Billing country', 'my-account-dashboard-builder' ),
-			'{points_balance}'  => __( 'Points balance', 'my-account-dashboard-builder' ),
-			'{membership_plan}' => __( 'Membership plan', 'my-account-dashboard-builder' ),
-			'{account_url}'     => __( 'My Account URL', 'my-account-dashboard-builder' ),
-			'{shop_url}'        => __( 'Shop URL', 'my-account-dashboard-builder' ),
-			'{site_url}'        => __( 'Site URL', 'my-account-dashboard-builder' ),
+			'{display_name}'     => __( 'Display name', 'my-account-dashboard-builder' ),
+			'{first_name}'       => __( 'First name', 'my-account-dashboard-builder' ),
+			'{last_name}'        => __( 'Last name', 'my-account-dashboard-builder' ),
+			'{username}'         => __( 'Username', 'my-account-dashboard-builder' ),
+			'{user_email}'       => __( 'Email address', 'my-account-dashboard-builder' ),
+			'{site_title}'       => __( 'Site title', 'my-account-dashboard-builder' ),
+			'{order_count}'      => __( 'Order count', 'my-account-dashboard-builder' ),
+			'{download_count}'   => __( 'Download count', 'my-account-dashboard-builder' ),
+			'{last_login}'       => __( 'Last login date', 'my-account-dashboard-builder' ),
+			'{member_since}'     => __( 'Registration date', 'my-account-dashboard-builder' ),
+			'{total_spent}'      => __( 'Total spent', 'my-account-dashboard-builder' ),
+			'{cart_count}'       => __( 'Items in cart', 'my-account-dashboard-builder' ),
+			'{billing_phone}'    => __( 'Billing phone', 'my-account-dashboard-builder' ),
+			'{billing_city}'     => __( 'Billing city', 'my-account-dashboard-builder' ),
+			'{billing_country}'  => __( 'Billing country', 'my-account-dashboard-builder' ),
+			'{billing_company}'  => __( 'Billing company', 'my-account-dashboard-builder' ),
+			'{billing_address}'  => __( 'Billing address', 'my-account-dashboard-builder' ),
+			'{shipping_company}' => __( 'Shipping company', 'my-account-dashboard-builder' ),
+			'{shipping_address}' => __( 'Shipping address', 'my-account-dashboard-builder' ),
+			'{user_id}'          => __( 'Customer ID', 'my-account-dashboard-builder' ),
+			'{points_balance}'   => __( 'Points balance', 'my-account-dashboard-builder' ),
+			'{membership_plan}'  => __( 'Membership plan', 'my-account-dashboard-builder' ),
+			'{current_date}'     => __( 'Today’s date', 'my-account-dashboard-builder' ),
+			'{current_time}'     => __( 'Current time', 'my-account-dashboard-builder' ),
+			'{account_url}'      => __( 'My Account URL', 'my-account-dashboard-builder' ),
+			'{shop_url}'         => __( 'Shop URL', 'my-account-dashboard-builder' ),
+			'{site_url}'         => __( 'Site URL', 'my-account-dashboard-builder' ),
 		)
 	);
+}
+
+/**
+ * A customer's saved billing or shipping address on one line.
+ *
+ * @param int    $uid  User ID.
+ * @param string $type billing | shipping.
+ * @return string
+ */
+function acfw_customer_address_line( $uid, $type ) {
+	if ( ! $uid || ! function_exists( 'WC' ) || ! WC()->countries ) {
+		return '';
+	}
+
+	$fields = array( 'first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country' );
+	$parts  = array();
+	foreach ( $fields as $field ) {
+		$parts[ $field ] = (string) get_user_meta( $uid, $type . '_' . $field, true );
+	}
+	if ( '' === implode( '', $parts ) ) {
+		return '';
+	}
+
+	$address = WC()->countries->get_formatted_address( $parts, ', ' );
+	return trim( html_entity_decode( wp_strip_all_tags( $address ), ENT_QUOTES, 'UTF-8' ) );
 }
 
 /**
@@ -1824,7 +1899,7 @@ function acfw_smart_tag_value( $token, $user ) {
 
 	$uid      = acfw_user_id( $user );
 	$memo_key = $uid . '|' . $token;
-	$costly   = array( '{order_count}', '{download_count}', '{total_spent}', '{points_balance}', '{membership_plan}' );
+	$costly   = array( '{order_count}', '{download_count}', '{total_spent}', '{points_balance}', '{membership_plan}', '{billing_address}', '{shipping_address}' );
 
 	if ( in_array( $token, $costly, true ) && array_key_exists( $memo_key, $memo ) ) {
 		return $memo[ $memo_key ];
@@ -1880,6 +1955,27 @@ function acfw_smart_tag_value( $token, $user ) {
 			$code      = $uid ? (string) get_user_meta( $uid, 'billing_country', true ) : '';
 			$countries = ( '' !== $code && function_exists( 'WC' ) && WC()->countries ) ? WC()->countries->get_countries() : array();
 			$value     = isset( $countries[ $code ] ) ? html_entity_decode( $countries[ $code ], ENT_QUOTES, 'UTF-8' ) : $code;
+			break;
+		case '{billing_company}':
+			$value = $uid ? (string) get_user_meta( $uid, 'billing_company', true ) : '';
+			break;
+		case '{shipping_company}':
+			$value = $uid ? (string) get_user_meta( $uid, 'shipping_company', true ) : '';
+			break;
+		case '{billing_address}':
+			$value = acfw_customer_address_line( $uid, 'billing' );
+			break;
+		case '{shipping_address}':
+			$value = acfw_customer_address_line( $uid, 'shipping' );
+			break;
+		case '{user_id}':
+			$value = $uid ? (string) $uid : '';
+			break;
+		case '{current_date}':
+			$value = wp_date( get_option( 'date_format' ) );
+			break;
+		case '{current_time}':
+			$value = wp_date( get_option( 'time_format' ) );
 			break;
 		case '{points_balance}':
 			$value = acfw_points_balance( $uid );
