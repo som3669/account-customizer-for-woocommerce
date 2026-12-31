@@ -181,6 +181,9 @@ The plugin connects to an outside service only when you switch one on.
 == Changelog ==
 
 = Unreleased =
+
+* New - Smart tags for billing and shipping addresses, companies, today's date, time and customer ID.
+* New - Show menu items and banners to everyone except some roles, or to chosen customers.
 * New - Pick menu and banner icons from WordPress Dashicons as well as Font Awesome.
 * New - Headings and separators to divide the account menu into sections.
 * New - Average order, wishlist and 12-month spending chart options for the dashboard account numbers.
@@ -188,9 +191,7 @@ The plugin connects to an outside service only when you switch one on.
 * New - Customers can crop their profile picture or take one with their camera.
 * New - Show a saved Elementor template as the content of any account page.
 * New - Block email domains, confirm new sign-ups by email, and add reCAPTCHA or Turnstile.
-
-* New - Smart tags for billing and shipping addresses, companies, today's date, time and customer ID.
-* New - Show menu items and banners to everyone except some roles, or to chosen customers.
+* Fix - The closed account menu on phones no longer casts a shadow or takes keyboard focus.
 
 = 1.0.3 =
 
