@@ -167,6 +167,7 @@ Yes. They are WooCommerce coupons, listed under Marketing → Coupons, limited t
 * New - Pick menu and banner icons from WordPress Dashicons as well as Font Awesome.
 * New - Headings and separators to divide the account menu into sections.
 * New - Average order, wishlist and 12-month spending chart options for the dashboard account numbers.
+* New - Optional card layout for the Orders, order details and Downloads pages.
 
 * New - Smart tags for billing and shipping addresses, companies, today's date, time and customer ID.
 * New - Show menu items and banners to everyone except some roles, or to chosen customers.

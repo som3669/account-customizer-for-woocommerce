@@ -89,7 +89,7 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 		}
 
 		/**
-		 * Add a body class for the dashboard column template on the dashboard endpoint.
+		 * Body classes for the dashboard column template and the card-style tables.
 		 *
 		 * @param array $classes Body classes.
 		 * @return array
@@ -99,6 +99,9 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 				$tpl       = get_option( 'acfw_dashboard_align', 'left' );
 				$tpl       = in_array( $tpl, array( 'left', 'center', 'right' ), true ) ? $tpl : 'left';
 				$classes[] = 'acfw-dash-tpl-' . $tpl;
+			}
+			if ( $this->is_account && 'yes' === get_option( 'acfw_card_tables', 'no' ) ) {
+				$classes[] = 'acfw-card-tables';
 			}
 			return $classes;
 		}
@@ -418,6 +421,7 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 					'.acfw-profile-meter',
 					'.acfw-commerce-widget',
 					'.acfw-banner',
+					'.acfw-card-tables .woocommerce-MyAccount-content',
 				)
 			);
 		}

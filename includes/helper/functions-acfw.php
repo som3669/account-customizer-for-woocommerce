@@ -673,6 +673,7 @@ function acfw_owned_option_keys() {
 			'acfw_logout_confirm',
 			'acfw_menu_search',
 			'acfw_status_badges',
+			'acfw_card_tables',
 			// Feature data.
 			'acfw_banners',
 			'acfw_fields',

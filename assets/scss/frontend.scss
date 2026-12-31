@@ -2818,3 +2818,138 @@ body.acfw-viewing-as {
 	visibility: visible;
 	transform: translate(-50%, 0);
 }
+
+// ---- Card-style Orders, order page and Downloads ( design option acfw_card_tables ) ----
+// WooCommerce's small-screen rules hide row headers and right-align cells with
+// !important, so these selectors carry an extra element and !important too.
+// Cards stay see-through unless a surface colour is set: the theme's own text
+// colour must stay readable on them.
+.acfw-card-tables .woocommerce-MyAccount-content {
+	table.woocommerce-orders-table,
+	table.woocommerce-table--order-downloads {
+		display: block;
+		width: 100%;
+		margin: 0 0 1.5em;
+		border: 0;
+		border-radius: 0;
+		background: none;
+
+		thead {
+			display: none;
+		}
+
+		tbody {
+			display: grid;
+			gap: 12px;
+		}
+
+		tbody tr {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+			gap: 12px 18px;
+			align-items: start;
+			padding: 16px 18px;
+			border: 1px solid var(--acfw-border, #e1e1e1);
+			border-radius: var(--acfw-radius, 4px);
+			background: var(--acfw-surface, transparent);
+		}
+
+		tbody tr > th,
+		tbody tr > td {
+			display: block;
+			min-width: 0;
+			padding: 0;
+			border: 0;
+			background: none;
+			font-weight: 400;
+			text-align: left !important;
+		}
+
+		tbody tr > th::before,
+		tbody tr > td::before {
+			content: attr(data-title);
+			display: block;
+			float: none;
+			margin: 0 0 2px;
+			font-size: 0.75em;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--acfw-muted, #6b7280);
+		}
+
+		tbody tr > .woocommerce-orders-table__cell-order-actions,
+		tbody tr > td.download-file {
+			display: flex;
+			flex-wrap: wrap;
+			grid-column: 1 / -1;
+			gap: 8px;
+			justify-content: flex-end;
+		}
+
+		tbody tr > .woocommerce-orders-table__cell-order-actions::before,
+		tbody tr > td.download-file::before {
+			display: none;
+		}
+
+		.button {
+			margin: 0;
+		}
+	}
+
+	.woocommerce-orders-table__cell-order-number a {
+		font-weight: 700;
+	}
+
+	.woocommerce-order-details,
+	.woocommerce-customer-details,
+	.woocommerce-OrderUpdates {
+		margin: 0 0 1.5em;
+		padding: 18px 20px;
+		border: 1px solid var(--acfw-border, #e1e1e1);
+		border-radius: var(--acfw-radius, 4px);
+		background: var(--acfw-surface, transparent);
+		list-style: none;
+	}
+
+	.woocommerce-order-details__title,
+	.woocommerce-column__title,
+	.woocommerce-customer-details > h2 {
+		margin-top: 0;
+		font-size: 1.15em;
+	}
+
+	table.woocommerce-table--order-details {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+	}
+
+	table.woocommerce-table--order-details th,
+	table.woocommerce-table--order-details td {
+		padding-right: 0;
+		padding-left: 0;
+		background: none;
+	}
+
+	.woocommerce-customer-details address {
+		padding: 0;
+		border: 0;
+	}
+
+	mark.order-number,
+	mark.order-date {
+		background: none;
+		color: inherit;
+		font-weight: 600;
+	}
+
+	mark.order-status {
+		display: inline-block;
+		padding: 1px 10px;
+		border-radius: 999px;
+		background: var(--acfw-accent-tint, rgba(37, 99, 235, 0.08));
+		color: var(--acfw-accent, #2563eb);
+		font-weight: 600;
+	}
+}

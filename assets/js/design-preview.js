@@ -94,6 +94,7 @@
 			nav.classList.toggle( 'acfw-hide-icons', 'no' === v.acfw_show_icons );
 			nav.classList.toggle( 'acfw-sticky', 'yes' === v.acfw_sticky_menu );
 		} );
+		document.body.classList.toggle( 'acfw-card-tables', 'yes' === v.acfw_card_tables );
 
 		// The dashboard's parts, in the arranged order.
 		var parts = document.querySelector( '.acfw-dashboard' );

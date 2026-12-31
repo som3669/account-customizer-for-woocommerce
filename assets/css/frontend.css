@@ -2792,3 +2792,127 @@ body.acfw-viewing-as {
   visibility: visible;
   transform: translate(-50%, 0);
 }
+
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads {
+  display: block;
+  width: 100%;
+  margin: 0 0 1.5em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table thead,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads thead {
+  display: none;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody {
+  display: grid;
+  gap: 12px;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px 18px;
+  align-items: start;
+  padding: 16px 18px;
+  border: 1px solid var(--acfw-border, #e1e1e1);
+  border-radius: var(--acfw-radius, 4px);
+  background: var(--acfw-surface, transparent);
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > th,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > td,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > th,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > td {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  text-align: left !important;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > th::before,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > td::before,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > th::before,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > td::before {
+  content: attr(data-title);
+  display: block;
+  float: none;
+  margin: 0 0 2px;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--acfw-muted, #6b7280);
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > .woocommerce-orders-table__cell-order-actions,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > td.download-file,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > .woocommerce-orders-table__cell-order-actions,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > td.download-file {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1/-1;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > .woocommerce-orders-table__cell-order-actions::before,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table tbody tr > td.download-file::before,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > .woocommerce-orders-table__cell-order-actions::before,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads tbody tr > td.download-file::before {
+  display: none;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-orders-table .button,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-downloads .button {
+  margin: 0;
+}
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-number a {
+  font-weight: 700;
+}
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-order-details,
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-customer-details,
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-OrderUpdates {
+  margin: 0 0 1.5em;
+  padding: 18px 20px;
+  border: 1px solid var(--acfw-border, #e1e1e1);
+  border-radius: var(--acfw-radius, 4px);
+  background: var(--acfw-surface, transparent);
+  list-style: none;
+}
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-order-details__title,
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-column__title,
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-customer-details > h2 {
+  margin-top: 0;
+  font-size: 1.15em;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-details {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-details th,
+.acfw-card-tables .woocommerce-MyAccount-content table.woocommerce-table--order-details td {
+  padding-right: 0;
+  padding-left: 0;
+  background: none;
+}
+.acfw-card-tables .woocommerce-MyAccount-content .woocommerce-customer-details address {
+  padding: 0;
+  border: 0;
+}
+.acfw-card-tables .woocommerce-MyAccount-content mark.order-number,
+.acfw-card-tables .woocommerce-MyAccount-content mark.order-date {
+  background: none;
+  color: inherit;
+  font-weight: 600;
+}
+.acfw-card-tables .woocommerce-MyAccount-content mark.order-status {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--acfw-accent-tint, rgba(37, 99, 235, 0.08));
+  color: var(--acfw-accent, #2563eb);
+  font-weight: 600;
+}

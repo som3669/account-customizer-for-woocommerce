@@ -93,4 +93,17 @@ class DesignFieldsTest extends TestCase {
 
 		$this->assertSame( array( 'acfw_menu_radius' => 12 ), $clean );
 	}
+
+	public function test_new_options_start_off_so_existing_sites_look_the_same(): void {
+		$fields = ACFW_Design::fields();
+
+		foreach ( array( 'acfw_stat_aov', 'acfw_stat_wishlist', 'acfw_stat_monthly', 'acfw_card_tables' ) as $key ) {
+			$this->assertSame( 'toggle', $fields[ $key ]['type'], $key );
+			$this->assertSame( 'no', $fields[ $key ]['default'], $key );
+		}
+		foreach ( array( 'acfw_stat_aov', 'acfw_stat_wishlist', 'acfw_stat_monthly' ) as $key ) {
+			$this->assertSame( 'acfw_dashboard_stats', $fields[ $key ]['parent'], $key );
+		}
+		$this->assertTrue( $fields['acfw_card_tables']['live'] );
+	}
 }

@@ -168,6 +168,7 @@ if ( ! class_exists( 'ACFW_Design' ) ) {
 					'unit'    => 'px',
 					'live'    => true,
 				),
+				'acfw_card_tables'       => $toggle( 'look', __( 'Orders and downloads as cards', 'my-account-dashboard-builder' ), 'no', true, __( 'Orders, each order’s page and Downloads as cards instead of plain tables.', 'my-account-dashboard-builder' ) ),
 
 				// ---- Menu: its shape, and how items react.
 				'acfw_menu_style'        => array(
