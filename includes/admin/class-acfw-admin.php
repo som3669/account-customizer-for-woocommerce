@@ -34,6 +34,7 @@ if ( ! class_exists( 'ACFW_Admin' ) ) {
 		 */
 		const SETTINGS_GROUP        = 'madb_settings';
 		const SETTINGS_GROUP_ORDERS = 'madb_settings_orders';
+		const SETTINGS_GROUP_LOGIN  = 'madb_settings_login';
 
 		/**
 		 * Registered tab handlers keyed by tab slug.
@@ -71,6 +72,7 @@ if ( ! class_exists( 'ACFW_Admin' ) ) {
 			// options.php checks this filter, not register_setting()'s capability.
 			add_filter( 'option_page_capability_' . self::SETTINGS_GROUP, array( $this, 'settings_capability' ) );
 			add_filter( 'option_page_capability_' . self::SETTINGS_GROUP_ORDERS, array( $this, 'settings_capability' ) );
+			add_filter( 'option_page_capability_' . self::SETTINGS_GROUP_LOGIN, array( $this, 'settings_capability' ) );
 		}
 
 		/**
@@ -160,6 +162,26 @@ if ( ! class_exists( 'ACFW_Admin' ) ) {
 			foreach ( $orders as $option => $sanitize ) {
 				register_setting(
 					self::SETTINGS_GROUP_ORDERS,
+					$option,
+					array(
+						'sanitize_callback' => $sanitize,
+						'capability'        => 'manage_woocommerce',
+					)
+				);
+			}
+
+			// Settings → Sign-up & login, a group of its own for the same reason.
+			$login = array(
+				'acfw_blocked_domains'  => 'acfw_sanitize_domain_list',
+				'acfw_verify_email'     => 'sanitize_text_field',
+				'acfw_captcha'          => 'acfw_sanitize_captcha_provider',
+				'acfw_captcha_site_key' => 'sanitize_text_field',
+				'acfw_captcha_secret'   => 'sanitize_text_field',
+				'acfw_captcha_forms'    => 'acfw_sanitize_captcha_forms',
+			);
+			foreach ( $login as $option => $sanitize ) {
+				register_setting(
+					self::SETTINGS_GROUP_LOGIN,
 					$option,
 					array(
 						'sanitize_callback' => $sanitize,

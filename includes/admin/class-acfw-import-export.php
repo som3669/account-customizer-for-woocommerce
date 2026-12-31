@@ -19,7 +19,7 @@ if ( ! class_exists( 'ACFW_Import_Export' ) ) {
 		 *
 		 * @var array
 		 */
-		const SKIP = array( 'acfw_flush_rewrite_rules' );
+		const SKIP = array( 'acfw_flush_rewrite_rules', 'acfw_captcha_secret' );
 
 		/**
 		 * Collect all plugin options into a portable array.

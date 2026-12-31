@@ -653,6 +653,12 @@ function acfw_owned_option_keys() {
 			'acfw_returns_reasons',
 			'acfw_addressbook_enable',
 			'acfw_privacy_enable',
+			'acfw_blocked_domains',
+			'acfw_verify_email',
+			'acfw_captcha',
+			'acfw_captcha_site_key',
+			'acfw_captcha_secret',
+			'acfw_captcha_forms',
 			// Design extras ( Customizer / Studio, not always in presets ).
 			'acfw_presets',
 			'acfw_active_template',
@@ -2173,6 +2179,77 @@ function acfw_default_endpoint_options( $key = '' ) {
 		'banner_position'  => 'top',    // top | bottom.
 		'badge'            => '',       // Custom pill text; replaces the item count.
 	) + acfw_default_rule_options();
+}
+
+/**
+ * Email domains from a list typed one per line ( or separated by commas ).
+ *
+ * @param string|array $raw Typed list.
+ * @return string[] Lower-case domains, without "@" or "*.", each once.
+ */
+function acfw_parse_domain_list( $raw ) {
+	$parts   = is_array( $raw ) ? $raw : preg_split( '/[\s,;]+/', (string) $raw );
+	$domains = array();
+	foreach ( (array) $parts as $part ) {
+		$domain = strtolower( trim( (string) $part ) );
+		$domain = preg_replace( '/^(\*?\.|.*@)/', '', $domain );
+		$domain = trim( preg_replace( '/[^a-z0-9.\-]/', '', $domain ), '.' );
+		if ( '' !== $domain ) {
+			$domains[ $domain ] = $domain;
+		}
+	}
+	return array_values( $domains );
+}
+
+/**
+ * The blocked domains setting, cleaned for saving.
+ *
+ * @param string $raw Typed list.
+ * @return string One domain per line.
+ */
+function acfw_sanitize_domain_list( $raw ) {
+	return implode( "\n", acfw_parse_domain_list( is_string( $raw ) ? $raw : '' ) );
+}
+
+/**
+ * Is an email address at a blocked domain, or one of its subdomains?
+ *
+ * @param string   $email   Email address.
+ * @param string[] $domains Blocked domains.
+ * @return bool
+ */
+function acfw_email_domain_blocked( $email, $domains ) {
+	$at = strrpos( (string) $email, '@' );
+	if ( false === $at || ! $domains ) {
+		return false;
+	}
+	$domain = strtolower( trim( substr( (string) $email, $at + 1 ) ) );
+	foreach ( $domains as $blocked ) {
+		if ( $domain === $blocked || substr( $domain, - ( strlen( $blocked ) + 1 ) ) === '.' . $blocked ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * The forms a CAPTCHA may protect, from a saved or posted list.
+ *
+ * @param mixed $forms Form slugs.
+ * @return string[] Any of login, register, lostpassword.
+ */
+function acfw_sanitize_captcha_forms( $forms ) {
+	return array_values( array_intersect( array( 'login', 'register', 'lostpassword' ), array_map( 'strval', (array) $forms ) ) );
+}
+
+/**
+ * The CAPTCHA service setting.
+ *
+ * @param string $value Posted value.
+ * @return string none | recaptcha | turnstile.
+ */
+function acfw_sanitize_captcha_provider( $value ) {
+	return in_array( $value, array( 'recaptcha', 'turnstile' ), true ) ? $value : 'none';
 }
 
 /**

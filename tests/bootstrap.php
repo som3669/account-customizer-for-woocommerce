@@ -28,4 +28,5 @@ require_once ACFW_DIR . 'includes/class-acfw-order-stats.php';
 require_once ACFW_DIR . 'includes/class-acfw-view-as.php';
 require_once ACFW_DIR . 'includes/class-acfw-banners.php';
 require_once ACFW_DIR . 'includes/class-acfw-design.php';
+require_once ACFW_DIR . 'includes/class-acfw-registration.php';
 require_once ACFW_DIR . 'includes/admin/class-acfw-import-export.php';

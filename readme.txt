@@ -128,7 +128,7 @@ Yes. A `.pot` file ships in `/languages`, and admin-entered strings (item labels
 
 = What data does it store, and what happens on uninstall? =
 
-Options this plugin owns (an allowlist under the `acfw_` prefix, so tools never touch other plugins that share that prefix); user meta keys `acfw_avatar_id`, `acfw_last_login`, `acfw_order_stats` (a cache of the dashboard counts), `acfw_addresses` (the address book), `acfw_field_{key}` (customer field answers) and `acfw_offer_{banner}` (the coupon each customer was given); return requests with their photos; and a `{prefix}acfw_stats` table of daily usage totals for Insights. Deleting the plugin from the Plugins screen removes only this plugin's data, including uploaded avatar images. The coupons made for personal offers are ordinary WooCommerce coupons that customers may still hold, so they stay. Deactivating removes nothing.
+Options this plugin owns (an allowlist under the `acfw_` prefix, so tools never touch other plugins that share that prefix); user meta keys `acfw_avatar_id`, `acfw_last_login`, `acfw_order_stats` and `acfw_order_monthly` (caches of the dashboard numbers), `acfw_email_verify` (a sign-up still to confirm its email address), `acfw_addresses` (the address book), `acfw_field_{key}` (customer field answers) and `acfw_offer_{banner}` (the coupon each customer was given); return requests with their photos; and a `{prefix}acfw_stats` table of daily usage totals for Insights. Deleting the plugin from the Plugins screen removes only this plugin's data, including uploaded avatar images. The coupons made for personal offers are ordinary WooCommerce coupons that customers may still hold, so they stay. Deactivating removes nothing.
 
 = Can I see the account area the way a particular customer sees it? =
 
@@ -150,6 +150,16 @@ Yes, once you switch it on in **Settings → Orders & privacy**. Customers can c
 
 Yes. They are WooCommerce coupons, listed under Marketing → Coupons, limited to one use and to the customer's email address. Coupons must be switched on in WooCommerce → Settings → General.
 
+= Can I stop fake sign-ups? =
+
+Yes, in **Settings → Sign-up & login**: block email domains, ask people who sign up on the My Account page to confirm their email address before they can log in, and add Google reCAPTCHA or Cloudflare Turnstile to the My Account log-in, sign-up and lost password forms. All three are off until you set them up, and existing accounts are never asked to confirm.
+
+== External services ==
+
+The plugin connects to an outside service only when you switch one on.
+
+* **Google reCAPTCHA** or **Cloudflare Turnstile**, when chosen under Settings → Sign-up & login with both keys filled in. The My Account forms you pick load the service's script from google.com or challenges.cloudflare.com, and when a form is sent the visitor's answer token, IP address and your secret key go to the service to check that a person filled it in. reCAPTCHA: [terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy). Turnstile: [terms](https://www.cloudflare.com/website-terms/), [privacy policy](https://www.cloudflare.com/privacypolicy/).
+
 == Screenshots ==
 
 1. The Menu Items canvas — the account menu as customers see it; drag to reorder, switch items on or off, and edit any item beside it.
@@ -170,6 +180,7 @@ Yes. They are WooCommerce coupons, listed under Marketing → Coupons, limited t
 * New - Optional card layout for the Orders, order details and Downloads pages.
 * New - Customers can crop their profile picture or take one with their camera.
 * New - Show a saved Elementor template as the content of any account page.
+* New - Block email domains, confirm new sign-ups by email, and add reCAPTCHA or Turnstile.
 
 * New - Smart tags for billing and shipping addresses, companies, today's date, time and customer ID.
 * New - Show menu items and banners to everyone except some roles, or to chosen customers.

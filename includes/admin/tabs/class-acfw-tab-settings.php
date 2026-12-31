@@ -90,6 +90,10 @@ if ( ! class_exists( 'ACFW_Tab_Settings' ) ) {
 					'label' => __( 'Orders & privacy', 'my-account-dashboard-builder' ),
 					'icon'  => 'cart',
 				),
+				'login'   => array(
+					'label' => __( 'Sign-up & login', 'my-account-dashboard-builder' ),
+					'icon'  => 'shield',
+				),
 				'presets' => array(
 					'label' => __( 'Presets & Reset', 'my-account-dashboard-builder' ),
 					'icon'  => 'art',
@@ -401,6 +405,12 @@ if ( ! class_exists( 'ACFW_Tab_Settings' ) ) {
 			</div>
 			<?php endif; // Orders section. ?>
 
+			<?php
+			if ( 'login' === $section ) {
+				$this->render_login_section();
+			}
+			?>
+
 			<?php if ( 'presets' === $section ) : ?>
 			<div class="acfw-card">
 				<div class="acfw-presets">
@@ -445,6 +455,85 @@ if ( ! class_exists( 'ACFW_Tab_Settings' ) ) {
 			?>
 			</div><!-- .acfw-subnav-body -->
 			</div><!-- .acfw-subnav-layout -->
+			<?php
+		}
+
+		/**
+		 * Settings → Sign-up & login: blocked domains, email confirmation and a CAPTCHA.
+		 */
+		protected function render_login_section() {
+			$provider = acfw_sanitize_captcha_provider( get_option( 'acfw_captcha', 'none' ) );
+			$forms    = acfw_sanitize_captcha_forms( get_option( 'acfw_captcha_forms', array( 'login', 'register' ) ) );
+			$choices  = array(
+				'login'        => __( 'Log in', 'my-account-dashboard-builder' ),
+				'register'     => __( 'Sign up', 'my-account-dashboard-builder' ),
+				'lostpassword' => __( 'Lost password', 'my-account-dashboard-builder' ),
+			);
+			?>
+			<div class="acfw-card">
+				<div class="acfw-panel-head">
+					<span class="acfw-panel-icon dashicons dashicons-shield" aria-hidden="true"></span>
+					<div class="acfw-panel-heading">
+						<h2><?php esc_html_e( 'Sign-up & login', 'my-account-dashboard-builder' ); ?></h2>
+						<p><?php esc_html_e( 'Keep fake and unwanted accounts out', 'my-account-dashboard-builder' ); ?></p>
+					</div>
+				</div>
+				<form method="post" action="options.php">
+					<?php settings_fields( ACFW_Admin::SETTINGS_GROUP_LOGIN ); ?>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><label for="acfw-blocked-domains"><?php esc_html_e( 'Blocked email domains', 'my-account-dashboard-builder' ); ?></label></th>
+							<td>
+								<textarea id="acfw-blocked-domains" name="acfw_blocked_domains" rows="5" class="large-text code" placeholder="mailinator.com"><?php echo esc_textarea( implode( "\n", ACFW_Registration::blocked_domains() ) ); ?></textarea>
+								<p class="acfw-control-hint"><?php esc_html_e( 'One per line. Nobody can sign up with an address at these domains or their subdomains, on My Account or at checkout. Existing accounts are not affected.', 'my-account-dashboard-builder' ); ?></p>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Confirm email address', 'my-account-dashboard-builder' ); ?></th>
+							<td>
+								<div class="acfw-switch-row">
+									<label class="acfw-switch acfw-switch-lg">
+										<input type="checkbox" name="acfw_verify_email" value="yes" <?php checked( 'yes', get_option( 'acfw_verify_email', 'no' ) ); ?> />
+										<span class="acfw-switch-slider"></span>
+									</label>
+									<span class="acfw-control-hint"><?php esc_html_e( 'People who sign up on the My Account page are emailed a link, and can log in once they have opened it. Accounts made at checkout or by you, and existing accounts, are not asked. Confirm an address yourself from Users.', 'my-account-dashboard-builder' ); ?></span>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="acfw-captcha"><?php esc_html_e( 'CAPTCHA', 'my-account-dashboard-builder' ); ?></label></th>
+							<td>
+								<select id="acfw-captcha" name="acfw_captcha">
+									<option value="none" <?php selected( $provider, 'none' ); ?>><?php esc_html_e( 'Off', 'my-account-dashboard-builder' ); ?></option>
+									<?php foreach ( ACFW_Registration::captcha_providers() as $slug => $service ) : ?>
+										<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $provider, $slug ); ?>><?php echo esc_html( $service['label'] ); ?></option>
+									<?php endforeach; ?>
+								</select>
+								<p class="acfw-inline-fields">
+									<label class="acfw-inline-field">
+										<span><?php esc_html_e( 'Site key', 'my-account-dashboard-builder' ); ?></span>
+										<input type="text" class="regular-text code" name="acfw_captcha_site_key" value="<?php echo esc_attr( get_option( 'acfw_captcha_site_key', '' ) ); ?>" autocomplete="off" />
+									</label>
+									<label class="acfw-inline-field">
+										<span><?php esc_html_e( 'Secret key', 'my-account-dashboard-builder' ); ?></span>
+										<input type="password" class="regular-text code" name="acfw_captcha_secret" value="<?php echo esc_attr( get_option( 'acfw_captcha_secret', '' ) ); ?>" autocomplete="new-password" />
+									</label>
+								</p>
+								<fieldset class="acfw-inline-fields">
+									<legend class="screen-reader-text"><?php esc_html_e( 'Forms to protect', 'my-account-dashboard-builder' ); ?></legend>
+									<?php foreach ( $choices as $form => $form_label ) : ?>
+										<label class="acfw-inline-field"><input type="checkbox" name="acfw_captcha_forms[]" value="<?php echo esc_attr( $form ); ?>" <?php checked( in_array( $form, $forms, true ) ); ?> /> <?php echo esc_html( $form_label ); ?></label>
+									<?php endforeach; ?>
+								</fieldset>
+								<p class="acfw-control-hint"><?php esc_html_e( 'Shown on the My Account forms ( not wp-login.php ) once both keys are filled in. Each answer, with the visitor\'s IP address, is sent to Google or Cloudflare to check it: mention this in your privacy policy. The secret key is never exported.', 'my-account-dashboard-builder' ); ?></p>
+							</td>
+						</tr>
+					</table>
+					<div class="acfw-form-footer">
+						<?php submit_button( __( 'Save changes', 'my-account-dashboard-builder' ), 'primary', 'submit', false ); ?>
+					</div>
+				</form>
+			</div>
 			<?php
 		}
 	}
