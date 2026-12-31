@@ -18,7 +18,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  *
  * @var array
  */
-$acfw_user_meta = array( 'acfw_avatar_id', 'acfw_last_login', 'acfw_order_stats', 'acfw_addresses' );
+$acfw_user_meta = array( 'acfw_avatar_id', 'acfw_last_login', 'acfw_order_stats', 'acfw_order_monthly', 'acfw_addresses' );
 
 /**
  * User meta key prefixes: one key per offer ( acfw_offer_{banner} ) and per

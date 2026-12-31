@@ -607,11 +607,18 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 			if ( 'yes' === get_option( 'acfw_stat_refunds', 'no' ) ) {
 				$cards[] = $this->stat_card( 'undo', __( 'Refunds', 'my-account-dashboard-builder' ), $by_status['refunded'] ?? 0, $orders_url );
 			}
+			if ( 'yes' === get_option( 'acfw_stat_aov', 'no' ) && function_exists( 'wc_get_customer_total_spent' ) ) {
+				$cards[] = $this->stat_card( 'chart-line', __( 'Average order', 'my-account-dashboard-builder' ), wc_price( acfw_average_order_value( wc_get_customer_total_spent( $user_id ), $by_status ) ), $orders_url );
+			}
 			if ( 'yes' === get_option( 'acfw_stat_downloads', 'yes' ) && function_exists( 'wc_get_customer_available_downloads' ) ) {
 				$cards[] = $this->stat_card( 'download', __( 'Downloads', 'my-account-dashboard-builder' ), (int) acfw_endpoint_count( 'downloads', $user_id ), $this->visible_endpoint_url( 'downloads' ) );
 			}
 			if ( 'yes' === get_option( 'acfw_stat_points', 'no' ) ) {
 				$cards[] = $this->stat_card( 'star-filled', __( 'Reward points', 'my-account-dashboard-builder' ), acfw_points_balance( $user ) );
+			}
+			$wishlist = 'yes' === get_option( 'acfw_stat_wishlist', 'no' ) ? acfw_wishlist_count() : null;
+			if ( null !== $wishlist ) {
+				$cards[] = $this->stat_card( 'heart', __( 'Wishlist', 'my-account-dashboard-builder' ), $wishlist, $this->visible_endpoint_url( 'wishlist' ) );
 			}
 
 			$html = '';
@@ -635,6 +642,11 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 			// Orders-by-status pie ( donut ) chart.
 			if ( 'yes' === get_option( 'acfw_stat_piechart', 'no' ) && array_sum( $by_status ) > 0 ) {
 				$html .= $this->orders_pie_chart( $by_status );
+			}
+
+			$monthly = 'yes' === get_option( 'acfw_stat_monthly', 'no' ) ? ACFW_Order_Stats::monthly( $user_id ) : array();
+			if ( array_sum( $monthly ) > 0 ) {
+				$html .= $this->monthly_chart( $monthly );
 			}
 
 			if ( $html ) {
@@ -724,6 +736,48 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 				$segs,
 				(int) $total,
 				$legend
+			);
+		}
+
+		/**
+		 * Inline SVG bar chart of spending per month, with a table for screen readers.
+		 *
+		 * @param array $months Month ( Y-m ) => total, oldest first.
+		 * @return string
+		 */
+		protected function monthly_chart( $months ) {
+			$max   = max( $months );
+			$bars  = '';
+			$rows  = '';
+			$i     = 0;
+			$total = array_sum( $months );
+
+			foreach ( $months as $month => $amount ) {
+				$time   = strtotime( $month . '-15' );
+				$name   = wp_date( 'F Y', $time );
+				$money  = wp_strip_all_tags( wc_price( $amount ) );
+				$height = $amount > 0 ? max( 3, round( 110 * $amount / $max, 1 ) ) : 2;
+				$bars  .= sprintf(
+					'<rect class="acfw-bar%1$s" x="%2$d" y="%3$F" width="20" height="%4$F" rx="3"><title>%5$s</title></rect><text x="%6$d" y="142" text-anchor="middle" class="acfw-bars-month">%7$s</text>',
+					$amount > 0 ? '' : ' is-empty',
+					$i * 30 + 5,
+					120 - $height,
+					$height,
+					esc_html( $name . ': ' . $money ),
+					$i * 30 + 15,
+					esc_html( wp_date( 'M', $time ) )
+				);
+				$rows  .= sprintf( '<tr><th scope="row">%s</th><td>%s</td></tr>', esc_html( $name ), esc_html( $money ) );
+				++$i;
+			}
+
+			return sprintf(
+				'<div class="acfw-bars"><p class="acfw-bars-title">%1$s <strong>%2$s</strong></p><svg viewBox="0 0 360 150" class="acfw-bars-svg" aria-hidden="true" focusable="false">%3$s</svg><table class="acfw-sr"><caption>%4$s</caption>%5$s</table></div>',
+				esc_html__( 'Spent in the last 12 months', 'my-account-dashboard-builder' ),
+				wp_kses_post( wc_price( $total ) ),
+				$bars,
+				esc_html__( 'Spending by month', 'my-account-dashboard-builder' ),
+				$rows
 			);
 		}
 

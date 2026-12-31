@@ -30,6 +30,13 @@ if ( ! class_exists( 'ACFW_Order_Stats' ) ) {
 		const META = 'acfw_order_stats';
 
 		/**
+		 * User meta key holding the cached spending by month.
+		 *
+		 * @var string
+		 */
+		const MONTHLY_META = 'acfw_order_monthly';
+
+		/**
 		 * Maximum age of a cached entry, in seconds. Order events clear the
 		 * cache sooner; this only bounds what a missed event could leave.
 		 *
@@ -84,6 +91,7 @@ if ( ! class_exists( 'ACFW_Order_Stats' ) ) {
 			$user_id = absint( $user_id );
 			if ( $user_id ) {
 				delete_user_meta( $user_id, self::META );
+				delete_user_meta( $user_id, self::MONTHLY_META );
 			}
 		}
 
@@ -175,6 +183,61 @@ if ( ! class_exists( 'ACFW_Order_Stats' ) ) {
 			}
 
 			return $stats;
+		}
+
+		/**
+		 * What a customer spent in each of the last 12 months, oldest first.
+		 *
+		 * Paid orders only, the same orders WooCommerce counts in Total spent.
+		 *
+		 * @param int $user_id Customer ID.
+		 * @return array Month ( Y-m, site timezone ) => total spent.
+		 */
+		public static function monthly( $user_id ) {
+			$user_id = absint( $user_id );
+			$months  = acfw_last_months( 12 );
+
+			if ( ! $user_id || ! function_exists( 'wc_get_orders' ) || ! function_exists( 'wc_get_is_paid_statuses' ) ) {
+				return $months;
+			}
+
+			$cached = get_user_meta( $user_id, self::MONTHLY_META, true );
+			// A cache from last month has the wrong 12 months.
+			if ( is_array( $cached ) && isset( $cached['time'], $cached['months'] ) && array_keys( $months ) === array_keys( (array) $cached['months'] ) && ( time() - (int) $cached['time'] ) < self::TTL ) {
+				return $cached['months'];
+			}
+
+			$start  = current_datetime()->modify( 'first day of this month' )->setTime( 0, 0 )->modify( '-11 months' );
+			$orders = wc_get_orders(
+				array(
+					'customer_id'  => $user_id,
+					'status'       => wc_get_is_paid_statuses(),
+					'type'         => 'shop_order',
+					'date_created' => '>=' . $start->getTimestamp(),
+					'limit'        => -1,
+				)
+			);
+
+			foreach ( (array) $orders as $order ) {
+				$created = is_object( $order ) ? $order->get_date_created() : null;
+				$month   = $created ? $created->date( 'Y-m' ) : '';
+				if ( isset( $months[ $month ] ) ) {
+					$months[ $month ] += (float) $order->get_total();
+				}
+			}
+
+			if ( ! ( class_exists( 'ACFW_View_As' ) && ACFW_View_As::active() ) ) {
+				update_user_meta(
+					$user_id,
+					self::MONTHLY_META,
+					array(
+						'time'   => time(),
+						'months' => $months,
+					)
+				);
+			}
+
+			return $months;
 		}
 	}
 }

@@ -1398,6 +1398,54 @@
   flex: 0 0 12px;
 }
 
+.acfw-bars {
+  position: relative;
+  max-width: 420px;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid var(--acfw-border, #e1e1e1);
+  border-radius: var(--acfw-radius, 4px);
+  text-align: left;
+}
+
+.acfw-dashboard-stats.acfw-align-center .acfw-bars {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.acfw-dashboard-stats.acfw-align-right .acfw-bars {
+  margin-left: auto;
+}
+
+.acfw-bars-title {
+  margin: 0 0 10px;
+  font-size: 0.9em;
+  color: var(--acfw-muted, #6b7280);
+}
+
+.acfw-bars-title strong {
+  color: var(--acfw-text, #383838);
+}
+
+.acfw-bars-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.acfw-bar {
+  fill: var(--acfw-accent, #2563eb);
+}
+
+.acfw-bar.is-empty {
+  fill: var(--acfw-border, #e1e1e1);
+}
+
+.acfw-bars-month {
+  font-size: 10px;
+  fill: var(--acfw-muted, #6b7280);
+}
+
 /* =========================================================================
    Layout: theme style – strip plugin styling, inherit the theme's look
    ========================================================================= */

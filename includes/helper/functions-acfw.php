@@ -345,6 +345,61 @@ function acfw_points_balance( $user ) {
 }
 
 /**
+ * Average value of a customer's paid orders.
+ *
+ * @param float $spent     Total spent ( paid orders, as WooCommerce counts it ).
+ * @param array $by_status Order counts keyed by status slug.
+ * @return float 0 when nothing is paid yet.
+ */
+function acfw_average_order_value( $spent, $by_status ) {
+	$paid  = function_exists( 'wc_get_is_paid_statuses' ) ? wc_get_is_paid_statuses() : array( 'processing', 'completed' );
+	$count = 0;
+	foreach ( (array) $paid as $status ) {
+		$count += (int) ( $by_status[ $status ] ?? 0 );
+	}
+	return $count > 0 ? (float) $spent / $count : 0.0;
+}
+
+/**
+ * The last months up to this one, oldest first, in the site timezone.
+ *
+ * @param int $count How many months.
+ * @return array Month ( Y-m ) => 0.0.
+ */
+function acfw_last_months( $count = 12 ) {
+	$first  = current_datetime()->modify( 'first day of this month' )->setTime( 0, 0 );
+	$months = array();
+	for ( $i = max( 1, (int) $count ) - 1; $i >= 0; $i-- ) {
+		$months[ $first->modify( '-' . $i . ' months' )->format( 'Y-m' ) ] = 0.0;
+	}
+	return $months;
+}
+
+/**
+ * Products in the current customer's wishlist ( YITH or TI WooCommerce Wishlist ).
+ *
+ * @return int|null Null when no wishlist plugin can tell.
+ */
+function acfw_wishlist_count() {
+	$count = null;
+	if ( function_exists( 'yith_wcwl_count_all_products' ) ) {
+		$count = yith_wcwl_count_all_products();
+	} elseif ( is_callable( array( 'TInvWL_Public_WishlistCounter', 'instance' ) ) ) {
+		$counter = TInvWL_Public_WishlistCounter::instance();
+		$count   = is_callable( array( $counter, 'counter' ) ) ? $counter->counter() : null;
+	}
+
+	/**
+	 * Filters the number of products in the current customer's wishlist.
+	 *
+	 * @param int|null $count Null hides the Wishlist card.
+	 */
+	$count = apply_filters( 'acfw_wishlist_count', $count );
+
+	return null === $count ? null : absint( $count );
+}
+
+/**
  * Active membership plan name ( WooCommerce Memberships, when active ).
  *
  * @param WP_User|int $user User object or ID.
@@ -605,10 +660,13 @@ function acfw_owned_option_keys() {
 			'acfw_stat_pending',
 			'acfw_stat_spent',
 			'acfw_stat_refunds',
+			'acfw_stat_aov',
+			'acfw_stat_wishlist',
 			'acfw_stat_downloads',
 			'acfw_stat_points',
 			'acfw_stat_latest',
 			'acfw_stat_piechart',
+			'acfw_stat_monthly',
 			'acfw_pin_enable',
 			'acfw_sticky_menu',
 			'acfw_collapsible',

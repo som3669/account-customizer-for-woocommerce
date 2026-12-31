@@ -341,9 +341,12 @@ if ( ! class_exists( 'ACFW_Design' ) ) {
 				'acfw_stat_spent'        => $toggle( 'dashboard', __( 'Total spent', 'my-account-dashboard-builder' ), 'yes' ),
 				'acfw_stat_downloads'    => $toggle( 'dashboard', __( 'Downloads', 'my-account-dashboard-builder' ), 'yes' ),
 				'acfw_stat_refunds'      => $toggle( 'dashboard', __( 'Refunds', 'my-account-dashboard-builder' ), 'no' ),
+				'acfw_stat_aov'          => $toggle( 'dashboard', __( 'Average order', 'my-account-dashboard-builder' ), 'no' ),
+				'acfw_stat_wishlist'     => $toggle( 'dashboard', __( 'Wishlist', 'my-account-dashboard-builder' ), 'no' ),
 				'acfw_stat_points'       => $toggle( 'dashboard', __( 'Reward points', 'my-account-dashboard-builder' ), 'no' ),
 				'acfw_stat_latest'       => $toggle( 'dashboard', __( 'Latest order', 'my-account-dashboard-builder' ), 'no' ),
 				'acfw_stat_piechart'     => $toggle( 'dashboard', __( 'Orders by status chart', 'my-account-dashboard-builder' ), 'no' ),
+				'acfw_stat_monthly'      => $toggle( 'dashboard', __( 'Spending by month chart', 'my-account-dashboard-builder' ), 'no' ),
 				'acfw_dashboard_tiles'   => $toggle( 'dashboard', __( 'Shortcut tiles', 'my-account-dashboard-builder' ), 'no', false, __( 'A tile for every page in the menu.', 'my-account-dashboard-builder' ) ),
 				'acfw_profile_meter'     => $toggle( 'dashboard', __( 'Profile completeness', 'my-account-dashboard-builder' ), 'no' ),
 
@@ -359,7 +362,7 @@ if ( ! class_exists( 'ACFW_Design' ) ) {
 			);
 
 			// Stat cards only apply while the numbers are on.
-			foreach ( array( 'acfw_stat_orders', 'acfw_stat_pending', 'acfw_stat_spent', 'acfw_stat_downloads', 'acfw_stat_refunds', 'acfw_stat_points', 'acfw_stat_latest', 'acfw_stat_piechart' ) as $stat ) {
+			foreach ( array( 'acfw_stat_orders', 'acfw_stat_pending', 'acfw_stat_spent', 'acfw_stat_downloads', 'acfw_stat_refunds', 'acfw_stat_aov', 'acfw_stat_wishlist', 'acfw_stat_points', 'acfw_stat_latest', 'acfw_stat_piechart', 'acfw_stat_monthly' ) as $stat ) {
 				$fields[ $stat ]['parent'] = 'acfw_dashboard_stats';
 			}
 			foreach ( array( 'acfw_avatar_image', 'acfw_avatar_shape', 'acfw_avatar_align', 'acfw_avatar_size', 'acfw_avatar_show_name', 'acfw_avatar_show_role', 'acfw_avatar_upload' ) as $avatar ) {
@@ -429,9 +432,12 @@ if ( ! class_exists( 'ACFW_Design' ) ) {
 				'acfw_stat_spent'        => __( 'How much the customer has spent in all.', 'my-account-dashboard-builder' ),
 				'acfw_stat_downloads'    => __( 'How many files the customer can download.', 'my-account-dashboard-builder' ),
 				'acfw_stat_refunds'      => __( 'How many refunds the customer has had.', 'my-account-dashboard-builder' ),
+				'acfw_stat_aov'          => __( 'What the customer spends per paid order, on average.', 'my-account-dashboard-builder' ),
+				'acfw_stat_wishlist'     => __( 'How many products are in the customer’s wishlist. Needs YITH or TI WooCommerce Wishlist.', 'my-account-dashboard-builder' ),
 				'acfw_stat_points'       => __( 'The customer’s reward points balance.', 'my-account-dashboard-builder' ),
 				'acfw_stat_latest'       => __( 'The customer’s most recent order.', 'my-account-dashboard-builder' ),
 				'acfw_stat_piechart'     => __( 'A chart of the customer’s orders by status.', 'my-account-dashboard-builder' ),
+				'acfw_stat_monthly'      => __( 'A bar chart of what the customer spent in each of the last 12 months.', 'my-account-dashboard-builder' ),
 				'acfw_dashboard_tiles'   => __( 'A grid of shortcuts to the pages in the menu.', 'my-account-dashboard-builder' ),
 				'acfw_profile_meter'     => __( 'How complete the customer’s profile is, and what is still missing.', 'my-account-dashboard-builder' ),
 				'acfw_dashboard_layout'  => __( 'The order of the parts of the dashboard, and which of them show.', 'my-account-dashboard-builder' ),
