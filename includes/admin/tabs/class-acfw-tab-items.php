@@ -504,11 +504,14 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 		 */
 		protected function add_from_canvas( $add, $items, $profile = '' ) {
 			$label = isset( $add['label'] ) ? sanitize_text_field( (string) $add['label'] ) : '';
+			$type  = isset( $add['type'] ) ? sanitize_key( (string) $add['type'] ) : 'endpoint';
+			$type  = in_array( $type, ACFW_Items::ITEM_TYPES, true ) ? $type : 'endpoint';
+			if ( '' === $label && 'separator' === $type ) {
+				$label = __( 'Separator', 'my-account-dashboard-builder' );
+			}
 			if ( '' === $label ) {
 				return '';
 			}
-			$type   = isset( $add['type'] ) ? sanitize_key( (string) $add['type'] ) : 'endpoint';
-			$type   = in_array( $type, ACFW_Items::ITEM_TYPES, true ) ? $type : 'endpoint';
 			$after  = isset( $add['after'] ) ? acfw_sanitize_key( (string) $add['after'] ) : '';
 			$parent = isset( $add['parent'] ) ? acfw_sanitize_key( (string) $add['parent'] ) : '';
 
@@ -710,10 +713,12 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 							<div class="acfw-segments acfw-add-types" role="radiogroup" aria-label="<?php esc_attr_e( 'What to add', 'my-account-dashboard-builder' ); ?>">
 								<?php
 								$acfw_types = array(
-									'endpoint' => array( __( 'Endpoint', 'my-account-dashboard-builder' ), __( 'A page of its own under My Account, with your content.', 'my-account-dashboard-builder' ) ),
-									'group'    => array( __( 'Group', 'my-account-dashboard-builder' ), __( 'A heading that opens to show the items you drop into it.', 'my-account-dashboard-builder' ) ),
-									'link'     => array( __( 'Link', 'my-account-dashboard-builder' ), __( 'Any address, on this site or another.', 'my-account-dashboard-builder' ) ),
-									'page'     => array( __( 'Page', 'my-account-dashboard-builder' ), __( 'One of your WordPress pages.', 'my-account-dashboard-builder' ) ),
+									'endpoint'  => array( __( 'Endpoint', 'my-account-dashboard-builder' ), __( 'A page of its own under My Account, with your content.', 'my-account-dashboard-builder' ) ),
+									'group'     => array( __( 'Group', 'my-account-dashboard-builder' ), __( 'A heading that opens to show the items you drop into it.', 'my-account-dashboard-builder' ) ),
+									'link'      => array( __( 'Link', 'my-account-dashboard-builder' ), __( 'Any address, on this site or another.', 'my-account-dashboard-builder' ) ),
+									'page'      => array( __( 'Page', 'my-account-dashboard-builder' ), __( 'One of your WordPress pages.', 'my-account-dashboard-builder' ) ),
+									'heading'   => array( __( 'Heading', 'my-account-dashboard-builder' ), __( 'A title between items, to name the ones under it. It links nowhere.', 'my-account-dashboard-builder' ) ),
+									'separator' => array( __( 'Separator', 'my-account-dashboard-builder' ), __( 'A line between items. Its label shows only here, to tell it apart.', 'my-account-dashboard-builder' ) ),
 								);
 								foreach ( $acfw_types as $acfw_type => $acfw_meta ) :
 									?>
@@ -863,7 +868,7 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 			<?php if ( $off ) : ?>
 				<span class="acfw-canvas-flag" title="<?php esc_attr_e( 'This feature is switched off in Settings, so customers do not see this item.', 'my-account-dashboard-builder' ); ?>"><?php esc_html_e( 'Off in Settings', 'my-account-dashboard-builder' ); ?></span>
 			<?php endif; ?>
-			<?php if ( 'group' !== $type ) : ?>
+			<?php if ( 'group' !== $type && ! acfw_is_divider( $item ) ) : ?>
 				<span class="acfw-count acfw-count-text"<?php echo empty( $item['badge'] ) ? ' hidden' : ''; ?>><?php echo esc_html( $item['badge'] ?? '' ); ?></span>
 			<?php endif; ?>
 			<?php
@@ -944,7 +949,7 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 			if ( 'page' === $type ) {
 				return ! empty( $item['page_id'] ) ? wp_make_link_relative( (string) get_permalink( (int) $item['page_id'] ) ) : '';
 			}
-			if ( 'group' === $type ) {
+			if ( 'group' === $type || acfw_is_divider( $item ) ) {
 				return '';
 			}
 			$url = 'dashboard' === $key ? acfw_dashboard_url() : wc_get_endpoint_url( $key, '', wc_get_page_permalink( 'myaccount' ) );
@@ -973,11 +978,14 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 			$is_custom   = 'endpoint' === $type && ! ACFW()->items->is_default( $key );
 			$base        = trailingslashit( wp_make_link_relative( wc_get_page_permalink( 'myaccount' ) ) );
 			$type_labels = array(
-				'endpoint' => __( 'Endpoint', 'my-account-dashboard-builder' ),
-				'group'    => __( 'Group', 'my-account-dashboard-builder' ),
-				'link'     => __( 'Link', 'my-account-dashboard-builder' ),
-				'page'     => __( 'Page', 'my-account-dashboard-builder' ),
+				'endpoint'  => __( 'Endpoint', 'my-account-dashboard-builder' ),
+				'group'     => __( 'Group', 'my-account-dashboard-builder' ),
+				'link'      => __( 'Link', 'my-account-dashboard-builder' ),
+				'page'      => __( 'Page', 'my-account-dashboard-builder' ),
+				'heading'   => __( 'Heading', 'my-account-dashboard-builder' ),
+				'separator' => __( 'Separator', 'my-account-dashboard-builder' ),
 			);
+			$is_divider  = acfw_is_divider( $item );
 			$sections    = array( 'general' => __( 'General', 'my-account-dashboard-builder' ) );
 			if ( 'endpoint' === $type ) {
 				$sections['content'] = __( 'Content', 'my-account-dashboard-builder' );
@@ -1080,7 +1088,13 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 						</div>
 					<?php endif; ?>
 
-					<?php if ( 'group' === $type ) : ?>
+					<?php if ( 'separator' === $type ) : ?>
+						<p class="acfw-hint"><?php esc_html_e( 'The label shows only in this list. Customers see a line.', 'my-account-dashboard-builder' ); ?></p>
+					<?php endif; ?>
+
+					<?php if ( $is_divider ) : ?>
+						<?php // A heading or separator has no badge, icon or address. ?>
+					<?php elseif ( 'group' === $type ) : ?>
 						<div class="acfw-field">
 							<label for="<?php echo esc_attr( $uid . '-open' ); ?>"><?php esc_html_e( 'Start expanded', 'my-account-dashboard-builder' ); ?></label>
 							<label class="acfw-switch acfw-switch-lg"><input type="checkbox" id="<?php echo esc_attr( $uid . '-open' ); ?>" name="<?php echo esc_attr( $name ); ?>[open]" value="1" <?php checked( ! empty( $item['open'] ) ); ?> /><span class="acfw-switch-slider"></span></label>
@@ -1094,6 +1108,7 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 						</div>
 					<?php endif; ?>
 
+					<?php if ( ! $is_divider ) : ?>
 					<div class="acfw-field">
 						<span class="acfw-field-label"><?php esc_html_e( 'Icon', 'my-account-dashboard-builder' ); ?></span>
 						<div class="acfw-icon-source" role="radiogroup" aria-label="<?php esc_attr_e( 'Icon', 'my-account-dashboard-builder' ); ?>">
@@ -1117,6 +1132,7 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 						<span class="acfw-field-label"><?php esc_html_e( 'Your image', 'my-account-dashboard-builder' ); ?></span>
 						<?php $this->uploader( $name . '[icon_url]', $item['icon_url'] ?? '' ); ?>
 					</div>
+					<?php endif; ?>
 				</section>
 
 				<?php if ( 'endpoint' === $type ) : ?>

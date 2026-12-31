@@ -18,7 +18,7 @@ if ( ! class_exists( 'ACFW_Items' ) ) {
 	 */
 	class ACFW_Items {
 
-		const ITEM_TYPES = array( 'endpoint', 'group', 'link', 'page' );
+		const ITEM_TYPES = array( 'endpoint', 'group', 'link', 'page', 'heading', 'separator' );
 
 		/**
 		 * Resolved items (order option merged with per-item options + defaults).

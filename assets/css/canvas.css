@@ -119,6 +119,41 @@
   height: 0 !important;
 }
 .acfw-canvas-page {
+  /* ---- Headings and separators between items ---- */
+}
+.acfw-canvas-page .acfw-menu .acfw-menu-heading {
+  display: block;
+  padding: 12px 14px 4px;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--acfw-muted, #6b7280);
+}
+.acfw-canvas-page .acfw-menu ul .acfw-type-separator {
+  height: 0;
+  margin: 6px 14px;
+  border-top: 1px solid var(--acfw-border, #e1e1e1);
+}
+.acfw-canvas-page .acfw-menu.layout-tabs .acfw-type-heading,
+.acfw-canvas-page .acfw-menu.position-horizontal .acfw-type-heading {
+  display: none;
+}
+.acfw-canvas-page .acfw-menu.layout-tabs ul .acfw-type-separator,
+.acfw-canvas-page .acfw-menu.position-horizontal ul .acfw-type-separator {
+  align-self: stretch;
+  height: auto;
+  margin: 8px 6px;
+  border-top: 0;
+  border-left: 1px solid var(--acfw-border, #e1e1e1);
+}
+@media (min-width: 783px) {
+  .acfw-canvas-page .acfw-menu.is-collapsed .acfw-type-heading {
+    display: none;
+  }
+}
+.acfw-canvas-page {
   /* ---- Item base ---- */
 }
 .acfw-canvas-page .acfw-menu .acfw-menu-item > a,
@@ -2714,6 +2749,35 @@
 .acfw-canvas-page .acfw-canvas-menu .acfw-type-group.is-selected > .acfw-group-toggle {
   background: var(--acfw-hover-bg, var(--acfw-accent-tint));
   color: var(--acfw-active, var(--acfw-accent));
+}
+
+.acfw-canvas-page .acfw-canvas-menu ul .acfw-type-separator {
+  height: auto;
+  margin: 0;
+  border-top: 0;
+}
+
+.acfw-canvas-page .acfw-canvas-menu .acfw-type-heading > .acfw-canvas-link > .acfw-label {
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acfw-muted, #6b7280);
+}
+
+.acfw-canvas-page .acfw-canvas-menu .acfw-type-separator > .acfw-canvas-link {
+  background-image: linear-gradient(var(--acfw-border, #e1e1e1), var(--acfw-border, #e1e1e1));
+  background-size: 100% 1px;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--acfw-muted, #6b7280);
+  font-size: 0.85em;
+}
+
+.acfw-canvas-page .acfw-canvas-menu .acfw-type-separator > .acfw-canvas-link > .acfw-label {
+  flex: 0 1 auto;
+  padding: 0 6px;
+  background: var(--acfw-surface, #fff);
 }
 
 .acfw-canvas-off {

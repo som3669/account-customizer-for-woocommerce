@@ -127,6 +127,9 @@
 				shown += show ? 1 : 0;
 			} );
 
+			// Headings and separators would divide a filtered list wrongly.
+			$list.find( '.acfw-menu-divider' ).toggle( '' === q );
+
 			var $empty = $menu.find( '.acfw-menu-empty' );
 			if ( ! $empty.length ) {
 				$empty = $( '<p class="acfw-menu-empty" role="status" hidden></p>' ).text( settings.searchEmpty || '' );

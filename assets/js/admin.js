@@ -1528,7 +1528,9 @@
 		// "Add item" posts the whole form, so nothing typed elsewhere is lost.
 		$addPop.on( 'click', '.acfw-add-submit', function ( e ) {
 			var $label = $addPop.find( '.acfw-add-label' );
-			if ( ! $.trim( $label.val() ) ) {
+			var type   = $addPop.find( 'input[name="acfw_add[type]"]:checked' ).val();
+			// A separator's label only names it in this list, so it may be left out.
+			if ( ! $.trim( $label.val() ) && 'separator' !== type ) {
 				e.preventDefault();
 				$addPop.find( '.acfw-add-error' ).prop( 'hidden', false );
 				$label.attr( 'aria-invalid', 'true' ).trigger( 'focus' );

@@ -714,7 +714,7 @@ function acfw_sanitize_order_tree( $tree, $depth = 0 ) {
 		return $clean;
 	}
 
-	$types = class_exists( 'ACFW_Items' ) ? ACFW_Items::ITEM_TYPES : array( 'endpoint', 'group', 'link', 'page' );
+	$types = class_exists( 'ACFW_Items' ) ? ACFW_Items::ITEM_TYPES : array( 'endpoint', 'group', 'link', 'page', 'heading', 'separator' );
 
 	foreach ( $tree as $key => $node ) {
 		// Drop percent-encoded octets left by older sanitize_title() keys so the
@@ -1644,9 +1644,11 @@ function acfw_get_block_editor_user_pattern_categories() {
  */
 function acfw_default_type_icon( $type ) {
 	$map  = array(
-		'group' => 'fas fa-folder',
-		'page'  => 'fas fa-file-alt',
-		'link'  => 'fas fa-link',
+		'group'     => 'fas fa-folder',
+		'page'      => 'fas fa-file-alt',
+		'link'      => 'fas fa-link',
+		'heading'   => 'fas fa-heading',
+		'separator' => 'fas fa-minus',
 	);
 	$icon = $map[ $type ] ?? 'dashicons-menu-alt';
 	return apply_filters( 'acfw_default_type_icon', $icon, $type );
@@ -2294,7 +2296,7 @@ function acfw_item_url( $key, $item ) {
 	if ( 'page' === $type ) {
 		return ! empty( $item['page_id'] ) ? (string) get_permalink( (int) $item['page_id'] ) : '';
 	}
-	if ( 'group' === $type || ! function_exists( 'wc_get_account_endpoint_url' ) ) {
+	if ( 'group' === $type || acfw_is_divider( $item ) || ! function_exists( 'wc_get_account_endpoint_url' ) ) {
 		return '';
 	}
 	// wc_get_account_endpoint_url() adds the logout nonce.
@@ -2540,4 +2542,80 @@ function acfw_default_page_options() {
 		'class'        => '',
 		'badge'        => '',
 	) + acfw_default_rule_options();
+}
+
+/**
+ * Default option set for a heading ( a title between menu items ).
+ *
+ * @return array
+ */
+function acfw_default_heading_options() {
+	return array(
+		'type'       => 'heading',
+		'label'      => '',
+		'active'     => true,
+		'visibility' => 'all',
+		'usr_roles'  => array(),
+		'class'      => '',
+	) + acfw_default_rule_options();
+}
+
+/**
+ * Default option set for a separator ( a line between menu items ).
+ *
+ * @return array
+ */
+function acfw_default_separator_options() {
+	return array(
+		'type'       => 'separator',
+		'label'      => '',
+		'active'     => true,
+		'visibility' => 'all',
+		'usr_roles'  => array(),
+		'class'      => '',
+	) + acfw_default_rule_options();
+}
+
+/**
+ * Whether an item only divides the menu ( a heading or a separator ) and links nowhere.
+ *
+ * @param array $item Item options.
+ * @return bool
+ */
+function acfw_is_divider( $item ) {
+	return in_array( $item['type'] ?? '', array( 'heading', 'separator' ), true );
+}
+
+/**
+ * Drop dividers that would divide nothing once hidden items are gone.
+ *
+ * A separator at either end or beside another separator goes, and so does a
+ * heading with no item under it before the next divider. Dropping one can
+ * strand another, so it repeats until nothing changes.
+ *
+ * @param array $items Visible items, in order.
+ * @return array
+ */
+function acfw_tidy_dividers( $items ) {
+	do {
+		$before = count( $items );
+		$keys   = array_keys( $items );
+		$out    = array();
+		foreach ( $keys as $i => $key ) {
+			$type = $items[ $key ]['type'] ?? '';
+			$next = isset( $keys[ $i + 1 ] ) ? $items[ $keys[ $i + 1 ] ] : null;
+			$last = $out ? end( $out ) : null;
+			if ( 'heading' === $type && ( null === $next || acfw_is_divider( $next ) ) ) {
+				continue;
+			}
+			if ( 'separator' === $type && ( null === $last || null === $next || 'separator' === ( $last['type'] ?? '' ) || 'separator' === ( $next['type'] ?? '' ) ) ) {
+				continue;
+			}
+			$out[ $key ] = $items[ $key ];
+		}
+		$items = $out;
+		$after = count( $items );
+	} while ( $after !== $before );
+
+	return $items;
 }

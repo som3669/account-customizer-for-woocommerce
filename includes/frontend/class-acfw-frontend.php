@@ -213,7 +213,7 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 					$items[ $key ]['children'] = $children;
 				}
 			}
-			return $items;
+			return acfw_tidy_dividers( $items );
 		}
 
 		/**
@@ -1286,6 +1286,29 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 		}
 
 		/**
+		 * Print a heading or a separator between menu items.
+		 *
+		 * Drawn here rather than in a template, so a theme that overrides the
+		 * menu templates still gets them.
+		 *
+		 * @param string $key  Item key.
+		 * @param array  $item Item options.
+		 */
+		protected function render_divider( $key, $item ) {
+			$classes = array( 'acfw-menu-divider', 'acfw-type-' . $item['type'], 'acfw-divider--' . sanitize_html_class( $key ) );
+			if ( ! empty( $item['class'] ) ) {
+				$classes[] = sanitize_html_class( $item['class'] );
+			}
+			$classes = implode( ' ', apply_filters( 'acfw_item_classes', $classes, $key, $item ) );
+
+			if ( 'separator' === $item['type'] ) {
+				printf( '<li class="%s" aria-hidden="true"></li>', esc_attr( $classes ) );
+				return;
+			}
+			printf( '<li class="%1$s"><span class="acfw-menu-heading">%2$s</span></li>', esc_attr( $classes ), esc_html( $item['label'] ?? '' ) );
+		}
+
+		/**
 		 * Render a single menu item (used by the template).
 		 *
 		 * @param string $key   Item key.
@@ -1293,6 +1316,11 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 		 * @param int    $depth 0 for a top-level item, 1 inside a group.
 		 */
 		public function render_item( $key, $item, $depth = 0 ) {
+
+			if ( acfw_is_divider( $item ) ) {
+				$this->render_divider( $key, $item );
+				return;
+			}
 
 			$type       = isset( $item['type'] ) ? $item['type'] : 'endpoint';
 			$classes    = array( 'acfw-menu-item', 'acfw-type-' . $type );

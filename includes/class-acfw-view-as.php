@@ -451,6 +451,9 @@ if ( ! class_exists( 'ACFW_View_As' ) ) {
 			$off  = class_exists( 'ACFW_Commerce' ) ? ACFW_Commerce::disabled_keys() : array();
 
 			foreach ( acfw_flatten_items( ACFW()->items->get_items() ) as $key => $item ) {
+				if ( acfw_is_divider( $item ) ) {
+					continue;
+				}
 				$why = array();
 				if ( isset( $item['active'] ) && ! $item['active'] ) {
 					$why[] = __( 'Switched off', 'my-account-dashboard-builder' );

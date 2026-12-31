@@ -153,7 +153,7 @@ if ( ! class_exists( 'ACFW_Nav_Menu' ) ) {
 				}
 				$children = array();
 				foreach ( acfw_flatten_items( ACFW()->frontend->visible_items() ) as $key => $child ) {
-					if ( 'group' === ( $child['type'] ?? '' ) ) {
+					if ( 'group' === ( $child['type'] ?? '' ) || acfw_is_divider( $child ) ) {
 						continue;
 					}
 					$link                        = clone $item;

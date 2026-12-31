@@ -255,6 +255,37 @@ $admin-accent: #2563eb;
 	color: var(--acfw-active, var(--acfw-accent));
 }
 
+// Headings and separators are rows here, so they can be picked and dragged:
+// a heading in its storefront small capitals, a separator as a ruled row.
+.acfw-canvas-page .acfw-canvas-menu ul .acfw-type-separator {
+	height: auto;
+	margin: 0;
+	border-top: 0;
+}
+
+.acfw-canvas-page .acfw-canvas-menu .acfw-type-heading > .acfw-canvas-link > .acfw-label {
+	font-size: 0.75em;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--acfw-muted, #6b7280);
+}
+
+.acfw-canvas-page .acfw-canvas-menu .acfw-type-separator > .acfw-canvas-link {
+	background-image: linear-gradient(var(--acfw-border, #e1e1e1), var(--acfw-border, #e1e1e1));
+	background-size: 100% 1px;
+	background-position: center;
+	background-repeat: no-repeat;
+	color: var(--acfw-muted, #6b7280);
+	font-size: 0.85em;
+}
+
+.acfw-canvas-page .acfw-canvas-menu .acfw-type-separator > .acfw-canvas-link > .acfw-label {
+	flex: 0 1 auto;
+	padding: 0 6px;
+	background: var(--acfw-surface, #fff);
+}
+
 // Hidden from customers: dimmed, with an eye.
 .acfw-canvas-off {
 	display: none;
