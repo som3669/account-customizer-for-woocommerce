@@ -83,6 +83,8 @@ function acfw_design_option_keys() {
 			'acfw_avatar_show_role',
 			'acfw_avatar_upload',
 			'acfw_avatar_upload_max',
+			'acfw_avatar_crop',
+			'acfw_avatar_camera',
 			'acfw_custom_css',
 		)
 	);
@@ -215,6 +217,8 @@ function acfw_design_option_defaults() {
 			'acfw_avatar_show_role'  => 'no',
 			'acfw_avatar_upload'     => 'no',
 			'acfw_avatar_upload_max' => 2048,
+			'acfw_avatar_crop'       => 'no',
+			'acfw_avatar_camera'     => 'no',
 			'acfw_custom_css'        => '',
 		)
 	);
@@ -245,6 +249,8 @@ function acfw_template_preserved_keys() {
 			'acfw_avatar_show_role',
 			'acfw_avatar_upload',
 			'acfw_avatar_upload_max',
+			'acfw_avatar_crop',
+			'acfw_avatar_camera',
 		)
 	);
 }

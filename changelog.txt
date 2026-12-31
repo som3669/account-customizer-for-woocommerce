@@ -7,6 +7,7 @@ Unreleased
 * New - Headings and separators to divide the account menu into sections.
 * New - Average order, wishlist and 12-month spending chart options for the dashboard account numbers.
 * New - Optional card layout for the Orders, order details and Downloads pages.
+* New - Customers can crop their profile picture or take one with their camera.
 
 2026-10-15 - version 1.0.3
 * Fix - Works cleanly alongside Advanced Coupons ( its menu no longer shows "undefined" ).

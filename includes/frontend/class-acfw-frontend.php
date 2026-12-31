@@ -320,7 +320,42 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 					'cancelAsk'         => class_exists( 'ACFW_Returns' ) && ACFW_Returns::cancel_enabled() ? __( 'Cancel this order?', 'my-account-dashboard-builder' ) : '',
 					'avatarRemoveMsg'   => __( 'Remove your profile picture?', 'my-account-dashboard-builder' ),
 					'avatarErrorMsg'    => __( 'Upload failed. Please try again.', 'my-account-dashboard-builder' ),
+					'avatarTools'       => $this->avatar_tools(),
 				)
+			);
+		}
+
+		/**
+		 * Settings for the avatar crop and camera dialog, false while both are off.
+		 *
+		 * @return array|false
+		 */
+		protected function avatar_tools() {
+			if ( ! class_exists( 'ACFW_Avatar' ) || ! ACFW_Avatar::enabled() ) {
+				return false;
+			}
+			$crop   = 'yes' === get_option( 'acfw_avatar_crop', 'no' );
+			$camera = 'yes' === get_option( 'acfw_avatar_camera', 'no' );
+			if ( ! $crop && ! $camera ) {
+				return false;
+			}
+
+			return array(
+				'crop'        => $crop,
+				'camera'      => $camera,
+				'round'       => 'square' !== get_option( 'acfw_avatar_shape', 'circle' ),
+				'maxBytes'    => ACFW_Avatar::max_bytes(),
+				'buttonClass' => acfw_button_class(),
+				'title'       => __( 'Profile picture', 'my-account-dashboard-builder' ),
+				'upload'      => __( 'Upload a picture', 'my-account-dashboard-builder' ),
+				'takePhoto'   => __( 'Take a photo', 'my-account-dashboard-builder' ),
+				'capture'     => __( 'Capture', 'my-account-dashboard-builder' ),
+				'cropHint'    => __( 'Drag the picture to move it, and zoom with the slider.', 'my-account-dashboard-builder' ),
+				'zoom'        => __( 'Zoom', 'my-account-dashboard-builder' ),
+				'save'        => __( 'Use this picture', 'my-account-dashboard-builder' ),
+				'cancel'      => __( 'Cancel', 'my-account-dashboard-builder' ),
+				'cameraError' => __( 'The camera could not be opened. Allow this site to use it, or upload a picture instead.', 'my-account-dashboard-builder' ),
+				'badImage'    => __( 'This picture could not be opened. Please choose another.', 'my-account-dashboard-builder' ),
 			);
 		}
 

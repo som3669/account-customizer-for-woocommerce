@@ -325,31 +325,33 @@
 		} );
 
 		/* ---- Customer avatar upload ---- */
+		var avatarTools = settings.avatarTools || false;
+		var avatarDialog = avatarTools && 'function' === typeof window.HTMLDialogElement && window.URL && HTMLCanvasElement.prototype.toBlob ? createAvatarDialog( avatarTools ) : null;
+		var avatarCamera = !! ( avatarDialog && avatarTools.camera && window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia );
+		var avatarCrop   = !! ( avatarDialog && avatarTools.crop );
+
 		$( '.acfw-avatar-uploadable' ).each( function () {
 			var $block   = $( this );
 			var $file    = $block.find( '.acfw-avatar-file' );
 			var $img     = $block.find( '.acfw-avatar-img' );
 			var $remove  = $block.find( '.acfw-avatar-remove' );
 			var $spinner = $block.find( '.acfw-avatar-spinner' );
+			var $edit    = $block.find( '.acfw-avatar-edit' );
 
 			function busy( on ) {
 				$block.toggleClass( 'is-busy', on );
 				$spinner.prop( 'hidden', ! on );
 			}
 
-			$block.on( 'click', '.acfw-avatar-edit', function () {
-				$file.trigger( 'click' );
-			} );
-
-			$file.on( 'change', function () {
-				if ( ! this.files || ! this.files.length ) {
-					return;
-				}
+			function send( file, name ) {
 				var data = new FormData();
 				data.append( 'action', 'acfw_avatar_upload' );
 				data.append( 'nonce', settings.avatarNonce );
-				data.append( 'avatar', this.files[ 0 ] );
-				this.value = '';
+				if ( name ) {
+					data.append( 'avatar', file, name );
+				} else {
+					data.append( 'avatar', file );
+				}
 
 				busy( true );
 				$.ajax( {
@@ -370,6 +372,30 @@
 				} ).always( function () {
 					busy( false );
 				} );
+			}
+
+			$block.on( 'click', '.acfw-avatar-edit', function () {
+				if ( avatarCamera ) {
+					avatarDialog.choose( this, function () {
+						$file.trigger( 'click' );
+					}, send );
+				} else {
+					$file.trigger( 'click' );
+				}
+			} );
+
+			$file.on( 'change', function () {
+				if ( ! this.files || ! this.files.length ) {
+					return;
+				}
+				var file = this.files[ 0 ];
+				this.value = '';
+				// A GIF would lose its animation on a canvas, so it goes up as it is.
+				if ( avatarCrop && /^image\/(jpeg|png|webp)$/.test( file.type ) ) {
+					avatarDialog.cropFile( $edit[ 0 ], file, send );
+				} else {
+					send( file );
+				}
 			} );
 
 			$remove.on( 'click', function () {
@@ -565,5 +591,354 @@
 			}
 		} );
 	} );
+
+	/**
+	 * The profile picture dialog: choose a source, take a photo, crop a square.
+	 *
+	 * @param {Object} tools Settings and strings from avatarTools.
+	 * @return {Object} choose() and cropFile().
+	 */
+	function createAvatarDialog( tools ) {
+		var dlg, body, stream, opener, onDone;
+		var ticket = 0;
+		var OUT    = 512;
+
+		function el( tag, cls, text ) {
+			var node = document.createElement( tag );
+			if ( cls ) {
+				node.className = cls;
+			}
+			if ( text ) {
+				node.textContent = text;
+			}
+			return node;
+		}
+
+		function button( text, primary ) {
+			var btn  = el( 'button', ( tools.buttonClass || 'button' ) + ( primary ? ' acfw-avatar-dialog-primary' : '' ), text );
+			btn.type = 'button';
+			return btn;
+		}
+
+		function stopCamera() {
+			if ( stream ) {
+				stream.getTracks().forEach( function ( track ) {
+					track.stop();
+				} );
+				stream = null;
+			}
+		}
+
+		function close() {
+			if ( dlg && dlg.open ) {
+				dlg.close();
+			}
+		}
+
+		function show( nodes ) {
+			if ( ! dlg ) {
+				dlg = el( 'dialog', 'acfw-avatar-dialog' );
+				dlg.setAttribute( 'aria-labelledby', 'acfw-avatar-dialog-title' );
+				var inner = el( 'div', 'acfw-avatar-dialog-inner' );
+				var title = el( 'h2', 'acfw-avatar-dialog-title', tools.title );
+				title.id  = 'acfw-avatar-dialog-title';
+				body      = el( 'div', 'acfw-avatar-dialog-body' );
+				inner.appendChild( title );
+				inner.appendChild( body );
+				dlg.appendChild( inner );
+				document.body.appendChild( dlg );
+				dlg.addEventListener( 'close', function () {
+					++ticket;
+					stopCamera();
+					body.textContent = '';
+					if ( opener && opener.focus ) {
+						opener.focus();
+					}
+				} );
+				// The dialog box itself has no padding, so a click on it is a click on the backdrop.
+				dlg.addEventListener( 'click', function ( e ) {
+					if ( e.target === dlg ) {
+						close();
+					}
+				} );
+			}
+			stopCamera();
+			body.textContent = '';
+			nodes.forEach( function ( node ) {
+				body.appendChild( node );
+			} );
+			if ( ! dlg.open ) {
+				dlg.showModal();
+			}
+			var first = body.querySelector( '[data-autofocus]' ) || body.querySelector( 'button:not([disabled]), input, [tabindex]' );
+			if ( first ) {
+				first.focus();
+			}
+		}
+
+		function row( buttons ) {
+			var wrap = el( 'div', 'acfw-avatar-dialog-actions' );
+			buttons.forEach( function ( btn ) {
+				wrap.appendChild( btn );
+			} );
+			return wrap;
+		}
+
+		function cancelButton() {
+			var btn = button( tools.cancel );
+			btn.addEventListener( 'click', close );
+			return btn;
+		}
+
+		function centreSquare( w, h ) {
+			var side = Math.min( w, h );
+			return { x: ( w - side ) / 2, y: ( h - side ) / 2, s: side };
+		}
+
+		// Draw the chosen square at up to 512px and hand the file to the uploader.
+		function finish( src, r, type ) {
+			var side = Math.max( 1, Math.min( OUT, Math.round( r.s ) ) );
+			var out  = document.createElement( 'canvas' );
+			out.width  = side;
+			out.height = side;
+			var ctx = out.getContext( '2d' );
+			if ( 'image/jpeg' === type ) {
+				ctx.fillStyle = '#fff';
+				ctx.fillRect( 0, 0, side, side );
+			}
+			ctx.imageSmoothingQuality = 'high';
+			ctx.drawImage( src, r.x, r.y, r.s, r.s, 0, 0, side, side );
+			out.toBlob( function ( blob ) {
+				// A PNG over the size limit goes up as a JPEG instead.
+				if ( blob && 'image/png' === type && tools.maxBytes && blob.size > tools.maxBytes ) {
+					finish( src, r, 'image/jpeg' );
+					return;
+				}
+				var done = onDone;
+				close();
+				if ( blob && done ) {
+					done( blob, 'profile-picture.' + ( 'image/png' === type ? 'png' : 'jpg' ) );
+				}
+			}, type, 0.9 );
+		}
+
+		function crop( src, type ) {
+			var w     = src.naturalWidth || src.width;
+			var h     = src.naturalHeight || src.height;
+			var view  = el( 'div', 'acfw-crop' + ( tools.round ? ' is-round' : '' ) );
+			var cv    = el( 'canvas' );
+			var zoomL = el( 'label', 'acfw-crop-zoom' );
+			var range = el( 'input' );
+			var save  = button( tools.save, true );
+
+			view.tabIndex = 0;
+			view.setAttribute( 'role', 'img' );
+			view.setAttribute( 'aria-label', tools.cropHint );
+			view.appendChild( cv );
+			range.type  = 'range';
+			range.min   = '1';
+			range.max   = '4';
+			range.step  = '0.01';
+			range.value = '1';
+			zoomL.appendChild( el( 'span', '', tools.zoom ) );
+			zoomL.appendChild( range );
+			view.setAttribute( 'data-autofocus', '' );
+
+			show( [ view, el( 'p', 'acfw-avatar-dialog-hint', tools.cropHint ), zoomL, row( [ save, cancelButton() ] ) ] );
+
+			var size = view.clientWidth || 280;
+			var dpr  = window.devicePixelRatio || 1;
+			var base = size / Math.min( w, h );
+			var zoom = 1;
+			var cx   = w / 2;
+			var cy   = h / 2;
+			var drag = null;
+
+			cv.width  = Math.round( size * dpr );
+			cv.height = cv.width;
+
+			function setZoom( value ) {
+				zoom        = Math.min( 4, Math.max( 1, value ) );
+				range.value = String( zoom );
+			}
+
+			// The square of the source picture that fills the view.
+			function rect() {
+				var side = size / ( base * zoom );
+				cx = Math.min( Math.max( cx, side / 2 ), w - side / 2 );
+				cy = Math.min( Math.max( cy, side / 2 ), h - side / 2 );
+				return { x: cx - side / 2, y: cy - side / 2, s: side };
+			}
+
+			function draw() {
+				var r   = rect();
+				var ctx = cv.getContext( '2d' );
+				ctx.clearRect( 0, 0, cv.width, cv.height );
+				ctx.drawImage( src, r.x, r.y, r.s, r.s, 0, 0, cv.width, cv.height );
+			}
+
+			function endDrag() {
+				drag = null;
+				view.classList.remove( 'is-dragging' );
+			}
+
+			range.addEventListener( 'input', function () {
+				setZoom( parseFloat( range.value ) || 1 );
+				draw();
+			} );
+			view.addEventListener( 'pointerdown', function ( e ) {
+				drag = { x: e.clientX, y: e.clientY };
+				view.classList.add( 'is-dragging' );
+				if ( view.setPointerCapture ) {
+					view.setPointerCapture( e.pointerId );
+				}
+			} );
+			view.addEventListener( 'pointermove', function ( e ) {
+				if ( ! drag ) {
+					return;
+				}
+				cx  -= ( e.clientX - drag.x ) / ( base * zoom );
+				cy  -= ( e.clientY - drag.y ) / ( base * zoom );
+				drag = { x: e.clientX, y: e.clientY };
+				draw();
+			} );
+			view.addEventListener( 'pointerup', endDrag );
+			view.addEventListener( 'pointercancel', endDrag );
+			view.addEventListener( 'wheel', function ( e ) {
+				e.preventDefault();
+				setZoom( zoom * ( e.deltaY < 0 ? 1.08 : 1 / 1.08 ) );
+				draw();
+			}, { passive: false } );
+			// Arrow keys move the picture the way a drag does; + and - zoom.
+			view.addEventListener( 'keydown', function ( e ) {
+				var step = 10 / ( base * zoom );
+				var keys = {
+					ArrowLeft: function () {
+						cx += step;
+					},
+					ArrowRight: function () {
+						cx -= step;
+					},
+					ArrowUp: function () {
+						cy += step;
+					},
+					ArrowDown: function () {
+						cy -= step;
+					},
+					'+': function () {
+						setZoom( zoom * 1.1 );
+					},
+					'=': function () {
+						setZoom( zoom * 1.1 );
+					},
+					'-': function () {
+						setZoom( zoom / 1.1 );
+					}
+				};
+				if ( keys[ e.key ] ) {
+					e.preventDefault();
+					keys[ e.key ]();
+					draw();
+				}
+			} );
+			save.addEventListener( 'click', function () {
+				finish( src, rect(), type );
+			} );
+
+			draw();
+		}
+
+		function camera() {
+			var mine  = ++ticket;
+			var wrap  = el( 'div', 'acfw-avatar-video-wrap' );
+			var video = el( 'video', 'acfw-avatar-video' );
+			var msg   = el( 'p', 'acfw-avatar-dialog-msg' );
+			var snap  = button( tools.capture, true );
+
+			video.setAttribute( 'playsinline', '' );
+			video.muted    = true;
+			video.autoplay = true;
+			wrap.appendChild( video );
+			msg.setAttribute( 'role', 'alert' );
+			msg.hidden    = true;
+			snap.disabled = true;
+
+			show( [ wrap, msg, row( [ snap, cancelButton() ] ) ] );
+
+			navigator.mediaDevices.getUserMedia( { video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false } ).then( function ( s ) {
+				if ( mine !== ticket || ! dlg.open ) {
+					s.getTracks().forEach( function ( track ) {
+						track.stop();
+					} );
+					return;
+				}
+				stream          = s;
+				video.srcObject = s;
+				snap.disabled   = false;
+				snap.focus();
+			} ).catch( function () {
+				if ( mine === ticket ) {
+					msg.textContent = tools.cameraError;
+					msg.hidden      = false;
+					snap.hidden     = true;
+				}
+			} );
+
+			snap.addEventListener( 'click', function () {
+				var w = video.videoWidth;
+				var h = video.videoHeight;
+				if ( ! w || ! h ) {
+					return;
+				}
+				// Saved the way the mirrored preview showed it.
+				var shot = document.createElement( 'canvas' );
+				shot.width  = w;
+				shot.height = h;
+				var ctx = shot.getContext( '2d' );
+				ctx.translate( w, 0 );
+				ctx.scale( -1, 1 );
+				ctx.drawImage( video, 0, 0, w, h );
+				stopCamera();
+				if ( tools.crop ) {
+					crop( shot, 'image/jpeg' );
+				} else {
+					finish( shot, centreSquare( w, h ), 'image/jpeg' );
+				}
+			} );
+		}
+
+		return {
+			choose: function ( from, pickFile, done ) {
+				opener = from;
+				onDone = done;
+				var up  = button( tools.upload, true );
+				var cam = button( tools.takePhoto, true );
+				var box = el( 'div', 'acfw-avatar-dialog-choices' );
+				up.addEventListener( 'click', function () {
+					close();
+					pickFile();
+				} );
+				cam.addEventListener( 'click', camera );
+				box.appendChild( up );
+				box.appendChild( cam );
+				show( [ box, row( [ cancelButton() ] ) ] );
+			},
+			cropFile: function ( from, file, done ) {
+				opener = from;
+				onDone = done;
+				var url = URL.createObjectURL( file );
+				var img = new Image();
+				img.onload = function () {
+					URL.revokeObjectURL( url );
+					crop( img, 'image/jpeg' === file.type ? 'image/jpeg' : 'image/png' );
+				};
+				img.onerror = function () {
+					URL.revokeObjectURL( url );
+					window.alert( tools.badImage );
+				};
+				img.src = url;
+			}
+		};
+	}
 
 } )( jQuery );

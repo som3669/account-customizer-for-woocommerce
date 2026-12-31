@@ -306,6 +306,8 @@ if ( ! class_exists( 'ACFW_Design' ) ) {
 					'unit'    => 'KB',
 					'live'    => false,
 				),
+				'acfw_avatar_crop'       => $toggle( 'profile', __( 'Crop before uploading', 'my-account-dashboard-builder' ), 'no' ),
+				'acfw_avatar_camera'     => $toggle( 'profile', __( 'Take a photo with the camera', 'my-account-dashboard-builder' ), 'no' ),
 
 				// ---- Dashboard: what the first page of My Account shows.
 				'acfw_dashboard_title'   => array(
@@ -369,7 +371,9 @@ if ( ! class_exists( 'ACFW_Design' ) ) {
 			foreach ( array( 'acfw_avatar_image', 'acfw_avatar_shape', 'acfw_avatar_align', 'acfw_avatar_size', 'acfw_avatar_show_name', 'acfw_avatar_show_role', 'acfw_avatar_upload' ) as $avatar ) {
 				$fields[ $avatar ]['parent'] = 'acfw_avatar_enable';
 			}
-			$fields['acfw_avatar_upload_max']['parent'] = 'acfw_avatar_upload';
+			foreach ( array( 'acfw_avatar_upload_max', 'acfw_avatar_crop', 'acfw_avatar_camera' ) as $upload ) {
+				$fields[ $upload ]['parent'] = 'acfw_avatar_upload';
+			}
 
 			foreach ( self::tips() as $tip_key => $tip ) {
 				if ( isset( $fields[ $tip_key ] ) ) {
@@ -425,6 +429,8 @@ if ( ! class_exists( 'ACFW_Design' ) ) {
 				'acfw_avatar_show_role'  => __( 'Show the customer’s role under their name.', 'my-account-dashboard-builder' ),
 				'acfw_avatar_upload'     => __( 'Customers can upload their own picture from the card.', 'my-account-dashboard-builder' ),
 				'acfw_avatar_upload_max' => __( 'The biggest picture file a customer can upload.', 'my-account-dashboard-builder' ),
+				'acfw_avatar_crop'       => __( 'Customers move and zoom a square over their picture before it is saved.', 'my-account-dashboard-builder' ),
+				'acfw_avatar_camera'     => __( 'Customers can take a photo with their webcam or phone camera. Needs a secure ( https ) site.', 'my-account-dashboard-builder' ),
 				'acfw_dashboard_title'   => __( 'The heading at the top of the dashboard.', 'my-account-dashboard-builder' ),
 				'acfw_dashboard_align'   => __( 'Where the dashboard heading sits.', 'my-account-dashboard-builder' ),
 				'acfw_dashboard_stats'   => __( 'A row of number cards at the top of the dashboard.', 'my-account-dashboard-builder' ),
