@@ -285,7 +285,7 @@ if ( ! class_exists( 'ACFW_Banners' ) ) {
 				return sprintf( '<i class="acfw-banner-icon %s" style="font-size:%dpx;"></i>', esc_attr( $banner['icon'] ), $w );
 			}
 			if ( $banner['icon'] ) {
-				return sprintf( '<span class="acfw-banner-icon dashicons %s" style="font-size:%1$dpx;width:%1$dpx;height:%1$dpx;"></span>', esc_attr( $banner['icon'] ), $w ); // phpcs:ignore
+				return sprintf( '<span class="acfw-banner-icon dashicons %1$s" style="font-size:%2$dpx;width:%2$dpx;height:%2$dpx;"></span>', esc_attr( $banner['icon'] ), $w );
 			}
 			return '';
 		}

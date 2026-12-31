@@ -212,6 +212,11 @@
 	transition: color 0.18s ease;
 }
 
+// Core's .dashicons is vertical-align: top, which lifts the label beside it; text-bottom matches the Font Awesome icons.
+.acfw-menu .acfw-icon.dashicons {
+	vertical-align: text-bottom;
+}
+
 .acfw-menu .acfw-menu-item > a:hover .acfw-icon,
 .acfw-menu .acfw-menu-item.is-active > a .acfw-icon {
 	color: var(--acfw-accent);

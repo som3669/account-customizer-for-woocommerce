@@ -208,6 +208,10 @@
   transition: color 0.18s ease;
 }
 
+.acfw-menu .acfw-icon.dashicons {
+  vertical-align: text-bottom;
+}
+
 .acfw-menu .acfw-menu-item > a:hover .acfw-icon,
 .acfw-menu .acfw-menu-item.is-active > a .acfw-icon {
   color: var(--acfw-accent);

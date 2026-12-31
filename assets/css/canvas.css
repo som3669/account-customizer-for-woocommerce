@@ -205,6 +205,9 @@
   font-size: 20px;
   transition: color 0.18s ease;
 }
+.acfw-canvas-page .acfw-menu .acfw-icon.dashicons {
+  vertical-align: text-bottom;
+}
 .acfw-canvas-page .acfw-menu .acfw-menu-item > a:hover .acfw-icon,
 .acfw-canvas-page .acfw-menu .acfw-menu-item.is-active > a .acfw-icon {
   color: var(--acfw-accent);
