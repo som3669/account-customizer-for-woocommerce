@@ -617,8 +617,9 @@
 			return node;
 		}
 
+		// Only the main actions take the theme's button class: a theme's button rule can be too strong to tone down for Cancel.
 		function button( text, primary ) {
-			var btn  = el( 'button', ( tools.buttonClass || 'button' ) + ( primary ? ' acfw-avatar-dialog-primary' : '' ), text );
+			var btn  = el( 'button', primary ? ( tools.buttonClass || 'button' ) + ' acfw-avatar-dialog-primary' : 'acfw-avatar-dialog-secondary', text );
 			btn.type = 'button';
 			return btn;
 		}
