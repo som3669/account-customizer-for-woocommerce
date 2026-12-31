@@ -46,7 +46,9 @@ Dashboard**. The screen has four parts:
 ### Menu Items
 
 There are four item types: **Endpoint** (a page inside My Account, built-in or your own),
-**Group** (a collapsible heading), **Link** (any URL) and **Page** (a WordPress page).
+**Group** (a collapsible heading), **Link** (any URL) and **Page** (a WordPress page). Two
+more divide the menu into sections: a **Heading** (a label, not a link) and a **Separator**
+(a line). A heading or separator with nothing to divide for a customer is left out for them.
 
 #### Endpoint Controls
 
@@ -62,17 +64,19 @@ There are four item types: **Endpoint** (a page inside My Account, built-in or y
 
 Click an item to edit it. Its options are grouped in four tabs:
 
-- **General** — label, address (custom endpoints), badge text and icon (Font Awesome
-  library or your own image).
-- **Content** — Classic or Block editor content shown before, after or instead of the
-  default page; smart tags work here. Attach banners at the top or bottom.
-- **Visibility** — limit the item by user role, dates, products bought, number of orders,
-  amount spent or days since the last order.
+- **General** — label, address (custom endpoints), badge text and icon (Font Awesome,
+  Dashicons or your own image).
+- **Content** — Classic or Block editor content, or a saved Elementor template when
+  Elementor is active, shown before, after or instead of the default page; smart tags work
+  here. Attach banners at the top or bottom.
+- **Visibility** — limit the item by user role (only these roles, or everyone except them),
+  chosen customers, dates, products bought, number of orders, amount spent or days since the
+  last order.
 - **Advanced** — an extra CSS class and the item key.
 
 ![The Visibility tab: the VIP lounge item shows only to customers who have spent $500 or more.](submission/docs-media/08-item-visibility.png)
 
-#### Add an Endpoint, Group, Link or Page
+#### Add an Endpoint, Group, Link, Page, Heading or Separator
 
 1. Click **Add to menu** under the menu.
 2. Pick the type, type a label and click **Add item**. It is added at the end of the menu.
@@ -107,15 +111,18 @@ as one more card.
 #### Design Controls
 
 - **Look** — accent and text colours (with a live WCAG contrast check), light or dark scheme,
-  typeface, size, weight, roundness and density.
+  typeface, size, weight, roundness, density, and a card layout for the Orders, order details
+  and Downloads pages.
 - **Menu** — style, placement (left, right or above the content), current-page marker, hover
   effect, colours, icons, counts, **status badges** (*1 to pay*, *1 open*), search box, pinned
   favourites and a collapsible icon rail.
 - **Profile card** — the customer's picture and name above the menu; customers can upload
-  their own picture.
-- **Dashboard** — a heading (smart tags work) and **Arrange the dashboard**: drag the
-  greeting, account numbers, profile meter, shortcut tiles, order tracking and Buy again into
-  any order, or hide them.
+  their own picture, crop it first, or take one with their camera ( https sites ).
+- **Dashboard** — a heading (smart tags work), the account numbers ( orders, in progress,
+  total spent, average order, refunds, downloads, wishlist, reward points, latest order, an
+  orders-by-status chart and a 12-month spending chart ) and **Arrange the dashboard**: drag
+  the greeting, account numbers, profile meter, shortcut tiles, order tracking and Buy again
+  into any order, or hide them.
 - **Custom CSS** — your own rules, loaded on account pages.
 
 ![Arrange the dashboard: the preview follows as parts are hidden and moved.](submission/docs-media/18-arrange-dashboard.gif)
@@ -150,7 +157,7 @@ ordinary WooCommerce coupons.
 ### Customer Fields
 
 On **Fields**, add your own questions — VAT number, company, birthday, "How did you hear about
-us?" — as text, number, date, dropdown, choices or a tick box. Show each one on the
+us?" — as text, paragraph, email, phone, number, date, dropdown, choices or a tick box. Show each one on the
 **Registration form**, **Account details** and the **admin order screen**. Answers work as smart
 tags, e.g. `{field_vat}`.
 
@@ -182,6 +189,9 @@ customers are counted, as daily totals.
 - **General** — AJAX navigation, the default endpoint, login and logout redirects, a guest
   message, a dashboard notice, Record usage, and Buy again / Recently viewed / Order tracking.
 - **Orders & privacy** — cancelling, returns and their reasons, address book, privacy page.
+- **Sign-up & login** — blocked email domains, email confirmation for people who sign up on
+  the My Account page, and Google reCAPTCHA or Cloudflare Turnstile on the My Account log-in,
+  sign-up and lost password forms. All off until you set them up.
 - **Presets & Reset** — save the design as a named preset, or reset everything to defaults.
 - **Import / Export** — move the whole configuration to another site as a JSON file.
 
@@ -190,10 +200,13 @@ customers are counted, as daily totals.
 ### Smart Tags
 
 Use these in content, the dashboard heading, badges and banners: `{first_name}`,
-`{last_name}`, `{display_name}`, `{user_email}`, `{order_count}`, `{total_spent}`,
-`{download_count}`, `{member_since}`, `{last_login}`, `{cart_count}`, `{site_title}`,
-`{shop_url}`, `{points_balance}`, `{membership_plan}`, `{field_…}` and, in a banner,
-`{offer_code}`, `{offer_amount}`, `{offer_expiry}`. In the Classic editor, use **Add smart tags**.
+`{last_name}`, `{display_name}`, `{username}`, `{user_email}`, `{user_id}`, `{order_count}`,
+`{total_spent}`, `{download_count}`, `{member_since}`, `{last_login}`, `{cart_count}`,
+`{billing_phone}`, `{billing_city}`, `{billing_country}`, `{billing_company}`,
+`{billing_address}`, `{shipping_company}`, `{shipping_address}`, `{points_balance}`,
+`{membership_plan}`, `{current_date}`, `{current_time}`, `{site_title}`, `{account_url}`,
+`{shop_url}`, `{site_url}`, `{field_…}` and, in a banner, `{offer_code}`, `{offer_amount}`,
+`{offer_expiry}`. In the Classic editor, use **Add smart tags**.
 
 ### Developer Options
 
@@ -290,3 +303,16 @@ is declared. Orders are read through the WooCommerce CRUD API only.
 
 Yes. Use **Settings → Import / Export** to download a JSON file of the configuration, then
 **Import** it on the other site.
+
+### Does the plugin contact any outside service?
+
+Only if you switch on a CAPTCHA under **Settings → Sign-up & login**. The forms you pick then
+load Google reCAPTCHA or Cloudflare Turnstile, and each answer is sent with the visitor's IP
+address to that service to check it. Mention this in your privacy policy. Nothing else is
+sent anywhere.
+
+### Will customers who already have an account be asked to confirm their email?
+
+No. Email confirmation applies only to people who sign up on the My Account page after you
+switch it on. Accounts made at checkout or by you are not asked either. To confirm someone by
+hand, hover them under **Users** and click **Confirm email**.

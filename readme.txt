@@ -18,11 +18,11 @@ The default WooCommerce **My Account** page is a plain list of links. My Account
 
 = Build the menu =
 
-* Add unlimited items: **endpoints** (own URL + content), **pages**, **links** (internal or external) and **groups** (collapsible parents).
+* Add unlimited items: **endpoints** (own URL + content), **pages**, **links** (internal or external) and **groups** (collapsible parents), with **headings** and **separators** to divide the menu into sections.
 * Build it on a canvas drawn the way customers see it: drag to reorder or nest, switch any item on or off, duplicate or delete it in place.
 * Rename every item, give a custom endpoint its own URL, and pick an icon from the bundled Font Awesome library, a Dashicon, or upload your own.
 * Add a **badge** to any item: "New", or a live value such as `{points_balance} pts`.
-* Control who sees what: by **user role**, **date range**, **products the customer bought**, **number of orders** (at least or at most), **total spent**, or **how long since their last order**.
+* Control who sees what: by **user role** (or everyone except some roles), **chosen customers**, **date range**, **products the customer bought**, **number of orders** (at least or at most), **total spent**, or **how long since their last order**.
 * **Menus for customer groups** — wholesale buyers, members or any role get a menu of their own, while item settings stay shared.
 * Each item on the canvas says who can see it ( e.g. "Customer · 2+ orders" ).
 * **Status badges** that update themselves: "1 to pay" on Orders, "1 open" on Returns, and a dot where account details are missing.
@@ -36,11 +36,11 @@ The default WooCommerce **My Account** page is a plain list of links. My Account
 
 = Fill it with content =
 
-* Give each endpoint its own content using either the **Classic editor** or the native **Gutenberg block editor**.
+* Give each endpoint its own content using the **Classic editor**, the native **Gutenberg block editor**, or a saved **Elementor** template.
 * Insert content **before**, **after**, or **instead of** the default WooCommerce output.
 * Add promotional **banners** per endpoint — text, image or icon, with the same visibility rules as menu items, a schedule, your own link text and a count badge for orders, downloads, cart items or reward points.
 * **Personal offers** — a banner can hand each customer a coupon code of their own (one use, their email only, ending after the days you set), shown with Copy and "Use it now". Aim it at first-time buyers or customers who have not ordered in 90 days.
-* **Smart tags** personalise any text: `{display_name}`, `{first_name}`, `{last_name}`, `{username}`, `{user_email}`, `{site_title}`, `{order_count}`, `{download_count}`, `{total_spent}`, `{member_since}`, `{cart_count}`, `{billing_phone}`, `{billing_city}`, `{billing_country}`, `{points_balance}`, `{membership_plan}`, `{last_login}`, `{account_url}`, `{shop_url}`, `{site_url}`, and `{field_…}` for your own customer fields.
+* **Smart tags** personalise any text: `{display_name}`, `{first_name}`, `{last_name}`, `{username}`, `{user_email}`, `{site_title}`, `{order_count}`, `{download_count}`, `{total_spent}`, `{member_since}`, `{cart_count}`, `{billing_phone}`, `{billing_city}`, `{billing_country}`, `{billing_company}`, `{billing_address}`, `{shipping_company}`, `{shipping_address}`, `{user_id}`, `{current_date}`, `{current_time}`, `{points_balance}`, `{membership_plan}`, `{last_login}`, `{account_url}`, `{shop_url}`, `{site_url}`, and `{field_…}` for your own customer fields.
 
 = Design it visually =
 
@@ -49,15 +49,16 @@ The default WooCommerce **My Account** page is a plain list of links. My Account
 * A contrast check on the accent colour, and one **Density** choice (compact, comfortable, roomy) instead of three spacing sliders.
 * Menu position (left, right or top), menu style, hover animation, active indicator, sticky menu, collapsible groups, menu search.
 * Colours (accent, text, menu background, hover, active), typography (family, size, weight), radius, item padding, gap, colour scheme, and a Custom CSS field.
+* Optional **card layout** for the Orders, order details and Downloads pages.
 * Save your own settings as a **preset** and reapply it later.
 
 = Give customers more than links =
 
-* **Profile picture upload** — customers set their own avatar from the account page; it replaces the Gravatar site-wide. MIME, size and real-image validated.
+* **Profile picture upload** — customers set their own avatar from the account page; it replaces the Gravatar site-wide. MIME, size and real-image validated. Optionally they crop it first, or take one with their webcam or phone camera.
 * **Buy again** — a tab and dashboard tile for one-click reordering of previously purchased products.
 * **Recently viewed** — a tab listing products the customer just browsed.
 * **Order tracking** — a dashboard summary that auto-detects WooCommerce Shipment Tracking and falls back to a status timeline.
-* **Dashboard stats** — orders, pending, total spent, refunds, downloads, points, latest order, and an orders-by-status chart. Each card links to the page it sums up.
+* **Dashboard stats** — orders, pending, total spent, average order, refunds, downloads, wishlist, points, latest order, an orders-by-status chart and a 12-month spending chart. Each card links to the page it sums up.
 * **Profile completeness meter** that lists what is missing, with a link to each form, and optional quick-link tiles.
 * **Arrange the dashboard** — drag the greeting, heading, numbers, meter, tiles, tracking and Buy again into any order, or hide them.
 
@@ -68,6 +69,12 @@ The default WooCommerce **My Account** page is a plain list of links. My Account
 * **Address book** — more saved addresses, made the shipping or billing address in a click, and picked from at the classic checkout.
 * **Privacy page** — customers request a copy of their data or its erasure, through WordPress's own confirmed requests.
 * **Customer fields** — ask for a VAT number, company, birthday or anything else on the registration and account forms; answers show on the order screen and the user's profile.
+
+= Keep fake accounts out =
+
+* **Blocked email domains** for sign-ups, on My Account and at checkout.
+* **Email confirmation** — people who sign up on the My Account page confirm their address before they can log in. You can confirm one yourself from Users.
+* **Google reCAPTCHA** or **Cloudflare Turnstile** on the My Account log-in, sign-up and lost password forms.
 
 = See what customers use =
 
@@ -85,7 +92,7 @@ Render the customised menu outside the account page with the `[acfw_account_menu
 * Translation-ready, with string registration for **WPML** and **Polylang**.
 * Account pages from **WooCommerce Subscriptions**, **Memberships**, **Bookings**, points, wallet and ticket plugins show in the menu with fitting icons; **YITH** and **TI WooCommerce Wishlist** get a Wishlist page inside My Account.
 * Declares **HPOS** (custom order tables) and cart/checkout blocks compatibility.
-* No external service calls, no telemetry, no remotely loaded fonts. Font Awesome and Select2 ship locally.
+* No external service calls unless you switch on a CAPTCHA, no telemetry, no remotely loaded fonts. Font Awesome and Select2 ship locally.
 
 == Installation ==
 

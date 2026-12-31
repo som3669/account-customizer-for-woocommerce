@@ -9,35 +9,35 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-14T11:10:59+00:00\n"
+"POT-Creation-Date: 2026-12-31T07:03:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-account-dashboard-builder\n"
 
 #. Plugin Name of the plugin
-#: my-account-dashboard-builder.php
-#: includes/admin/class-acfw-admin.php:91
-#: includes/admin/class-acfw-admin.php:559
+#: my-account-dashboard-builder.php:5
+#: includes/admin/class-acfw-admin.php:93
+#: includes/admin/class-acfw-admin.php:589
 msgid "My Account Dashboard Builder"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: my-account-dashboard-builder.php
+#: my-account-dashboard-builder.php:7
 msgid "https://rube.thulo.eu.org/my-account-dashboard-builder"
 msgstr ""
 
 #. Description of the plugin
-#: my-account-dashboard-builder.php
+#: my-account-dashboard-builder.php:9
 msgid "Customize the WooCommerce \"My Account\" page: reorder the menu, add custom endpoints, groups and links, set per-endpoint content, control visibility by user role and restyle the whole area."
 msgstr ""
 
 #. Author of the plugin
-#: my-account-dashboard-builder.php
+#: my-account-dashboard-builder.php:13
 msgid "Rcube"
 msgstr ""
 
 #. Author URI of the plugin
-#: my-account-dashboard-builder.php
+#: my-account-dashboard-builder.php:15
 msgid "https://rube.thulo.eu.org"
 msgstr ""
 
@@ -65,292 +65,349 @@ msgstr ""
 msgid "Select colour"
 msgstr ""
 
+#: includes/admin/class-acfw-admin-tab.php:218
+msgid "How the roles apply"
+msgstr ""
+
+#: includes/admin/class-acfw-admin-tab.php:219
+msgid "Only these roles"
+msgstr ""
+
 #: includes/admin/class-acfw-admin-tab.php:220
+msgid "Everyone except these roles"
+msgstr ""
+
+#: includes/admin/class-acfw-admin-tab.php:236
+msgid "Only these customers"
+msgstr ""
+
+#: includes/admin/class-acfw-admin-tab.php:237
+msgid "Search by name or email…"
+msgstr ""
+
+#: includes/admin/class-acfw-admin-tab.php:243
+msgid "Leave empty for every customer. Customer numbers differ between sites, so check this after importing a configuration."
+msgstr ""
+
+#: includes/admin/class-acfw-admin-tab.php:259
 msgid "Bought any of"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:221
+#: includes/admin/class-acfw-admin-tab.php:260
 msgid "Search for a product…"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:247
+#: includes/admin/class-acfw-admin-tab.php:286
 msgid "Order history"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:250
+#: includes/admin/class-acfw-admin-tab.php:289
 msgid "At least"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:252
-#: includes/admin/class-acfw-admin-tab.php:257
+#: includes/admin/class-acfw-admin-tab.php:291
+#: includes/admin/class-acfw-admin-tab.php:296
 msgid "orders"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:255
+#: includes/admin/class-acfw-admin-tab.php:294
 msgid "at most"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:260
+#: includes/admin/class-acfw-admin-tab.php:299
 msgid "and"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:265
+#: includes/admin/class-acfw-admin-tab.php:304
 msgid "spent"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:268
+#: includes/admin/class-acfw-admin-tab.php:307
 msgid "Leave a box empty to skip that rule. “At most 0” means customers who have not ordered yet."
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:272
+#: includes/admin/class-acfw-admin-tab.php:311
 msgid "Last order"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:275
+#: includes/admin/class-acfw-admin-tab.php:314
 msgid "More than"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:277
+#: includes/admin/class-acfw-admin-tab.php:316
 msgid "days ago"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:280
+#: includes/admin/class-acfw-admin-tab.php:319
 msgid "Reach customers who have not ordered for a while, e.g. with a “We miss you” offer. Customers with no orders are left out."
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:375
+#: includes/admin/class-acfw-admin-tab.php:414
 msgid "Search the icon library…"
 msgstr ""
 
-#: includes/admin/class-acfw-admin-tab.php:376
+#: includes/admin/class-acfw-admin-tab.php:415
 msgid "— Select an icon —"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:92
+#: includes/admin/class-acfw-admin.php:94
 msgid "Account Dashboard"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:107
-#: includes/admin/class-acfw-admin.php:552
+#: includes/admin/class-acfw-admin.php:109
+#: includes/admin/class-acfw-admin.php:582
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:234
+#: includes/admin/class-acfw-admin.php:256
 msgid "Delete this item? This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:235
+#: includes/admin/class-acfw-admin.php:257
 msgid "Reset every menu item, design setting and banner to the defaults? This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:236
+#: includes/admin/class-acfw-admin.php:258
 msgid "Select an icon image"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:237
+#: includes/admin/class-acfw-admin.php:259
 msgid "Use this image"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:240
+#: includes/admin/class-acfw-admin.php:262
 msgid "Type at least 3 characters to search."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:241
-#: includes/admin/class-acfw-admin.php:250
+#: includes/admin/class-acfw-admin.php:263
+#: includes/admin/class-acfw-admin.php:274
 msgid "Searching…"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:242
+#: includes/admin/class-acfw-admin.php:264
 msgid "No products found."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:243
-#: includes/admin/tabs/class-acfw-tab-items.php:1217
+#: includes/admin/class-acfw-admin.php:266
+msgid "No customers found."
+msgstr ""
+
+#: includes/admin/class-acfw-admin.php:267
+#: includes/admin/tabs/class-acfw-tab-items.php:1296
 msgid "Everyone"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:246
+#: includes/admin/class-acfw-admin.php:270
 #: includes/admin/tabs/class-acfw-tab-design.php:247
 msgid "Yourself"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:247
+#: includes/admin/class-acfw-admin.php:271
 #: includes/admin/tabs/class-acfw-tab-design.php:245
 msgid "View as"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:248
+#: includes/admin/class-acfw-admin.php:272
 msgid "Type a name or email…"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:249
+#: includes/admin/class-acfw-admin.php:273
 msgid "No customers found. Staff accounts cannot be previewed."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:251
+#: includes/admin/class-acfw-admin.php:275
 msgid "Close the preview"
 msgstr ""
 
 #. translators: %d: minimum number of orders.
-#: includes/admin/class-acfw-admin.php:413
-#: includes/admin/class-acfw-admin.php:415
-#: includes/admin/tabs/class-acfw-tab-items.php:778
+#: includes/admin/class-acfw-admin.php:437
+#: includes/admin/class-acfw-admin.php:439
+#: includes/admin/tabs/class-acfw-tab-items.php:797
+#, php-format
 msgid "%d+ order"
 msgid_plural "%d+ orders"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: minimum amount spent, with its currency.
-#: includes/admin/class-acfw-admin.php:417
-#: includes/admin/tabs/class-acfw-tab-items.php:798
+#: includes/admin/class-acfw-admin.php:441
+#: includes/admin/tabs/class-acfw-tab-items.php:817
+#, php-format
 msgid "%s+ spent"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:418
-#: includes/admin/tabs/class-acfw-tab-items.php:783
+#: includes/admin/class-acfw-admin.php:442
+#: includes/admin/tabs/class-acfw-tab-items.php:802
 msgid "No orders yet"
 msgstr ""
 
+#. translators: %s: roles an item is hidden from.
+#: includes/admin/class-acfw-admin.php:444
+#: includes/admin/tabs/class-acfw-tab-items.php:785
+#, php-format
+msgid "Not %s"
+msgstr ""
+
+#. translators: %d: number of customers.
+#: includes/admin/class-acfw-admin.php:446
+#: includes/admin/class-acfw-admin.php:448
+#: includes/admin/tabs/class-acfw-tab-items.php:791
+#, php-format
+msgid "%d customer"
+msgid_plural "%d customers"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %d: maximum number of orders.
-#: includes/admin/class-acfw-admin.php:420
-#: includes/admin/class-acfw-admin.php:422
-#: includes/admin/tabs/class-acfw-tab-items.php:786
+#: includes/admin/class-acfw-admin.php:450
+#: includes/admin/class-acfw-admin.php:452
+#: includes/admin/tabs/class-acfw-tab-items.php:805
+#, php-format
 msgid "At most %d order"
 msgid_plural "At most %d orders"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of days.
-#: includes/admin/class-acfw-admin.php:424
-#: includes/admin/class-acfw-admin.php:426
-#: includes/admin/tabs/class-acfw-tab-items.php:792
+#: includes/admin/class-acfw-admin.php:454
+#: includes/admin/class-acfw-admin.php:456
+#: includes/admin/tabs/class-acfw-tab-items.php:811
+#, php-format
 msgid "No order in %d day"
 msgid_plural "No order in %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-acfw-admin.php:427
-#: includes/admin/tabs/class-acfw-tab-items.php:803
+#: includes/admin/class-acfw-admin.php:457
+#: includes/admin/tabs/class-acfw-tab-items.php:822
 msgid "Bought 1 product"
 msgstr ""
 
 #. translators: %d: number of products.
-#: includes/admin/class-acfw-admin.php:429
-#: includes/admin/tabs/class-acfw-tab-items.php:806
+#: includes/admin/class-acfw-admin.php:459
+#: includes/admin/tabs/class-acfw-tab-items.php:825
+#, php-format
 msgid "Bought one of %d products"
 msgstr ""
 
 #. translators: 1: first day, 2: last day.
-#: includes/admin/class-acfw-admin.php:431
-#: includes/admin/tabs/class-acfw-tab-items.php:813
+#: includes/admin/class-acfw-admin.php:461
+#: includes/admin/tabs/class-acfw-tab-items.php:832
+#, php-format
 msgid "%1$s – %2$s"
 msgstr ""
 
 #. translators: %s: first day.
-#: includes/admin/class-acfw-admin.php:433
-#: includes/admin/tabs/class-acfw-tab-items.php:816
+#: includes/admin/class-acfw-admin.php:463
+#: includes/admin/tabs/class-acfw-tab-items.php:835
+#, php-format
 msgid "From %s"
 msgstr ""
 
 #. translators: %s: last day.
-#: includes/admin/class-acfw-admin.php:435
-#: includes/admin/tabs/class-acfw-tab-items.php:819
+#: includes/admin/class-acfw-admin.php:465
+#: includes/admin/tabs/class-acfw-tab-items.php:838
+#, php-format
 msgid "Until %s"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/class-acfw-admin.php:444
+#: includes/admin/class-acfw-admin.php:474
+#, php-format
 msgid "%s moved up."
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/class-acfw-admin.php:446
+#: includes/admin/class-acfw-admin.php:476
+#, php-format
 msgid "%s moved down."
 msgstr ""
 
 #. translators: 1: menu item label, 2: group label.
-#: includes/admin/class-acfw-admin.php:448
+#: includes/admin/class-acfw-admin.php:478
+#, php-format
 msgid "%1$s moved into %2$s."
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/class-acfw-admin.php:450
+#: includes/admin/class-acfw-admin.php:480
+#, php-format
 msgid "%s moved out of its group."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:451
+#: includes/admin/class-acfw-admin.php:481
 msgid "It cannot move that way."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:546
+#: includes/admin/class-acfw-admin.php:576
 #: includes/admin/class-acfw-guide.php:55
 msgid "Menu Items"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:547
+#: includes/admin/class-acfw-admin.php:577
 msgid "Design"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:548
+#: includes/admin/class-acfw-admin.php:578
 #: includes/admin/tabs/class-acfw-tab-insights.php:101
-#: includes/admin/tabs/class-acfw-tab-items.php:1175
+#: includes/admin/tabs/class-acfw-tab-items.php:1253
 msgid "Banners"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:549
+#: includes/admin/class-acfw-admin.php:579
 msgid "Fields"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:550
+#: includes/admin/class-acfw-admin.php:580
 #: includes/admin/tabs/class-acfw-tab-returns.php:59
-#: includes/admin/tabs/class-acfw-tab-settings.php:350
+#: includes/admin/tabs/class-acfw-tab-settings.php:354
 #: includes/class-acfw-returns.php:173
 #: includes/class-acfw-returns.php:369
 #: includes/class-acfw-returns.php:1116
 msgid "Returns"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:551
-#: includes/admin/class-acfw-guide.php:158
+#: includes/admin/class-acfw-admin.php:581
+#: includes/admin/class-acfw-guide.php:171
 #: includes/admin/tabs/class-acfw-tab-insights.php:59
 msgid "Insights"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:579
-#: includes/admin/class-acfw-guide.php:240
+#: includes/admin/class-acfw-admin.php:609
+#: includes/admin/class-acfw-guide.php:253
 msgid "How to use"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:583
-#: includes/admin/tabs/class-acfw-tab-banners.php:97
-#: includes/admin/tabs/class-acfw-tab-banners.php:114
+#: includes/admin/class-acfw-admin.php:613
+#: includes/admin/tabs/class-acfw-tab-banners.php:99
+#: includes/admin/tabs/class-acfw-tab-banners.php:116
 msgid "Add banner"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:588
+#: includes/admin/class-acfw-admin.php:618
 msgid "More actions"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:594
+#: includes/admin/class-acfw-admin.php:624
 #: includes/class-acfw-view-as.php:235
 #: includes/class-acfw-view-as.php:249
 #: includes/class-acfw-view-as.php:318
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:598
+#: includes/admin/class-acfw-admin.php:628
 msgid "View My Account"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:615
+#: includes/admin/class-acfw-admin.php:645
 msgid "Changes saved."
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:648
+#: includes/admin/class-acfw-admin.php:678
 msgid "Dismiss"
 msgstr ""
 
-#: includes/admin/class-acfw-admin.php:675
+#: includes/admin/class-acfw-admin.php:705
 msgid "Add smart tags"
 msgstr ""
 
@@ -393,15 +450,15 @@ msgid "<strong>Move</strong> an item by dragging it, also into or out of a group
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:61
-msgid "<strong>Add to menu</strong> (under the menu) adds an <em>endpoint</em> (a page of its own inside My Account), a <em>group</em>, a <em>link</em> or a <em>page</em>."
+msgid "<strong>Add to menu</strong> (under the menu) adds an <em>endpoint</em> (a page of its own inside My Account), a <em>group</em>, a <em>link</em> or a <em>page</em>, and <em>headings</em> or <em>separators</em> to divide it into sections."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:62
-msgid "<strong>Click an item</strong> to edit its label, icon, badge, URL and the content shown on its page (Classic or Block editor, before, after or instead of WooCommerce’s)."
+msgid "<strong>Click an item</strong> to edit its label, icon, badge, URL and the content shown on its page (Classic or Block editor, or an Elementor template, before, after or instead of WooCommerce’s)."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:63
-msgid "<strong>Visibility</strong> decides who sees it: roles, dates, products bought, at least / at most N orders, amount spent, days since the last order. The line under the item sums the rules up."
+msgid "<strong>Visibility</strong> decides who sees it: roles (or everyone except them), chosen customers, dates, products bought, at least / at most N orders, amount spent, days since the last order. The line under the item sums the rules up."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:64
@@ -461,67 +518,71 @@ msgid "<strong>Status badges</strong> (Menu) show “1 to pay” on Orders, “1
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:92
+msgid "<strong>Account numbers</strong> (Dashboard) add cards such as average order and wishlist, and charts of orders and spending. <em>Orders and downloads as cards</em> (Look) restyles those pages; the <em>Profile card</em> can let customers crop a picture or take one with their camera."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:93
 msgid "<strong>Save design</strong> publishes; <em>Discard changes</em> goes back. <em>Save current as a look</em> keeps it for later."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:94
-#: includes/admin/class-acfw-guide.php:107
+#: includes/admin/class-acfw-guide.php:95
+#: includes/admin/class-acfw-guide.php:108
 msgid "Open Design"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:97
+#: includes/admin/class-acfw-guide.php:98
 msgid "View as a customer"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:100
+#: includes/admin/class-acfw-guide.php:101
 msgid "See My Account exactly as one customer does, and why something is hidden from them."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:102
+#: includes/admin/class-acfw-guide.php:103
 msgid "Open <strong>⋯ → Preview</strong> on any tab, or use <strong>View as</strong> above the Design preview."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:103
+#: includes/admin/class-acfw-guide.php:104
 msgid "Search a customer by name or email. You see their menu or group menu, their badges, offers and dashboard."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:104
+#: includes/admin/class-acfw-guide.php:105
 msgid "The bar at the bottom lists what is hidden from them and why, e.g. <em>Needs 3+ orders (has 1)</em>."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:105
+#: includes/admin/class-acfw-guide.php:106
 msgid "It only looks: buttons and forms are off and nothing changes for the customer. Staff accounts cannot be viewed as."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:110
+#: includes/admin/class-acfw-guide.php:111
 msgid "Banners and personal offers"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:113
+#: includes/admin/class-acfw-guide.php:114
 msgid "Promotions and messages at the top or bottom of account pages."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:115
+#: includes/admin/class-acfw-guide.php:116
 msgid "<strong>Add banner</strong>: a <em>Widget</em> (icon, title, text, count badge) or an <em>Image</em>, with an optional link."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:116
+#: includes/admin/class-acfw-guide.php:117
 msgid "<strong>Visibility</strong> takes the same rules as menu items, plus show from / until."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:117
+#: includes/admin/class-acfw-guide.php:118
 msgid "<strong>Offer</strong>: <em>Personal coupon</em> gives each customer who sees the banner a one-use code of their own. Put <code>{offer_code}</code>, <code>{offer_amount}</code> or <code>{offer_expiry}</code> in its text."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:118
+#: includes/admin/class-acfw-guide.php:119
 msgid "Show it on a page: Menu Items → the item → <strong>Content → Show banners</strong>, at the top or bottom."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:120
+#: includes/admin/class-acfw-guide.php:121
 msgid "Open Banners"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:123
+#: includes/admin/class-acfw-guide.php:124
 #: includes/admin/tabs/class-acfw-tab-fields.php:57
 #: includes/class-acfw-fields.php:279
 #: includes/class-acfw-fields.php:392
@@ -530,171 +591,197 @@ msgstr ""
 msgid "Customer fields"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:126
+#: includes/admin/class-acfw-guide.php:127
 msgid "Ask for more when customers register or edit their account."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:128
+#: includes/admin/class-acfw-guide.php:129
 msgid "<strong>Add a field</strong>, give it a label (its key follows) and a type: text, date, dropdown, choices, tick box and more."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:129
+#: includes/admin/class-acfw-guide.php:130
 msgid "Tick where it shows: the <em>registration form</em>, <em>account details</em>, and the <em>order screen</em> in the admin."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:130
+#: includes/admin/class-acfw-guide.php:131
 msgid "Answers show on the user’s profile and work as smart tags, e.g. <code>{field_vat}</code>. <strong>Save fields</strong> when done."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:132
+#: includes/admin/class-acfw-guide.php:133
 msgid "Open Fields"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:135
+#: includes/admin/class-acfw-guide.php:136
 msgid "Cancelling and returns"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:138
+#: includes/admin/class-acfw-guide.php:139
 msgid "Let customers cancel unshipped orders and ask to return items."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:140
+#: includes/admin/class-acfw-guide.php:141
 msgid "Switch them on in <strong>Settings → Orders & privacy</strong>: how many hours customers may cancel for, how many days returns stay open, and the reasons they pick from."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:141
+#: includes/admin/class-acfw-guide.php:142
 msgid "Customers find <em>Cancel</em> and <em>Return items</em> on their orders. A return takes quantities, a reason, a comment and a photo; you are emailed."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:142
+#: includes/admin/class-acfw-guide.php:143
 msgid "Answer on the <strong>Returns</strong> tab: set a status, add a message, and the customer is emailed. Refunds are made from the order as usual."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:144
+#: includes/admin/class-acfw-guide.php:145
 msgid "Open Returns"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:147
+#: includes/admin/class-acfw-guide.php:148
 msgid "Address book and privacy page"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:150
+#: includes/admin/class-acfw-guide.php:151
 msgid "Two self-service pages, switched on in Settings → Orders & privacy."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:152
+#: includes/admin/class-acfw-guide.php:153
 msgid "<strong>Address book</strong>: customers keep more addresses on the Addresses page, make one their shipping or billing address in a click, and pick one at the classic checkout."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:153
+#: includes/admin/class-acfw-guide.php:154
 msgid "<strong>Privacy page</strong>: customers ask for a copy of their data or for it to be erased. WordPress emails them to confirm; you finish it under <em>Tools → Export / Erase Personal Data</em>."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:155
+#: includes/admin/class-acfw-guide.php:156
 msgid "Open Orders & privacy"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:161
-msgid "What customers use in their account area."
+#: includes/admin/class-acfw-guide.php:159
+#: includes/admin/tabs/class-acfw-tab-settings.php:94
+#: includes/admin/tabs/class-acfw-tab-settings.php:477
+msgid "Sign-up & login"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:163
-msgid "Switch on <strong>Record usage</strong> in Settings → General. Only logged-in customers are counted, as daily totals."
+#: includes/admin/class-acfw-guide.php:162
+msgid "Keep fake and unwanted accounts out. Each part is off until you set it up in Settings → Sign-up & login."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:164
-msgid "See page views per day, pages nobody opens, banner clicks and click rate, and the codes and sales from each personal offer, for 7, 30 or 90 days."
+msgid "<strong>Blocked email domains</strong>: nobody signs up with an address at these domains, on My Account or at checkout."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:165
+msgid "<strong>Confirm email address</strong>: people who sign up on the My Account page get a link, and log in once they have opened it. Confirm someone yourself from <em>Users → Confirm email</em>."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:166
-msgid "Open Insights"
+msgid "<strong>CAPTCHA</strong>: pick Google reCAPTCHA or Cloudflare Turnstile, paste both keys and tick the forms to protect."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:169
-msgid "The menu elsewhere on your site"
-msgstr ""
-
-#: includes/admin/class-acfw-guide.php:172
-msgid "Show the account menu outside My Account."
+#: includes/admin/class-acfw-guide.php:168
+msgid "Open Sign-up & login"
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:174
-msgid "<strong>Appearance → Menus</strong> (classic themes): the <em>My Account</em> box adds a Log in / My account link, and one with the customer’s account pages as a dropdown."
+msgid "What customers use in their account area."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:175
-msgid "Anywhere else: the <code>[acfw_account_menu]</code> shortcode, the <strong>Account Menu</strong> block or the Account Menu widget."
+#: includes/admin/class-acfw-guide.php:176
+msgid "Switch on <strong>Record usage</strong> in Settings → General. Only logged-in customers are counted, as daily totals."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:177
-msgid "Open Menus"
+msgid "See page views per day, pages nobody opens, banner clicks and click rate, and the codes and sales from each personal offer, for 7, 30 or 90 days."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:180
-msgid "Settings and tools"
+#: includes/admin/class-acfw-guide.php:179
+msgid "Open Insights"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:183
-msgid "How the account area behaves, and your configuration as a whole."
+#: includes/admin/class-acfw-guide.php:182
+msgid "The menu elsewhere on your site"
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:185
-msgid "<strong>General</strong>: AJAX navigation, the page customers land on, login and logout redirects, a guest message, a dashboard notice, Buy again, Recently viewed, Order tracking and Record usage."
-msgstr ""
-
-#: includes/admin/class-acfw-guide.php:186
-msgid "<strong>Import / Export</strong> copies the whole setup between sites as a JSON file."
+msgid "Show the account menu outside My Account."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:187
-msgid "<strong>Presets & Reset</strong> applies a saved look, or puts everything back to the defaults."
+msgid "<strong>Appearance → Menus</strong> (classic themes): the <em>My Account</em> box adds a Log in / My account link, and one with the customer’s account pages as a dropdown."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:189
-msgid "Open Settings"
+#: includes/admin/class-acfw-guide.php:188
+msgid "Anywhere else: the <code>[acfw_account_menu]</code> shortcode, the <strong>Account Menu</strong> block or the Account Menu widget."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:192
-msgid "Smart tags"
+#: includes/admin/class-acfw-guide.php:190
+msgid "Open Menus"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:195
-msgid "Placeholders filled in for each customer: in page content, banners, the dashboard heading and badges."
+#: includes/admin/class-acfw-guide.php:193
+msgid "Settings and tools"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:197
-msgid "Names: <code>{first_name}</code>, <code>{last_name}</code>, <code>{display_name}</code>, <code>{user_email}</code>."
+#: includes/admin/class-acfw-guide.php:196
+msgid "How the account area behaves, and your configuration as a whole."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:198
-msgid "Numbers: <code>{order_count}</code>, <code>{download_count}</code>, <code>{total_spent}</code>, <code>{cart_count}</code>, <code>{points_balance}</code>."
+msgid "<strong>General</strong>: AJAX navigation, the page customers land on, login and logout redirects, a guest message, a dashboard notice, Buy again, Recently viewed, Order tracking and Record usage."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:199
-msgid "More: <code>{member_since}</code>, <code>{last_login}</code>, <code>{billing_city}</code>, <code>{shop_url}</code>, and <code>{field_…}</code> for your customer fields."
+msgid "<strong>Import / Export</strong> copies the whole setup between sites as a JSON file."
 msgstr ""
 
 #: includes/admin/class-acfw-guide.php:200
+msgid "<strong>Presets & Reset</strong> applies a saved look, or puts everything back to the defaults."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:202
+msgid "Open Settings"
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:205
+msgid "Smart tags"
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:208
+msgid "Placeholders filled in for each customer: in page content, banners, the dashboard heading and badges."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:210
+msgid "Names: <code>{first_name}</code>, <code>{last_name}</code>, <code>{display_name}</code>, <code>{username}</code>, <code>{user_email}</code>."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:211
+msgid "Numbers: <code>{order_count}</code>, <code>{download_count}</code>, <code>{total_spent}</code>, <code>{cart_count}</code>, <code>{points_balance}</code>."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:212
+msgid "More: <code>{member_since}</code>, <code>{last_login}</code>, <code>{billing_address}</code>, <code>{shipping_address}</code>, <code>{current_date}</code>, <code>{shop_url}</code>, and <code>{field_…}</code> for your customer fields."
+msgstr ""
+
+#: includes/admin/class-acfw-guide.php:213
 msgid "In the Classic editor, the <strong>Add smart tags</strong> button beside Add Media inserts them."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:241
+#: includes/admin/class-acfw-guide.php:254
 msgid "Every feature in a few steps, with a link to where it is done."
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:243
+#: includes/admin/class-acfw-guide.php:256
 msgid "Close the guide"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:247
+#: includes/admin/class-acfw-guide.php:260
 msgid "Search the guide, e.g. coupon"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:247
+#: includes/admin/class-acfw-guide.php:260
 msgid "Search the guide"
 msgstr ""
 
-#: includes/admin/class-acfw-guide.php:272
+#: includes/admin/class-acfw-guide.php:285
 msgid "Nothing in the guide matches that. Try another word."
 msgstr ""
 
@@ -702,305 +789,306 @@ msgstr ""
 msgid "The file is not a valid My Account Dashboard Builder export."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:68
+#: includes/admin/tabs/class-acfw-tab-banners.php:70
 msgid "Give the banner a name before saving it."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:93
+#: includes/admin/tabs/class-acfw-tab-banners.php:95
 msgid "No banners yet"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:94
+#: includes/admin/tabs/class-acfw-tab-banners.php:96
 msgid "Create a banner to show a widget or image on your My Account page."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:118
+#: includes/admin/tabs/class-acfw-tab-banners.php:120
 msgid "Banner Preview"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:133
+#: includes/admin/tabs/class-acfw-tab-banners.php:135
 msgid "Your banner will appear here when added."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:140
+#: includes/admin/tabs/class-acfw-tab-banners.php:142
 msgid "Select a banner on the left to edit it, or click \"Add banner\" above to create one."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:156
-#: includes/admin/tabs/class-acfw-tab-banners.php:166
+#: includes/admin/tabs/class-acfw-tab-banners.php:158
+#: includes/admin/tabs/class-acfw-tab-banners.php:168
 msgid "Add Banner"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:157
+#: includes/admin/tabs/class-acfw-tab-banners.php:159
 #: includes/admin/tabs/class-acfw-tab-items.php:133
-#: includes/admin/tabs/class-acfw-tab-items.php:706
+#: includes/admin/tabs/class-acfw-tab-items.php:716
 msgid "Close"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:160
+#: includes/admin/tabs/class-acfw-tab-banners.php:162
 #: includes/admin/tabs/class-acfw-tab-items.php:139
-#: includes/class-acfw-design.php:294
+#: includes/class-acfw-design.php:295
 msgid "Name"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:162
+#: includes/admin/tabs/class-acfw-tab-banners.php:164
 msgid "Give the banner a name first."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:165
+#: includes/admin/tabs/class-acfw-tab-banners.php:167
 #: includes/admin/tabs/class-acfw-tab-design.php:178
 #: includes/admin/tabs/class-acfw-tab-items.php:149
-#: includes/admin/tabs/class-acfw-tab-items.php:732
+#: includes/admin/tabs/class-acfw-tab-items.php:744
 #: includes/class-acfw-addresses.php:208
+#: includes/frontend/class-acfw-frontend.php:356
 msgid "Cancel"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/tabs/class-acfw-tab-banners.php:187
-#: includes/admin/tabs/class-acfw-tab-banners.php:438
-#: includes/admin/tabs/class-acfw-tab-items.php:882
-#: includes/admin/tabs/class-acfw-tab-items.php:1005
-#: includes/admin/tabs/class-acfw-tab-settings.php:423
+#: includes/admin/tabs/class-acfw-tab-banners.php:189
+#: includes/admin/tabs/class-acfw-tab-banners.php:442
+#: includes/admin/tabs/class-acfw-tab-items.php:901
+#: includes/admin/tabs/class-acfw-tab-items.php:1064
+#: includes/admin/tabs/class-acfw-tab-settings.php:433
 #: includes/class-acfw-addresses.php:132
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:209
-#: includes/admin/tabs/class-acfw-tab-items.php:972
+#: includes/admin/tabs/class-acfw-tab-banners.php:211
+#: includes/admin/tabs/class-acfw-tab-items.php:1031
 #: includes/admin/tabs/class-acfw-tab-settings.php:86
-#: includes/admin/tabs/class-acfw-tab-settings.php:123
+#: includes/admin/tabs/class-acfw-tab-settings.php:127
 msgid "General"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:210
-#: includes/class-acfw-design.php:176
+#: includes/admin/tabs/class-acfw-tab-banners.php:212
+#: includes/class-acfw-design.php:177
 msgid "Style"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:211
-#: includes/admin/tabs/class-acfw-tab-items.php:714
-#: includes/admin/tabs/class-acfw-tab-items.php:969
+#: includes/admin/tabs/class-acfw-tab-banners.php:213
+#: includes/admin/tabs/class-acfw-tab-items.php:724
+#: includes/admin/tabs/class-acfw-tab-items.php:1025
 msgid "Link"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:212
+#: includes/admin/tabs/class-acfw-tab-banners.php:214
 #: includes/admin/tabs/class-acfw-tab-insights.php:271
 msgid "Offer"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:213
-#: includes/admin/tabs/class-acfw-tab-items.php:976
+#: includes/admin/tabs/class-acfw-tab-banners.php:215
+#: includes/admin/tabs/class-acfw-tab-items.php:1035
 msgid "Visibility"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:226
+#: includes/admin/tabs/class-acfw-tab-banners.php:228
 msgid "Add a banner"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:232
+#: includes/admin/tabs/class-acfw-tab-banners.php:234
 msgid "Banner settings"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:237
+#: includes/admin/tabs/class-acfw-tab-banners.php:239
 msgid "Banner name"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:239
+#: includes/admin/tabs/class-acfw-tab-banners.php:241
 msgid "Enter a unique name for this banner."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:242
+#: includes/admin/tabs/class-acfw-tab-banners.php:244
 msgid "Banner type"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:248
+#: includes/admin/tabs/class-acfw-tab-banners.php:250
 msgid "Widget"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:249
-#: includes/admin/tabs/class-acfw-tab-banners.php:284
+#: includes/admin/tabs/class-acfw-tab-banners.php:251
+#: includes/admin/tabs/class-acfw-tab-banners.php:286
 msgid "Image"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:260
+#: includes/admin/tabs/class-acfw-tab-banners.php:262
 msgid "Banner icon"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:263
-#: includes/admin/tabs/class-acfw-tab-items.php:1093
+#: includes/admin/tabs/class-acfw-tab-banners.php:265
+#: includes/admin/tabs/class-acfw-tab-items.php:1159
 msgid "Choose icon"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:264
-#: includes/admin/tabs/class-acfw-tab-items.php:1097
+#: includes/admin/tabs/class-acfw-tab-banners.php:266
+#: includes/admin/tabs/class-acfw-tab-items.php:1163
 msgid "Upload icon"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:274
+#: includes/admin/tabs/class-acfw-tab-banners.php:276
 msgid "Icon width (px)"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:276
+#: includes/admin/tabs/class-acfw-tab-banners.php:278
 msgid "Set the icon width in pixels."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:279
+#: includes/admin/tabs/class-acfw-tab-banners.php:281
 msgid "Widget text"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:281
+#: includes/admin/tabs/class-acfw-tab-banners.php:283
 msgid "Optional text to display in the banner widget."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:292
+#: includes/admin/tabs/class-acfw-tab-banners.php:294
 msgid "Widget width (px)"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:294
+#: includes/admin/tabs/class-acfw-tab-banners.php:296
 msgid "Set the widget width in pixels."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:297
+#: includes/admin/tabs/class-acfw-tab-banners.php:299
 msgid "Banner colors"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:305
+#: includes/admin/tabs/class-acfw-tab-banners.php:307
 msgid "Show item-count badge"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:309
+#: includes/admin/tabs/class-acfw-tab-banners.php:311
 msgid "Badge shows"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:315
+#: includes/admin/tabs/class-acfw-tab-banners.php:317
 msgid "The number shown in the pill beside the banner title."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:322
+#: includes/admin/tabs/class-acfw-tab-banners.php:324
 msgid "Banner link"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:328
+#: includes/admin/tabs/class-acfw-tab-banners.php:330
 msgid "None"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:329
-#: includes/admin/tabs/class-acfw-tab-items.php:712
-#: includes/admin/tabs/class-acfw-tab-items.php:967
+#: includes/admin/tabs/class-acfw-tab-banners.php:331
+#: includes/admin/tabs/class-acfw-tab-items.php:722
+#: includes/admin/tabs/class-acfw-tab-items.php:1023
 msgid "Endpoint"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:330
-#: includes/admin/tabs/class-acfw-tab-banners.php:350
+#: includes/admin/tabs/class-acfw-tab-banners.php:332
+#: includes/admin/tabs/class-acfw-tab-banners.php:352
 msgid "External URL"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:337
+#: includes/admin/tabs/class-acfw-tab-banners.php:339
 msgid "Link endpoint"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:339
+#: includes/admin/tabs/class-acfw-tab-banners.php:341
 msgid "— Select —"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:354
+#: includes/admin/tabs/class-acfw-tab-banners.php:356
 msgid "Link text"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:355
-#: includes/class-acfw-banners.php:393
+#: includes/admin/tabs/class-acfw-tab-banners.php:357
+#: includes/class-acfw-banners.php:396
 msgid "Learn more"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:362
+#: includes/admin/tabs/class-acfw-tab-banners.php:364
 msgid "Coupons are switched off in WooCommerce → Settings → General, so personal offers do not show. Switch coupons on to use them."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:364
+#: includes/admin/tabs/class-acfw-tab-banners.php:366
 msgid "Give each customer who sees this banner a coupon of their own, for their email and one use. Aim it with the Visibility rules, e.g. “At most 1 order” for a second-order offer, or “Last order more than 90 days ago” to win customers back."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:367
+#: includes/admin/tabs/class-acfw-tab-banners.php:369
 msgid "Personal coupon"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:369
+#: includes/admin/tabs/class-acfw-tab-banners.php:371
 msgid "The banner goes away once the customer has used the code or it has run out."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:372
+#: includes/admin/tabs/class-acfw-tab-banners.php:374
 msgid "Discount"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:379
+#: includes/admin/tabs/class-acfw-tab-banners.php:381
 msgid "Percent off"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:380
+#: includes/admin/tabs/class-acfw-tab-banners.php:382
 msgid "Amount off"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:385
+#: includes/admin/tabs/class-acfw-tab-banners.php:387
 msgid "Discount amount"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:389
+#: includes/admin/tabs/class-acfw-tab-banners.php:391
 msgid "Valid for"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:390
+#: includes/admin/tabs/class-acfw-tab-banners.php:392
 msgid "days from when the customer first sees it"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:391
+#: includes/admin/tabs/class-acfw-tab-banners.php:393
 msgid "0 means it does not run out."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:394
+#: includes/admin/tabs/class-acfw-tab-banners.php:396
 msgid "Minimum spend"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:401
+#: includes/admin/tabs/class-acfw-tab-banners.php:403
 msgid "Free shipping too"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:403
+#: includes/admin/tabs/class-acfw-tab-banners.php:405
 msgid "Needs a free shipping method that accepts a coupon."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:406
+#: includes/admin/tabs/class-acfw-tab-banners.php:408
 msgid "Code starts with"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:408
+#: includes/admin/tabs/class-acfw-tab-banners.php:410
 msgid "Letters and digits. Codes look like THANKS-7KQ2PX. In the widget text, {offer_amount}, {offer_code} and {offer_expiry} show the customer’s own values."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:415
+#: includes/admin/tabs/class-acfw-tab-banners.php:417
 msgid "Show banner to"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:421
+#: includes/admin/tabs/class-acfw-tab-banners.php:424
 msgid "Leave empty to show to all users."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:424
+#: includes/admin/tabs/class-acfw-tab-banners.php:428
 msgid "Show from"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:428
+#: includes/admin/tabs/class-acfw-tab-banners.php:432
 msgid "Show until"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:430
+#: includes/admin/tabs/class-acfw-tab-banners.php:434
 msgid "Whole days, in the site timezone. Leave both empty to always show it."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:442
+#: includes/admin/tabs/class-acfw-tab-banners.php:446
 msgid "Create banner"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-banners.php:442
+#: includes/admin/tabs/class-acfw-tab-banners.php:446
 msgid "Save banner"
 msgstr ""
 
@@ -1027,7 +1115,7 @@ msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-design.php:148
 #: includes/admin/tabs/class-acfw-tab-fields.php:78
-#: includes/admin/tabs/class-acfw-tab-items.php:695
+#: includes/admin/tabs/class-acfw-tab-items.php:705
 msgid "Unsaved changes"
 msgstr ""
 
@@ -1045,11 +1133,13 @@ msgstr ""
 
 #. translators: %s: contrast ratio, e.g. 4.8:1.
 #: includes/admin/tabs/class-acfw-tab-design.php:153
+#, php-format
 msgid "Current page text contrast %s, readable (WCAG AA)."
 msgstr ""
 
 #. translators: %s: contrast ratio, e.g. 2.9:1.
 #: includes/admin/tabs/class-acfw-tab-design.php:155
+#, php-format
 msgid "Current page text contrast %s, below the 4.5:1 WCAG AA minimum. Try a darker accent."
 msgstr ""
 
@@ -1139,11 +1229,12 @@ msgstr ""
 
 #. translators: %s: control label.
 #: includes/admin/tabs/class-acfw-tab-design.php:423
+#, php-format
 msgid "Reset %s"
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-design.php:428
-#: includes/admin/tabs/class-acfw-tab-settings.php:200
+#: includes/admin/tabs/class-acfw-tab-settings.php:204
 msgid "Default"
 msgstr ""
 
@@ -1153,16 +1244,19 @@ msgstr ""
 
 #. translators: %s: dashboard part.
 #: includes/admin/tabs/class-acfw-tab-design.php:517
+#, php-format
 msgid "Move %s up"
 msgstr ""
 
 #. translators: %s: dashboard part.
 #: includes/admin/tabs/class-acfw-tab-design.php:519
+#, php-format
 msgid "Move %s down"
 msgstr ""
 
 #. translators: %s: dashboard part.
 #: includes/admin/tabs/class-acfw-tab-design.php:523
+#, php-format
 msgid "Show %s"
 msgstr ""
 
@@ -1195,8 +1289,8 @@ msgid "Remove this field"
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-fields.php:107
-#: includes/admin/tabs/class-acfw-tab-items.php:727
-#: includes/admin/tabs/class-acfw-tab-items.php:1030
+#: includes/admin/tabs/class-acfw-tab-items.php:739
+#: includes/admin/tabs/class-acfw-tab-items.php:1089
 msgid "Label"
 msgstr ""
 
@@ -1255,6 +1349,7 @@ msgstr ""
 
 #. translators: %d: number of days.
 #: includes/admin/tabs/class-acfw-tab-insights.php:65
+#, php-format
 msgid "Last %d day"
 msgid_plural "Last %d days"
 msgstr[0] ""
@@ -1303,11 +1398,13 @@ msgstr ""
 
 #. translators: 1: total views, 2: busiest day's views.
 #: includes/admin/tabs/class-acfw-tab-insights.php:149
+#, php-format
 msgid "%1$s page views; the busiest day had %2$s."
 msgstr ""
 
 #. translators: %s: views on the busiest day.
 #: includes/admin/tabs/class-acfw-tab-insights.php:163
+#, php-format
 msgid "Busiest day: %s views"
 msgstr ""
 
@@ -1316,9 +1413,9 @@ msgid "Order details"
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-insights.php:198
-#: includes/admin/tabs/class-acfw-tab-items.php:715
-#: includes/admin/tabs/class-acfw-tab-items.php:970
-#: includes/admin/tabs/class-acfw-tab-items.php:1052
+#: includes/admin/tabs/class-acfw-tab-items.php:725
+#: includes/admin/tabs/class-acfw-tab-items.php:1026
+#: includes/admin/tabs/class-acfw-tab-items.php:1111
 msgid "Page"
 msgstr ""
 
@@ -1331,12 +1428,12 @@ msgid "Not opened"
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-insights.php:227
-#: includes/admin/tabs/class-acfw-tab-items.php:1187
+#: includes/admin/tabs/class-acfw-tab-items.php:1265
 msgid "No banners yet."
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-insights.php:232
-#: includes/class-acfw-view-as.php:493
+#: includes/class-acfw-view-as.php:496
 msgid "Banner"
 msgstr ""
 
@@ -1370,6 +1467,7 @@ msgstr ""
 
 #. translators: %s: menu item label.
 #: includes/admin/tabs/class-acfw-tab-items.php:49
+#, php-format
 msgid "\"%s\" was added to the main menu too, shown only to this group's roles. Change that under its Visibility."
 msgstr ""
 
@@ -1388,6 +1486,7 @@ msgstr ""
 
 #. translators: %s: role names.
 #: includes/admin/tabs/class-acfw-tab-items.php:86
+#, php-format
 msgid "Customers with the role %s get this menu instead of the main one. Item settings are shared with the main menu."
 msgstr ""
 
@@ -1401,14 +1500,16 @@ msgstr ""
 
 #. translators: %s: group menu name.
 #: includes/admin/tabs/class-acfw-tab-items.php:95
+#, php-format
 msgid "Edit the name and roles of %s"
 msgstr ""
 
 #. translators: %s: group menu name.
 #. translators: %s: menu item label.
 #: includes/admin/tabs/class-acfw-tab-items.php:102
-#: includes/admin/tabs/class-acfw-tab-items.php:882
-#: includes/admin/tabs/class-acfw-tab-items.php:1005
+#: includes/admin/tabs/class-acfw-tab-items.php:901
+#: includes/admin/tabs/class-acfw-tab-items.php:1064
+#, php-format
 msgid "Delete %s"
 msgstr ""
 
@@ -1457,348 +1558,408 @@ msgid "Give the menu a name and pick at least one role."
 msgstr ""
 
 #. translators: 1: requested URL slug, 2: menu item label, 3: the slug it keeps.
-#: includes/admin/tabs/class-acfw-tab-items.php:452
+#: includes/admin/tabs/class-acfw-tab-items.php:459
+#, php-format
 msgid "The URL \"%1$s\" is reserved by WordPress or WooCommerce and would break other store pages, so \"%2$s\" keeps \"%3$s\"."
 msgstr ""
 
 #. translators: 1: requested URL slug, 2: menu item label, 3: the slug it keeps.
-#: includes/admin/tabs/class-acfw-tab-items.php:459
+#: includes/admin/tabs/class-acfw-tab-items.php:466
+#, php-format
 msgid "The URL \"%1$s\" is already used, so \"%2$s\" keeps \"%3$s\"."
 msgstr ""
 
+#: includes/admin/tabs/class-acfw-tab-items.php:516
+#: includes/admin/tabs/class-acfw-tab-items.php:727
+#: includes/admin/tabs/class-acfw-tab-items.php:1028
+msgid "Separator"
+msgstr ""
+
 #. translators: 1: menu item label, 2: URL slug assigned instead.
-#: includes/admin/tabs/class-acfw-tab-items.php:527
+#: includes/admin/tabs/class-acfw-tab-items.php:537
+#, php-format
 msgid "\"%1$s\" already exists or is reserved, so a separate item was created with URL \"%2$s\"."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:596
+#: includes/admin/tabs/class-acfw-tab-items.php:606
 msgid "Take this item out of this menu? It stays in the main menu."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:630
+#: includes/admin/tabs/class-acfw-tab-items.php:640
 msgid "Your account menu"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:631
+#: includes/admin/tabs/class-acfw-tab-items.php:641
 msgid "Drawn the way customers see it. Drag an item to move it or into a group; click it to edit it."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:636
+#: includes/admin/tabs/class-acfw-tab-items.php:646
 msgid "Find an item…"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:636
+#: includes/admin/tabs/class-acfw-tab-items.php:646
 msgid "Find a menu item"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:638
+#: includes/admin/tabs/class-acfw-tab-items.php:648
 msgid "Show switched-on items only"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:654
+#: includes/admin/tabs/class-acfw-tab-items.php:664
 msgid "No menu items match that search."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:657
+#: includes/admin/tabs/class-acfw-tab-items.php:667
 #: includes/class-acfw-nav-menu.php:108
 msgid "Add to menu"
 msgstr ""
 
 #. translators: 1: "Alt + ↑ / ↓" keys, 2: "Alt + → / ←" keys.
-#: includes/admin/tabs/class-acfw-tab-items.php:672
+#: includes/admin/tabs/class-acfw-tab-items.php:682
+#, php-format
 msgid "Keyboard: %1$s moves the focused item, %2$s moves it into or out of a group."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:680
+#: includes/admin/tabs/class-acfw-tab-items.php:690
 msgid "Customers see this menu across the top of the page. It is drawn as a list here so what sits in each group stays easy to edit."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:685
-#: includes/admin/tabs/class-acfw-tab-items.php:1024
+#: includes/admin/tabs/class-acfw-tab-items.php:695
+#: includes/admin/tabs/class-acfw-tab-items.php:1083
 msgid "Item settings"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:688
+#: includes/admin/tabs/class-acfw-tab-items.php:698
 msgid "Pick an item in the menu to edit it."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:697
+#: includes/admin/tabs/class-acfw-tab-items.php:707
 msgid "Save menu"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:705
+#: includes/admin/tabs/class-acfw-tab-items.php:715
 msgid "Add to the menu"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:708
+#: includes/admin/tabs/class-acfw-tab-items.php:718
 msgid "It goes at the end of the menu. Drag it anywhere afterwards, or into a group."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:709
+#: includes/admin/tabs/class-acfw-tab-items.php:719
 msgid "What to add"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:712
+#: includes/admin/tabs/class-acfw-tab-items.php:722
 msgid "A page of its own under My Account, with your content."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:713
-#: includes/admin/tabs/class-acfw-tab-items.php:968
+#: includes/admin/tabs/class-acfw-tab-items.php:723
+#: includes/admin/tabs/class-acfw-tab-items.php:1024
 msgid "Group"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:713
+#: includes/admin/tabs/class-acfw-tab-items.php:723
 msgid "A heading that opens to show the items you drop into it."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:714
+#: includes/admin/tabs/class-acfw-tab-items.php:724
 msgid "Any address, on this site or another."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:715
+#: includes/admin/tabs/class-acfw-tab-items.php:725
 msgid "One of your WordPress pages."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:730
+#: includes/admin/tabs/class-acfw-tab-items.php:726
+#: includes/admin/tabs/class-acfw-tab-items.php:1027
+#: includes/class-acfw-design.php:316
+#: includes/helper/functions-acfw.php:1492
+msgid "Heading"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:726
+msgid "A title between items, to name the ones under it. It links nowhere."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:727
+msgid "A line between items. Its label shows only here, to tell it apart."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:742
 msgid "Give the item a label first."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:733
+#: includes/admin/tabs/class-acfw-tab-items.php:745
 msgid "Add item"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:735
+#: includes/admin/tabs/class-acfw-tab-items.php:747
 msgid "Your other changes are saved with it."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:853
-#: includes/admin/tabs/class-acfw-tab-items.php:1016
+#: includes/admin/tabs/class-acfw-tab-items.php:872
+#: includes/admin/tabs/class-acfw-tab-items.php:1075
 msgid "Hidden from the menu"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:856
+#: includes/admin/tabs/class-acfw-tab-items.php:875
 msgid "This feature is switched off in Settings, so customers do not see this item."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:856
+#: includes/admin/tabs/class-acfw-tab-items.php:875
 msgid "Off in Settings"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/tabs/class-acfw-tab-items.php:874
-#: includes/admin/tabs/class-acfw-tab-items.php:1000
+#: includes/admin/tabs/class-acfw-tab-items.php:893
+#: includes/admin/tabs/class-acfw-tab-items.php:1059
 msgid "Duplicate"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/tabs/class-acfw-tab-items.php:874
-#: includes/admin/tabs/class-acfw-tab-items.php:1000
+#: includes/admin/tabs/class-acfw-tab-items.php:893
+#: includes/admin/tabs/class-acfw-tab-items.php:1059
+#, php-format
 msgid "Duplicate %s"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/tabs/class-acfw-tab-items.php:877
+#: includes/admin/tabs/class-acfw-tab-items.php:896
 msgid "Take out of this menu"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/tabs/class-acfw-tab-items.php:877
+#: includes/admin/tabs/class-acfw-tab-items.php:896
+#, php-format
 msgid "Take %s out of this menu"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:879
-#: includes/admin/tabs/class-acfw-tab-items.php:1002
+#: includes/admin/tabs/class-acfw-tab-items.php:898
+#: includes/admin/tabs/class-acfw-tab-items.php:1061
 msgid "Built-in items can be switched off but not deleted"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:884
-#: includes/admin/tabs/class-acfw-tab-items.php:994
+#: includes/admin/tabs/class-acfw-tab-items.php:903
+#: includes/admin/tabs/class-acfw-tab-items.php:1053
 msgid "Show in the menu"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/admin/tabs/class-acfw-tab-items.php:886
-#: includes/admin/tabs/class-acfw-tab-items.php:996
+#: includes/admin/tabs/class-acfw-tab-items.php:905
+#: includes/admin/tabs/class-acfw-tab-items.php:1055
+#, php-format
 msgid "Show %s in the menu"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:892
+#: includes/admin/tabs/class-acfw-tab-items.php:911
 msgid "Drag items here"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:974
+#: includes/admin/tabs/class-acfw-tab-items.php:957
+msgid "Elementor is not active, so this page shows what it would without custom content."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:959
+msgid "Elementor template"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:961
+msgid "Choose a template"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:967
+msgid "A saved Elementor page, section or container template. Smart tags in its text work too."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:968
+msgid "Manage templates"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:970
+msgid "Edit this template"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:1033
 msgid "Content"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:977
+#: includes/admin/tabs/class-acfw-tab-items.php:1036
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1009
+#: includes/admin/tabs/class-acfw-tab-items.php:1068
 msgid "Back to menu"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1036
+#: includes/admin/tabs/class-acfw-tab-items.php:1095
 msgid "Endpoint URL"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1041
+#: includes/admin/tabs/class-acfw-tab-items.php:1100
 msgid "Lowercase letters, numbers and dashes. Links to the old address stop working when you change it."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1047
+#: includes/admin/tabs/class-acfw-tab-items.php:1106
 msgid "URL"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1059
+#: includes/admin/tabs/class-acfw-tab-items.php:1118
 msgid "— Select a page —"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1069
+#: includes/admin/tabs/class-acfw-tab-items.php:1128
 msgid "Open in new tab"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1076
+#: includes/admin/tabs/class-acfw-tab-items.php:1134
+msgid "The label shows only in this list. Customers see a line."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:1141
 msgid "Start expanded"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1078
+#: includes/admin/tabs/class-acfw-tab-items.php:1143
 msgid "Show this group open when the page loads. It always opens on one of its own pages."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1082
+#: includes/admin/tabs/class-acfw-tab-items.php:1147
 msgid "Badge"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1083
+#: includes/admin/tabs/class-acfw-tab-items.php:1148
 msgid "e.g. New"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1084
+#: includes/admin/tabs/class-acfw-tab-items.php:1149
 msgid "A short pill beside the label, shown instead of the item count. Smart tags work, e.g. {points_balance} pts."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1089
-#: includes/admin/tabs/class-acfw-tab-items.php:1090
+#: includes/admin/tabs/class-acfw-tab-items.php:1155
+#: includes/admin/tabs/class-acfw-tab-items.php:1156
 msgid "Icon"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1103
+#: includes/admin/tabs/class-acfw-tab-items.php:1169
 msgid "Icon from the library"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1108
+#: includes/admin/tabs/class-acfw-tab-items.php:1174
 msgid "Your image"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1122
+#: includes/admin/tabs/class-acfw-tab-items.php:1191
 msgid "Page content"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1124
-#: includes/admin/tabs/class-acfw-tab-items.php:1125
+#: includes/admin/tabs/class-acfw-tab-items.php:1193
+#: includes/admin/tabs/class-acfw-tab-items.php:1194
 msgid "Editor"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1128
+#: includes/admin/tabs/class-acfw-tab-items.php:1197
 #: includes/helper/functions-acfw.php:21
 msgid "Classic"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1132
+#: includes/admin/tabs/class-acfw-tab-items.php:1201
 msgid "Block"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1137
+#: includes/admin/tabs/class-acfw-tab-items.php:1206
+msgid "Elementor"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-items.php:1212
 msgid "Custom content"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1159
+#: includes/admin/tabs/class-acfw-tab-items.php:1237
 msgid "Shortcodes and smart tags work here. Smart tags such as {first_name} insert customer details as plain text only."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1163
-#: includes/class-acfw-design.php:184
+#: includes/admin/tabs/class-acfw-tab-items.php:1241
+#: includes/class-acfw-design.php:185
 msgid "Placement"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1166
+#: includes/admin/tabs/class-acfw-tab-items.php:1244
 msgid "Before default content"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1167
+#: includes/admin/tabs/class-acfw-tab-items.php:1245
 msgid "After default content"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1168
+#: includes/admin/tabs/class-acfw-tab-items.php:1246
 msgid "Replace default content"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1177
+#: includes/admin/tabs/class-acfw-tab-items.php:1255
 msgid "Show banners"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1180
+#: includes/admin/tabs/class-acfw-tab-items.php:1258
 msgid "No banners"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1188
+#: includes/admin/tabs/class-acfw-tab-items.php:1266
 msgid "Create one on the Banners tab"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1191
+#: includes/admin/tabs/class-acfw-tab-items.php:1269
 msgid "They show in the order you pick them."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1195
+#: includes/admin/tabs/class-acfw-tab-items.php:1273
 msgid "Banner position"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1201
+#: includes/admin/tabs/class-acfw-tab-items.php:1279
 msgid "Top"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1202
+#: includes/admin/tabs/class-acfw-tab-items.php:1280
 msgid "Bottom"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1213
+#: includes/admin/tabs/class-acfw-tab-items.php:1291
 msgid "Everyone sees this item until a rule below narrows it down. A customer has to pass every rule you set. Shop managers skip the rules so they can preview the item, except the dates: outside them it is hidden for everyone."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1216
+#: includes/admin/tabs/class-acfw-tab-items.php:1294
 msgid "User roles"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1225
+#: includes/admin/tabs/class-acfw-tab-items.php:1306
 msgid "Dates"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1228
+#: includes/admin/tabs/class-acfw-tab-items.php:1309
 msgid "From"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1232
+#: includes/admin/tabs/class-acfw-tab-items.php:1313
 msgid "until"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1236
+#: includes/admin/tabs/class-acfw-tab-items.php:1317
 msgid "Whole days, in the site timezone. Leave either end open."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1247
+#: includes/admin/tabs/class-acfw-tab-items.php:1328
 msgid "CSS class"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1249
+#: includes/admin/tabs/class-acfw-tab-items.php:1330
 msgid "Added to this item in the menu, for your own styles."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1252
+#: includes/admin/tabs/class-acfw-tab-items.php:1333
 msgid "Item key"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-items.php:1254
+#: includes/admin/tabs/class-acfw-tab-items.php:1335
 msgid "Identifies this item in filters and in its menu class."
 msgstr ""
 
@@ -1829,6 +1990,7 @@ msgstr ""
 #. translators: %s: order number.
 #: includes/admin/tabs/class-acfw-tab-returns.php:95
 #: includes/class-acfw-commerce.php:609
+#, php-format
 msgid "Order #%s"
 msgstr ""
 
@@ -1851,234 +2013,292 @@ msgid "Update and email the customer"
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-settings.php:90
-#: includes/admin/tabs/class-acfw-tab-settings.php:323
+#: includes/admin/tabs/class-acfw-tab-settings.php:327
 msgid "Orders & privacy"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:94
-#: includes/admin/tabs/class-acfw-tab-settings.php:124
+#: includes/admin/tabs/class-acfw-tab-settings.php:98
+#: includes/admin/tabs/class-acfw-tab-settings.php:128
 msgid "Presets & Reset"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:98
-#: includes/admin/tabs/class-acfw-tab-settings.php:125
+#: includes/admin/tabs/class-acfw-tab-settings.php:102
+#: includes/admin/tabs/class-acfw-tab-settings.php:129
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:123
+#: includes/admin/tabs/class-acfw-tab-settings.php:127
 msgid "Navigation, redirects and the commerce features"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:124
+#: includes/admin/tabs/class-acfw-tab-settings.php:128
 msgid "Save a design you like, or start over"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:125
+#: includes/admin/tabs/class-acfw-tab-settings.php:129
 msgid "Move your configuration between sites"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:141
+#: includes/admin/tabs/class-acfw-tab-settings.php:145
 msgid "AJAX navigation"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:149
+#: includes/admin/tabs/class-acfw-tab-settings.php:153
 msgid "Load endpoints without a full page reload."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:155
+#: includes/admin/tabs/class-acfw-tab-settings.php:159
 msgid "Default endpoint"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:173
+#: includes/admin/tabs/class-acfw-tab-settings.php:177
 msgid "Customers land here when they open My Account. With anything but Dashboard, the dashboard moves to its own /dashboard/ address and stays in the menu."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:178
+#: includes/admin/tabs/class-acfw-tab-settings.php:182
 msgid "After-login redirect"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:182
+#: includes/admin/tabs/class-acfw-tab-settings.php:186
 msgid "Default (dashboard)"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:196
+#: includes/admin/tabs/class-acfw-tab-settings.php:200
 msgid "After-logout redirect"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:201
+#: includes/admin/tabs/class-acfw-tab-settings.php:205
 msgid "Home page"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:202
+#: includes/admin/tabs/class-acfw-tab-settings.php:206
 msgid "My Account (login)"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:208
+#: includes/admin/tabs/class-acfw-tab-settings.php:212
 msgid "Guest message"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:211
+#: includes/admin/tabs/class-acfw-tab-settings.php:215
 msgid "Shown above the login form for logged-out visitors."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:216
+#: includes/admin/tabs/class-acfw-tab-settings.php:220
 msgid "Dashboard notice"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:219
+#: includes/admin/tabs/class-acfw-tab-settings.php:223
 msgid "Shown at the top of the account dashboard for logged-in customers. Leave empty to hide it. Smart tags work here, e.g. {first_name}."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:224
+#: includes/admin/tabs/class-acfw-tab-settings.php:228
 msgid "Notice style"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:231
+#: includes/admin/tabs/class-acfw-tab-settings.php:235
 msgid "Info"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:232
+#: includes/admin/tabs/class-acfw-tab-settings.php:236
 msgid "Success"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:233
+#: includes/admin/tabs/class-acfw-tab-settings.php:237
 msgid "Warning"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:234
+#: includes/admin/tabs/class-acfw-tab-settings.php:238
 msgid "Plain"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:251
+#: includes/admin/tabs/class-acfw-tab-settings.php:255
 msgid "Let customers dismiss it"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:253
+#: includes/admin/tabs/class-acfw-tab-settings.php:257
 msgid "A dismissed notice stays hidden in that browser until you edit its text."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:258
+#: includes/admin/tabs/class-acfw-tab-settings.php:262
 msgid "Record usage"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:265
+#: includes/admin/tabs/class-acfw-tab-settings.php:269
 msgid "Count account page views, banner views and clicks, and personal offers used, for the Insights tab. Customers only; nothing personal is kept."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:267
+#: includes/admin/tabs/class-acfw-tab-settings.php:271
 msgid "See Insights"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:272
+#: includes/admin/tabs/class-acfw-tab-settings.php:276
 msgid "Buy Again"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:279
+#: includes/admin/tabs/class-acfw-tab-settings.php:283
 msgid "Add a \"Buy again\" menu tab and dashboard tile for one-click reordering of past products."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:285
+#: includes/admin/tabs/class-acfw-tab-settings.php:289
 #: includes/class-acfw-commerce.php:145
 msgid "Recently viewed"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:292
+#: includes/admin/tabs/class-acfw-tab-settings.php:296
 msgid "Add a \"Recently viewed\" menu tab listing the products the customer looked at last."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:298
+#: includes/admin/tabs/class-acfw-tab-settings.php:302
 #: includes/class-acfw-commerce.php:598
-#: includes/helper/functions-acfw.php:1389
+#: includes/helper/functions-acfw.php:1508
 msgid "Order tracking"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:305
+#: includes/admin/tabs/class-acfw-tab-settings.php:309
 msgid "Show a tracking summary of recent orders on the dashboard ( auto-detects WooCommerce Shipment Tracking )."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:312
-#: includes/admin/tabs/class-acfw-tab-settings.php:398
+#: includes/admin/tabs/class-acfw-tab-settings.php:316
+#: includes/admin/tabs/class-acfw-tab-settings.php:402
+#: includes/admin/tabs/class-acfw-tab-settings.php:533
 msgid "Save changes"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:324
+#: includes/admin/tabs/class-acfw-tab-settings.php:328
 msgid "What customers can do for themselves"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:331
+#: includes/admin/tabs/class-acfw-tab-settings.php:335
 msgid "Cancel orders"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:338
+#: includes/admin/tabs/class-acfw-tab-settings.php:342
 msgid "Customers can cancel an order that has not shipped yet (pending, on hold or processing). Stock goes back; a paid order still needs refunding from its screen, and gets a note saying so."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:342
+#: includes/admin/tabs/class-acfw-tab-settings.php:346
 msgid "For"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:344
+#: includes/admin/tabs/class-acfw-tab-settings.php:348
 msgid "hours after ordering (0 = until it ships)"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:357
+#: includes/admin/tabs/class-acfw-tab-settings.php:361
 msgid "Adds a Returns page. Customers ask to return items from a completed order, with a reason and a photo; you answer on the Returns tab and they are emailed."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:361
+#: includes/admin/tabs/class-acfw-tab-settings.php:365
 msgid "Open for"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:363
+#: includes/admin/tabs/class-acfw-tab-settings.php:367
 msgid "days after an order is completed"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:367
+#: includes/admin/tabs/class-acfw-tab-settings.php:371
 msgid "Reasons customers choose from, one per line"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:373
+#: includes/admin/tabs/class-acfw-tab-settings.php:377
 msgid "Address book"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:380
+#: includes/admin/tabs/class-acfw-tab-settings.php:384
 msgid "Customers keep more addresses on the Addresses page and make any of them their shipping or billing address. The classic checkout also lists them."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:385
+#: includes/admin/tabs/class-acfw-tab-settings.php:389
 msgid "Privacy page"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:392
+#: includes/admin/tabs/class-acfw-tab-settings.php:396
 msgid "Adds a Privacy page where customers ask for a copy of their data or for it to be erased. WordPress emails them to confirm; you finish the request under Tools → Export / Erase Personal Data."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:407
+#: includes/admin/tabs/class-acfw-tab-settings.php:417
 msgid "Design presets"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:408
+#: includes/admin/tabs/class-acfw-tab-settings.php:418
 msgid "Save the current design as a named preset, then apply it anytime."
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:412
+#: includes/admin/tabs/class-acfw-tab-settings.php:422
 msgid "Preset name"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:413
+#: includes/admin/tabs/class-acfw-tab-settings.php:423
 msgid "Save current design"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:422
+#: includes/admin/tabs/class-acfw-tab-settings.php:432
 msgid "Apply"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:434
+#: includes/admin/tabs/class-acfw-tab-settings.php:444
 msgid "Reset all settings"
 msgstr ""
 
-#: includes/admin/tabs/class-acfw-tab-settings.php:435
+#: includes/admin/tabs/class-acfw-tab-settings.php:445
 msgid "Restore endpoints, design and banners for My Account Dashboard Builder to defaults. Other plugins are not changed. Cannot be undone."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:468
+#: includes/class-acfw-nav-menu.php:140
+msgid "Log in"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:469
+msgid "Sign up"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:470
+msgid "Lost password"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:478
+msgid "Keep fake and unwanted accounts out"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:485
+msgid "Blocked email domains"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:488
+msgid "One per line. Nobody can sign up with an address at these domains or their subdomains, on My Account or at checkout. Existing accounts are not affected."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:492
+msgid "Confirm email address"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:499
+msgid "People who sign up on the My Account page are emailed a link, and can log in once they have opened it. Accounts made at checkout or by you, and existing accounts, are not asked. Confirm an address yourself from Users."
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:504
+msgid "CAPTCHA"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:507
+msgid "Off"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:514
+msgid "Site key"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:518
+msgid "Secret key"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:523
+msgid "Forms to protect"
+msgstr ""
+
+#: includes/admin/tabs/class-acfw-tab-settings.php:528
+msgid "Shown on the My Account forms ( not wp-login.php ) once both keys are filled in. Each answer, with the visitor's IP address, is sent to Google or Cloudflare to check it: mention this in your privacy policy. The secret key is never exported."
 msgstr ""
 
 #: includes/admin/tabs/class-acfw-tab-tools.php:54
@@ -2168,6 +2388,7 @@ msgstr ""
 
 #. translators: %s: list of field labels.
 #: includes/class-acfw-addresses.php:244
+#, php-format
 msgid "Please fill in: %s."
 msgstr ""
 
@@ -2206,6 +2427,7 @@ msgstr ""
 #: includes/class-acfw-avatar.php:220
 #: includes/class-acfw-commerce.php:263
 #: includes/class-acfw-commerce.php:298
+#: includes/class-acfw-registration.php:395
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -2215,6 +2437,7 @@ msgstr ""
 
 #. translators: %s: maximum size, e.g. "2 MB".
 #: includes/class-acfw-avatar.php:163
+#, php-format
 msgid "The image is too large. Maximum size is %s."
 msgstr ""
 
@@ -2240,6 +2463,7 @@ msgid "My Account Dashboard Builder avatar"
 msgstr ""
 
 #: includes/class-acfw-avatar.php:287
+#: includes/frontend/class-acfw-frontend.php:349
 msgid "Profile picture"
 msgstr ""
 
@@ -2247,58 +2471,58 @@ msgstr ""
 msgid "Uploaded profile picture"
 msgstr ""
 
-#: includes/class-acfw-banners.php:80
+#: includes/class-acfw-banners.php:81
 #: includes/class-acfw-design.php:89
 #: includes/class-acfw-fields.php:44
 msgid "Text"
 msgstr ""
 
-#: includes/class-acfw-banners.php:81
+#: includes/class-acfw-banners.php:82
 msgid "Text hover"
 msgstr ""
 
-#: includes/class-acfw-banners.php:82
+#: includes/class-acfw-banners.php:83
 msgid "Background"
 msgstr ""
 
-#: includes/class-acfw-banners.php:83
+#: includes/class-acfw-banners.php:84
 msgid "Background hover"
 msgstr ""
 
-#: includes/class-acfw-banners.php:84
+#: includes/class-acfw-banners.php:85
 msgid "Borders"
 msgstr ""
 
-#: includes/class-acfw-banners.php:85
+#: includes/class-acfw-banners.php:86
 msgid "Borders hover"
 msgstr ""
 
-#: includes/class-acfw-banners.php:96
+#: includes/class-acfw-banners.php:97
 #: includes/class-acfw-items.php:144
 msgid "Orders"
 msgstr ""
 
-#: includes/class-acfw-banners.php:97
-#: includes/class-acfw-design.php:342
+#: includes/class-acfw-banners.php:98
+#: includes/class-acfw-design.php:345
 #: includes/class-acfw-items.php:145
-#: includes/frontend/class-acfw-frontend.php:611
+#: includes/frontend/class-acfw-frontend.php:653
 msgid "Downloads"
 msgstr ""
 
-#: includes/class-acfw-banners.php:98
-#: includes/helper/functions-acfw.php:1753
+#: includes/class-acfw-banners.php:99
+#: includes/helper/functions-acfw.php:1874
 msgid "Items in cart"
 msgstr ""
 
-#: includes/class-acfw-banners.php:99
-#: includes/class-acfw-design.php:344
-#: includes/frontend/class-acfw-frontend.php:614
+#: includes/class-acfw-banners.php:100
+#: includes/class-acfw-design.php:349
+#: includes/frontend/class-acfw-frontend.php:656
 msgid "Reward points"
 msgstr ""
 
 #: includes/class-acfw-commerce.php:142
 #: includes/class-acfw-commerce.php:546
-#: includes/helper/functions-acfw.php:1393
+#: includes/helper/functions-acfw.php:1512
 msgid "Buy again"
 msgstr ""
 
@@ -2324,6 +2548,7 @@ msgstr ""
 
 #. translators: %d: number of items added.
 #: includes/class-acfw-commerce.php:330
+#, php-format
 msgid "%d item added to cart."
 msgid_plural "%d items added to cart."
 msgstr[0] ""
@@ -2351,6 +2576,8 @@ msgid "Completed"
 msgstr ""
 
 #: includes/class-acfw-compat.php:106
+#: includes/class-acfw-design.php:348
+#: includes/frontend/class-acfw-frontend.php:660
 msgid "Wishlist"
 msgstr ""
 
@@ -2434,485 +2661,526 @@ msgstr ""
 msgid "Space between items"
 msgstr ""
 
-#: includes/class-acfw-design.php:188
-msgid "Left of the content"
+#: includes/class-acfw-design.php:171
+msgid "Orders and downloads as cards"
+msgstr ""
+
+#: includes/class-acfw-design.php:171
+msgid "Orders, each order’s page and Downloads as cards instead of plain tables."
 msgstr ""
 
 #: includes/class-acfw-design.php:189
-msgid "Right of the content"
+msgid "Left of the content"
 msgstr ""
 
 #: includes/class-acfw-design.php:190
+msgid "Right of the content"
+msgstr ""
+
+#: includes/class-acfw-design.php:191
 msgid "Above the content"
 msgstr ""
 
-#: includes/class-acfw-design.php:196
+#: includes/class-acfw-design.php:197
 msgid "Current page marker"
 msgstr ""
 
-#: includes/class-acfw-design.php:200
+#: includes/class-acfw-design.php:201
 msgid "Bar"
 msgstr ""
 
-#: includes/class-acfw-design.php:201
+#: includes/class-acfw-design.php:202
 msgid "Underline"
 msgstr ""
 
-#: includes/class-acfw-design.php:202
+#: includes/class-acfw-design.php:203
 msgid "Dot"
 msgstr ""
 
-#: includes/class-acfw-design.php:203
+#: includes/class-acfw-design.php:204
 msgid "Colour only"
 msgstr ""
 
-#: includes/class-acfw-design.php:209
+#: includes/class-acfw-design.php:210
 msgid "On hover"
 msgstr ""
 
-#: includes/class-acfw-design.php:213
+#: includes/class-acfw-design.php:214
 msgid "Tint only"
 msgstr ""
 
-#: includes/class-acfw-design.php:214
+#: includes/class-acfw-design.php:215
 msgid "Nudge"
 msgstr ""
 
-#: includes/class-acfw-design.php:215
+#: includes/class-acfw-design.php:216
 msgid "Lift"
 msgstr ""
 
-#: includes/class-acfw-design.php:221
+#: includes/class-acfw-design.php:222
 msgid "Current page colour"
 msgstr ""
 
-#: includes/class-acfw-design.php:224
+#: includes/class-acfw-design.php:225
 msgid "Empty uses the accent."
 msgstr ""
 
-#: includes/class-acfw-design.php:229
+#: includes/class-acfw-design.php:230
 msgid "Item background"
 msgstr ""
 
-#: includes/class-acfw-design.php:236
+#: includes/class-acfw-design.php:237
 msgid "Hover background"
 msgstr ""
 
-#: includes/class-acfw-design.php:239
+#: includes/class-acfw-design.php:240
 msgid "Empty uses a tint of the accent."
 msgstr ""
 
-#: includes/class-acfw-design.php:241
+#: includes/class-acfw-design.php:242
 msgid "Icons"
 msgstr ""
 
-#: includes/class-acfw-design.php:242
+#: includes/class-acfw-design.php:243
 msgid "Order and download counts"
 msgstr ""
 
-#: includes/class-acfw-design.php:243
+#: includes/class-acfw-design.php:244
 msgid "Search box"
 msgstr ""
 
-#: includes/class-acfw-design.php:244
+#: includes/class-acfw-design.php:245
 msgid "Let customers pin favourites"
 msgstr ""
 
-#: includes/class-acfw-design.php:245
+#: includes/class-acfw-design.php:246
 msgid "Collapse to icons"
 msgstr ""
 
-#: includes/class-acfw-design.php:245
+#: includes/class-acfw-design.php:246
 msgid "A button that shrinks the menu to an icon rail."
 msgstr ""
 
-#: includes/class-acfw-design.php:246
+#: includes/class-acfw-design.php:247
 msgid "Stay in view on scroll"
 msgstr ""
 
-#: includes/class-acfw-design.php:247
+#: includes/class-acfw-design.php:248
 msgid "Status badges"
 msgstr ""
 
-#: includes/class-acfw-design.php:247
+#: includes/class-acfw-design.php:248
 msgid "Orders to pay, open returns, and a dot where details are missing."
 msgstr ""
 
-#: includes/class-acfw-design.php:248
+#: includes/class-acfw-design.php:249
 msgid "Open every group"
 msgstr ""
 
-#: includes/class-acfw-design.php:249
+#: includes/class-acfw-design.php:250
 msgid "Ask before logging out"
 msgstr ""
 
-#: includes/class-acfw-design.php:252
+#: includes/class-acfw-design.php:253
 msgid "Show the profile card"
 msgstr ""
 
-#: includes/class-acfw-design.php:256
+#: includes/class-acfw-design.php:257
 msgid "Default picture"
 msgstr ""
 
-#: includes/class-acfw-design.php:259
+#: includes/class-acfw-design.php:260
 msgid "Shown until a customer uploads their own. Empty uses Gravatar."
 msgstr ""
 
-#: includes/class-acfw-design.php:264
+#: includes/class-acfw-design.php:265
 msgid "Picture shape"
 msgstr ""
 
-#: includes/class-acfw-design.php:268
+#: includes/class-acfw-design.php:269
 msgid "Round"
 msgstr ""
 
-#: includes/class-acfw-design.php:269
+#: includes/class-acfw-design.php:270
 msgid "Square"
 msgstr ""
 
-#: includes/class-acfw-design.php:275
-#: includes/class-acfw-design.php:321
+#: includes/class-acfw-design.php:276
+#: includes/class-acfw-design.php:324
 msgid "Alignment"
 msgstr ""
 
-#: includes/class-acfw-design.php:279
-#: includes/class-acfw-design.php:325
+#: includes/class-acfw-design.php:280
+#: includes/class-acfw-design.php:328
 msgid "Start"
 msgstr ""
 
-#: includes/class-acfw-design.php:280
-#: includes/class-acfw-design.php:326
+#: includes/class-acfw-design.php:281
+#: includes/class-acfw-design.php:329
 msgid "Centre"
 msgstr ""
 
-#: includes/class-acfw-design.php:281
-#: includes/class-acfw-design.php:327
+#: includes/class-acfw-design.php:282
+#: includes/class-acfw-design.php:330
 msgid "End"
 msgstr ""
 
-#: includes/class-acfw-design.php:287
+#: includes/class-acfw-design.php:288
 msgid "Picture size"
 msgstr ""
 
-#: includes/class-acfw-design.php:295
+#: includes/class-acfw-design.php:296
 msgid "Role"
 msgstr ""
 
-#: includes/class-acfw-design.php:296
+#: includes/class-acfw-design.php:297
 msgid "Customers can upload a picture"
 msgstr ""
 
-#: includes/class-acfw-design.php:300
+#: includes/class-acfw-design.php:301
 msgid "Largest upload"
 msgstr ""
 
-#: includes/class-acfw-design.php:313
-#: includes/helper/functions-acfw.php:1373
-msgid "Heading"
+#: includes/class-acfw-design.php:309
+msgid "Crop before uploading"
 msgstr ""
 
-#: includes/class-acfw-design.php:316
+#: includes/class-acfw-design.php:310
+msgid "Take a photo with the camera"
+msgstr ""
+
+#: includes/class-acfw-design.php:319
 msgid "Smart tags work, e.g. Welcome back, {first_name}!"
 msgstr ""
 
-#: includes/class-acfw-design.php:333
+#: includes/class-acfw-design.php:336
 msgid "Arrange the dashboard"
 msgstr ""
 
-#: includes/class-acfw-design.php:336
+#: includes/class-acfw-design.php:339
 msgid "Drag the parts into the order customers see them, or use the arrows."
 msgstr ""
 
-#: includes/class-acfw-design.php:338
-#: includes/helper/functions-acfw.php:1377
+#: includes/class-acfw-design.php:341
+#: includes/helper/functions-acfw.php:1496
 msgid "Account numbers"
 msgstr ""
 
-#: includes/class-acfw-design.php:338
+#: includes/class-acfw-design.php:341
 msgid "Cards with the customer’s orders, spend and downloads."
 msgstr ""
 
-#: includes/class-acfw-design.php:339
-#: includes/frontend/class-acfw-frontend.php:598
+#: includes/class-acfw-design.php:342
+#: includes/frontend/class-acfw-frontend.php:637
 msgid "Total orders"
 msgstr ""
 
-#: includes/class-acfw-design.php:340
+#: includes/class-acfw-design.php:343
 msgid "Orders in progress"
 msgstr ""
 
-#: includes/class-acfw-design.php:341
-#: includes/frontend/class-acfw-frontend.php:605
-#: includes/helper/functions-acfw.php:1752
+#: includes/class-acfw-design.php:344
+#: includes/frontend/class-acfw-frontend.php:644
+#: includes/helper/functions-acfw.php:1873
 msgid "Total spent"
 msgstr ""
 
-#: includes/class-acfw-design.php:343
-#: includes/frontend/class-acfw-frontend.php:608
+#: includes/class-acfw-design.php:346
+#: includes/frontend/class-acfw-frontend.php:647
 msgid "Refunds"
 msgstr ""
 
-#: includes/class-acfw-design.php:345
-#: includes/frontend/class-acfw-frontend.php:627
+#: includes/class-acfw-design.php:347
+#: includes/frontend/class-acfw-frontend.php:650
+msgid "Average order"
+msgstr ""
+
+#: includes/class-acfw-design.php:350
+#: includes/frontend/class-acfw-frontend.php:673
 msgid "Latest order"
 msgstr ""
 
-#: includes/class-acfw-design.php:346
+#: includes/class-acfw-design.php:351
 msgid "Orders by status chart"
 msgstr ""
 
-#: includes/class-acfw-design.php:347
-#: includes/helper/functions-acfw.php:1385
+#: includes/class-acfw-design.php:352
+msgid "Spending by month chart"
+msgstr ""
+
+#: includes/class-acfw-design.php:353
+#: includes/helper/functions-acfw.php:1504
 msgid "Shortcut tiles"
 msgstr ""
 
-#: includes/class-acfw-design.php:347
+#: includes/class-acfw-design.php:353
 msgid "A tile for every page in the menu."
 msgstr ""
 
-#: includes/class-acfw-design.php:348
-#: includes/frontend/class-acfw-frontend.php:933
-#: includes/helper/functions-acfw.php:1381
+#: includes/class-acfw-design.php:354
+#: includes/frontend/class-acfw-frontend.php:1026
+#: includes/helper/functions-acfw.php:1500
 msgid "Profile completeness"
 msgstr ""
 
-#: includes/class-acfw-design.php:354
-#: includes/class-acfw-design.php:467
+#: includes/class-acfw-design.php:360
+#: includes/class-acfw-design.php:480
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/class-acfw-design.php:357
+#: includes/class-acfw-design.php:363
 msgid "Loaded on account pages after the plugin’s own styles."
 msgstr ""
 
-#: includes/class-acfw-design.php:391
+#: includes/class-acfw-design.php:399
 msgid "The main colour of the account area."
 msgstr ""
 
-#: includes/class-acfw-design.php:392
+#: includes/class-acfw-design.php:400
 msgid "The colour of the menu labels."
 msgstr ""
 
-#: includes/class-acfw-design.php:393
+#: includes/class-acfw-design.php:401
 msgid "A light or dark menu and widgets. Follow device switches with the customer’s system setting."
 msgstr ""
 
-#: includes/class-acfw-design.php:394
+#: includes/class-acfw-design.php:402
 msgid "The typeface of the menu. Theme keeps your theme’s font."
 msgstr ""
 
-#: includes/class-acfw-design.php:395
+#: includes/class-acfw-design.php:403
 msgid "How big the menu labels are."
 msgstr ""
 
-#: includes/class-acfw-design.php:396
+#: includes/class-acfw-design.php:404
 msgid "How heavy the menu labels are."
 msgstr ""
 
-#: includes/class-acfw-design.php:397
+#: includes/class-acfw-design.php:405
 msgid "How rounded the corners of menu items, cards and badges are."
 msgstr ""
 
-#: includes/class-acfw-design.php:398
+#: includes/class-acfw-design.php:406
 msgid "The space above and below each menu label. More makes taller items."
 msgstr ""
 
-#: includes/class-acfw-design.php:399
+#: includes/class-acfw-design.php:407
 msgid "The space between one menu item and the next."
 msgstr ""
 
-#: includes/class-acfw-design.php:400
+#: includes/class-acfw-design.php:408
 msgid "The overall look of the menu: its borders, backgrounds and shape."
 msgstr ""
 
-#: includes/class-acfw-design.php:401
+#: includes/class-acfw-design.php:409
 msgid "Where the menu sits beside the page content. Above lays the items out in a row."
 msgstr ""
 
-#: includes/class-acfw-design.php:402
+#: includes/class-acfw-design.php:410
 msgid "How the page the customer is on is marked in the menu."
 msgstr ""
 
-#: includes/class-acfw-design.php:403
+#: includes/class-acfw-design.php:411
 msgid "What a menu item does when the pointer is over it."
 msgstr ""
 
-#: includes/class-acfw-design.php:404
+#: includes/class-acfw-design.php:412
 msgid "The colour of the current page’s label and marker."
 msgstr ""
 
-#: includes/class-acfw-design.php:405
+#: includes/class-acfw-design.php:413
 msgid "A background colour for every menu item. Empty leaves them see-through."
 msgstr ""
 
-#: includes/class-acfw-design.php:406
+#: includes/class-acfw-design.php:414
 msgid "The background of a menu item under the pointer."
 msgstr ""
 
-#: includes/class-acfw-design.php:407
+#: includes/class-acfw-design.php:415
 msgid "Show the icon beside each menu label."
 msgstr ""
 
-#: includes/class-acfw-design.php:408
+#: includes/class-acfw-design.php:416
 msgid "Show how many orders and downloads the customer has, beside those items."
 msgstr ""
 
-#: includes/class-acfw-design.php:409
+#: includes/class-acfw-design.php:417
 msgid "A search box above the menu that filters its items as the customer types."
 msgstr ""
 
-#: includes/class-acfw-design.php:410
+#: includes/class-acfw-design.php:418
 msgid "Customers can star items to keep them at the top of their own menu."
 msgstr ""
 
-#: includes/class-acfw-design.php:411
+#: includes/class-acfw-design.php:419
 msgid "Customers can shrink the menu to a rail of icons."
 msgstr ""
 
-#: includes/class-acfw-design.php:412
+#: includes/class-acfw-design.php:420
 msgid "The menu stays on screen while the customer scrolls a long page."
 msgstr ""
 
-#: includes/class-acfw-design.php:413
+#: includes/class-acfw-design.php:421
 msgid "Every group starts open, not only the one holding the current page."
 msgstr ""
 
-#: includes/class-acfw-design.php:414
+#: includes/class-acfw-design.php:422
 msgid "Customers confirm before they are logged out."
 msgstr ""
 
-#: includes/class-acfw-design.php:415
+#: includes/class-acfw-design.php:423
 msgid "A card above the menu with the customer’s picture and name."
 msgstr ""
 
-#: includes/class-acfw-design.php:416
+#: includes/class-acfw-design.php:424
 msgid "The picture shown for customers who have none of their own."
 msgstr ""
 
-#: includes/class-acfw-design.php:417
+#: includes/class-acfw-design.php:425
 msgid "The shape of the profile picture."
 msgstr ""
 
-#: includes/class-acfw-design.php:418
+#: includes/class-acfw-design.php:426
 msgid "Where the picture and name sit in the card."
 msgstr ""
 
-#: includes/class-acfw-design.php:419
+#: includes/class-acfw-design.php:427
 msgid "How big the profile picture is."
 msgstr ""
 
-#: includes/class-acfw-design.php:420
+#: includes/class-acfw-design.php:428
 msgid "Show the customer’s name under the picture."
 msgstr ""
 
-#: includes/class-acfw-design.php:421
+#: includes/class-acfw-design.php:429
 msgid "Show the customer’s role under their name."
 msgstr ""
 
-#: includes/class-acfw-design.php:422
+#: includes/class-acfw-design.php:430
 msgid "Customers can upload their own picture from the card."
 msgstr ""
 
-#: includes/class-acfw-design.php:423
+#: includes/class-acfw-design.php:431
 msgid "The biggest picture file a customer can upload."
 msgstr ""
 
-#: includes/class-acfw-design.php:424
-msgid "The heading at the top of the dashboard."
-msgstr ""
-
-#: includes/class-acfw-design.php:425
-msgid "Where the dashboard heading sits."
-msgstr ""
-
-#: includes/class-acfw-design.php:426
-msgid "A row of number cards at the top of the dashboard."
-msgstr ""
-
-#: includes/class-acfw-design.php:427
-msgid "How many orders the customer has placed."
-msgstr ""
-
-#: includes/class-acfw-design.php:428
-msgid "Orders that are not finished yet."
-msgstr ""
-
-#: includes/class-acfw-design.php:429
-msgid "How much the customer has spent in all."
-msgstr ""
-
-#: includes/class-acfw-design.php:430
-msgid "How many files the customer can download."
-msgstr ""
-
-#: includes/class-acfw-design.php:431
-msgid "How many refunds the customer has had."
-msgstr ""
-
 #: includes/class-acfw-design.php:432
-msgid "The customer’s reward points balance."
+msgid "Customers move and zoom a square over their picture before it is saved."
 msgstr ""
 
 #: includes/class-acfw-design.php:433
-msgid "The customer’s most recent order."
+msgid "Customers can take a photo with their webcam or phone camera. Needs a secure ( https ) site."
 msgstr ""
 
 #: includes/class-acfw-design.php:434
-msgid "A chart of the customer’s orders by status."
+msgid "The heading at the top of the dashboard."
 msgstr ""
 
 #: includes/class-acfw-design.php:435
-msgid "A grid of shortcuts to the pages in the menu."
+msgid "Where the dashboard heading sits."
 msgstr ""
 
 #: includes/class-acfw-design.php:436
-msgid "How complete the customer’s profile is, and what is still missing."
+msgid "A row of number cards at the top of the dashboard."
 msgstr ""
 
 #: includes/class-acfw-design.php:437
-msgid "The order of the parts of the dashboard, and which of them show."
+msgid "How many orders the customer has placed."
 msgstr ""
 
 #: includes/class-acfw-design.php:438
-msgid "Badges that update themselves: “1 to pay” on Orders, “1 open” on Returns, and a dot on Account details or Addresses while something is missing."
+msgid "Orders that are not finished yet."
 msgstr ""
 
 #: includes/class-acfw-design.php:439
-msgid "Your own CSS, for anything the controls here do not cover."
+msgid "How much the customer has spent in all."
+msgstr ""
+
+#: includes/class-acfw-design.php:440
+msgid "How many files the customer can download."
+msgstr ""
+
+#: includes/class-acfw-design.php:441
+msgid "How many refunds the customer has had."
+msgstr ""
+
+#: includes/class-acfw-design.php:442
+msgid "What the customer spends per paid order, on average."
+msgstr ""
+
+#: includes/class-acfw-design.php:443
+msgid "How many products are in the customer’s wishlist. Needs YITH or TI WooCommerce Wishlist."
+msgstr ""
+
+#: includes/class-acfw-design.php:444
+msgid "The customer’s reward points balance."
+msgstr ""
+
+#: includes/class-acfw-design.php:445
+msgid "The customer’s most recent order."
+msgstr ""
+
+#: includes/class-acfw-design.php:446
+msgid "A chart of the customer’s orders by status."
+msgstr ""
+
+#: includes/class-acfw-design.php:447
+msgid "A bar chart of what the customer spent in each of the last 12 months."
+msgstr ""
+
+#: includes/class-acfw-design.php:448
+msgid "A grid of shortcuts to the pages in the menu."
+msgstr ""
+
+#: includes/class-acfw-design.php:449
+msgid "How complete the customer’s profile is, and what is still missing."
+msgstr ""
+
+#: includes/class-acfw-design.php:450
+msgid "The order of the parts of the dashboard, and which of them show."
 msgstr ""
 
 #: includes/class-acfw-design.php:451
+msgid "Badges that update themselves: “1 to pay” on Orders, “1 open” on Returns, and a dot on Account details or Addresses while something is missing."
+msgstr ""
+
+#: includes/class-acfw-design.php:452
+msgid "Your own CSS, for anything the controls here do not cover."
+msgstr ""
+
+#: includes/class-acfw-design.php:464
 msgid "Look"
 msgstr ""
 
-#: includes/class-acfw-design.php:455
-#: includes/class-acfw-view-as.php:469
+#: includes/class-acfw-design.php:468
+#: includes/class-acfw-view-as.php:472
 msgid "Menu"
 msgstr ""
 
-#: includes/class-acfw-design.php:459
+#: includes/class-acfw-design.php:472
 msgid "Profile card"
 msgstr ""
 
-#: includes/class-acfw-design.php:463
+#: includes/class-acfw-design.php:476
 #: includes/class-acfw-items.php:143
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-acfw-design.php:641
+#: includes/class-acfw-design.php:654
 msgid "You are not allowed to change the design."
 msgstr ""
 
-#: includes/class-acfw-design.php:687
+#: includes/class-acfw-design.php:700
 msgid "Design saved."
 msgstr ""
 
-#: includes/class-acfw-design.php:710
+#: includes/class-acfw-design.php:723
 msgid "Give the look a name."
 msgstr ""
 
 #. translators: %s: look name.
-#: includes/class-acfw-design.php:738
+#: includes/class-acfw-design.php:751
+#, php-format
 msgid "Saved \"%s\" to your looks."
 msgstr ""
 
@@ -2991,16 +3259,13 @@ msgstr ""
 msgid "Links that change with the visitor: “Log in” for guests, their account for customers."
 msgstr ""
 
-#: includes/class-acfw-nav-menu.php:140
-msgid "Log in"
-msgstr ""
-
 #: includes/class-acfw-nav-menu.php:147
 msgid "My account"
 msgstr ""
 
 #. translators: 1: banner name, 2: customer email.
 #: includes/class-acfw-offers.php:125
+#, php-format
 msgid "Personal offer “%1$s” for %2$s, from My Account Dashboard Builder."
 msgstr ""
 
@@ -3034,6 +3299,7 @@ msgstr ""
 
 #. translators: %s: last day the code works.
 #: includes/class-acfw-offers.php:299
+#, php-format
 msgid "Valid until %s"
 msgstr ""
 
@@ -3055,16 +3321,19 @@ msgstr ""
 
 #. translators: %s: date of the request.
 #: includes/class-acfw-privacy.php:170
+#, php-format
 msgid "Requested on %s. Waiting for you to confirm it from the email we sent."
 msgstr ""
 
 #. translators: %s: date of the request.
 #: includes/class-acfw-privacy.php:173
+#, php-format
 msgid "Confirmed on %s. The store is working on it."
 msgstr ""
 
 #. translators: %s: date of the request.
 #: includes/class-acfw-privacy.php:176
+#, php-format
 msgid "Done (requested on %s)."
 msgstr ""
 
@@ -3098,6 +3367,92 @@ msgstr ""
 
 #: includes/class-acfw-privacy.php:213
 msgid "Request erasure"
+msgstr ""
+
+#: includes/class-acfw-registration.php:99
+msgid "Google reCAPTCHA ( v2 checkbox )"
+msgstr ""
+
+#: includes/class-acfw-registration.php:106
+msgid "Cloudflare Turnstile"
+msgstr ""
+
+#: includes/class-acfw-registration.php:155
+msgid "Sign-ups with this email address are not allowed. Please use another one."
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/class-acfw-registration.php:194
+#, php-format
+msgid "Almost done: we sent a link to %s. Open it to confirm your email address, then log in."
+msgstr ""
+
+#. translators: %s: customer's first name.
+#: includes/class-acfw-registration.php:247
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#: includes/class-acfw-registration.php:248
+msgid "Please confirm your email address to finish setting up your account."
+msgstr ""
+
+#: includes/class-acfw-registration.php:249
+msgid "Confirm my email address"
+msgstr ""
+
+#: includes/class-acfw-registration.php:250
+msgid "The link works for 7 days. If you did not sign up, you can ignore this email."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-acfw-registration.php:253
+#, php-format
+msgid "Confirm your email address for %s"
+msgstr ""
+
+#: includes/class-acfw-registration.php:254
+msgid "Confirm your email address"
+msgstr ""
+
+#. translators: %s: link that sends the confirmation email again.
+#: includes/class-acfw-registration.php:307
+#, php-format
+msgid "Please confirm your email address first: open the link we emailed you when you signed up. %s"
+msgstr ""
+
+#: includes/class-acfw-registration.php:308
+msgid "Send it again"
+msgstr ""
+
+#: includes/class-acfw-registration.php:338
+msgid "Thank you, your email address is confirmed. You can log in now."
+msgstr ""
+
+#: includes/class-acfw-registration.php:340
+msgid "This link has expired or was already used. Try logging in: if your address still needs confirming, you can get a new link there."
+msgstr ""
+
+#: includes/class-acfw-registration.php:358
+msgid "This link is not valid any more. Log in to get a new one."
+msgstr ""
+
+#: includes/class-acfw-registration.php:360
+msgid "We sent you a link a moment ago. Please check your inbox and spam folder."
+msgstr ""
+
+#. translators: %s: email address.
+#: includes/class-acfw-registration.php:364
+#, php-format
+msgid "We sent a new link to %s."
+msgstr ""
+
+#: includes/class-acfw-registration.php:380
+msgid "Confirm email"
+msgstr ""
+
+#: includes/class-acfw-registration.php:475
+msgid "Please confirm that you are not a robot, then try again."
 msgstr ""
 
 #: includes/class-acfw-returns.php:51
@@ -3157,16 +3512,18 @@ msgstr ""
 
 #. translators: %s: date and time.
 #: includes/class-acfw-returns.php:407
+#, php-format
 msgid "You can cancel until %s."
 msgstr ""
 
 #: includes/class-acfw-returns.php:408
-#: includes/frontend/class-acfw-frontend.php:317
+#: includes/frontend/class-acfw-frontend.php:320
 msgid "Cancel this order?"
 msgstr ""
 
 #. translators: %s: last day.
 #: includes/class-acfw-returns.php:416
+#, php-format
 msgid "Returns are open until %s."
 msgstr ""
 
@@ -3176,6 +3533,7 @@ msgstr ""
 
 #. translators: %s: order number.
 #: includes/class-acfw-returns.php:485
+#, php-format
 msgid "Return items from order #%s"
 msgstr ""
 
@@ -3235,6 +3593,7 @@ msgstr ""
 
 #. translators: %s: order number.
 #: includes/class-acfw-returns.php:641
+#, php-format
 msgid "Return for order #%s"
 msgstr ""
 
@@ -3244,6 +3603,7 @@ msgstr ""
 
 #. translators: %s: reason.
 #: includes/class-acfw-returns.php:662
+#, php-format
 msgid "The customer asked to return items (%s). Answer on My Account → Returns."
 msgstr ""
 
@@ -3261,6 +3621,7 @@ msgstr ""
 
 #. translators: 1: customer name, 2: order number.
 #: includes/class-acfw-returns.php:1064
+#, php-format
 msgid "%1$s asked to return items from order #%2$s."
 msgstr ""
 
@@ -3270,6 +3631,7 @@ msgstr ""
 
 #. translators: %s: order number.
 #: includes/class-acfw-returns.php:1070
+#, php-format
 msgid "Return request for order #%s"
 msgstr ""
 
@@ -3280,11 +3642,13 @@ msgstr ""
 
 #. translators: %s: new status.
 #: includes/class-acfw-returns.php:1092
+#, php-format
 msgid "Return request marked “%s”."
 msgstr ""
 
 #. translators: 1: order number, 2: status.
 #: includes/class-acfw-returns.php:1098
+#, php-format
 msgid "Your return for order #%1$s is now: %2$s."
 msgstr ""
 
@@ -3294,6 +3658,7 @@ msgstr ""
 
 #. translators: %s: status.
 #: includes/class-acfw-returns.php:1104
+#, php-format
 msgid "Your return: %s"
 msgstr ""
 
@@ -3320,6 +3685,7 @@ msgstr ""
 
 #. translators: %s: link to the preview of My Account.
 #: includes/class-acfw-view-as.php:314
+#, php-format
 msgid "The preview as a customer shows their My Account pages only. %s"
 msgstr ""
 
@@ -3337,11 +3703,13 @@ msgstr ""
 
 #. translators: 1: customer name, 2: their roles.
 #: includes/class-acfw-view-as.php:403
+#, php-format
 msgid "Viewing as %1$s (%2$s)"
 msgstr ""
 
 #. translators: %s: group menu name.
 #: includes/class-acfw-view-as.php:414
+#, php-format
 msgid "Menu: %s"
 msgstr ""
 
@@ -3351,6 +3719,7 @@ msgstr ""
 
 #. translators: %d: number of hidden items.
 #: includes/class-acfw-view-as.php:422
+#, php-format
 msgid "%d hidden from them"
 msgid_plural "%d hidden from them"
 msgstr[0] ""
@@ -3364,19 +3733,19 @@ msgstr ""
 msgid "Read-only: nothing changes for the customer."
 msgstr ""
 
-#: includes/class-acfw-view-as.php:456
+#: includes/class-acfw-view-as.php:459
 msgid "Switched off"
 msgstr ""
 
-#: includes/class-acfw-view-as.php:458
+#: includes/class-acfw-view-as.php:461
 msgid "Its feature is switched off in Settings"
 msgstr ""
 
-#: includes/class-acfw-view-as.php:464
+#: includes/class-acfw-view-as.php:467
 msgid "Hidden by a filter in the site’s code"
 msgstr ""
 
-#: includes/class-acfw-view-as.php:489
+#: includes/class-acfw-view-as.php:492
 msgid "Coupons are switched off in WooCommerce"
 msgstr ""
 
@@ -3388,56 +3757,98 @@ msgstr ""
 msgid "Open the Design Studio"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:305
+#: includes/frontend/class-acfw-frontend.php:308
 msgid "Are you sure you want to log out?"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:306
+#: includes/frontend/class-acfw-frontend.php:309
 #: templates/myaccount-menu.php:70
 msgid "Search…"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:307
+#: includes/frontend/class-acfw-frontend.php:310
 msgid "No matching menu items."
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/frontend/class-acfw-frontend.php:309
+#: includes/frontend/class-acfw-frontend.php:312
 #: templates/myaccount-menu-item.php:44
+#, php-format
 msgid "Pin %s to the top"
 msgstr ""
 
 #. translators: %s: menu item label.
-#: includes/frontend/class-acfw-frontend.php:311
+#: includes/frontend/class-acfw-frontend.php:314
+#, php-format
 msgid "Unpin %s"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:318
+#: includes/frontend/class-acfw-frontend.php:321
 msgid "Remove your profile picture?"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:319
+#: includes/frontend/class-acfw-frontend.php:322
 msgid "Upload failed. Please try again."
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:554
+#: includes/frontend/class-acfw-frontend.php:350
+msgid "Upload a picture"
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:351
+msgid "Take a photo"
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:352
+msgid "Capture"
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:353
+msgid "Drag the picture to move it, and zoom with the slider."
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:354
+msgid "Zoom"
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:355
+msgid "Use this picture"
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:357
+msgid "The camera could not be opened. Allow this site to use it, or upload a picture instead."
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:358
+msgid "This picture could not be opened. Please choose another."
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:593
 msgid "Dismiss this notice"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:602
+#: includes/frontend/class-acfw-frontend.php:641
 msgid "Pending orders"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:723
+#: includes/frontend/class-acfw-frontend.php:774
 msgid "Orders by status"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:941
-#: includes/frontend/class-acfw-frontend.php:999
+#: includes/frontend/class-acfw-frontend.php:815
+msgid "Spent in the last 12 months"
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:818
+msgid "Spending by month"
+msgstr ""
+
+#: includes/frontend/class-acfw-frontend.php:1034
+#: includes/frontend/class-acfw-frontend.php:1092
 msgid "Still missing"
 msgstr ""
 
-#: includes/frontend/class-acfw-frontend.php:1001
+#: includes/frontend/class-acfw-frontend.php:1094
 msgid "Add your billing address so checkout can fill these in for you."
 msgstr ""
 
@@ -3454,7 +3865,7 @@ msgid "Modern cards"
 msgstr ""
 
 #: includes/helper/functions-acfw.php:23
-#: includes/helper/functions-acfw.php:153
+#: includes/helper/functions-acfw.php:155
 msgid "Minimal"
 msgstr ""
 
@@ -3466,269 +3877,338 @@ msgstr ""
 msgid "Tabs"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:100
+#: includes/helper/functions-acfw.php:102
 msgid "Classic Sidebar"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:101
+#: includes/helper/functions-acfw.php:103
 msgid "Left menu with a subtle active bar. The safe default."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:113
+#: includes/helper/functions-acfw.php:115
 msgid "Modern Cards"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:114
+#: includes/helper/functions-acfw.php:116
 msgid "Raised cards with icon chips and rounded corners."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:128
+#: includes/helper/functions-acfw.php:130
 msgid "Rounded Pills"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:129
+#: includes/helper/functions-acfw.php:131
 msgid "Soft pill items with a coloured active state."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:141
+#: includes/helper/functions-acfw.php:143
 msgid "Tabbed Top"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:142
+#: includes/helper/functions-acfw.php:144
 msgid "Horizontal tab bar above the content."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:154
+#: includes/helper/functions-acfw.php:156
 msgid "Flat, borderless list. Quiet and compact."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:166
+#: includes/helper/functions-acfw.php:168
 msgid "Theme Native"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:167
+#: includes/helper/functions-acfw.php:169
 msgid "Drops plugin styling and inherits your theme."
 msgstr ""
 
+#. translators: %s: icon name.
+#: includes/helper/functions-acfw.php:299
+#, php-format
+msgid "%s (Dashicons)"
+msgstr ""
+
 #. translators: %s: date.
-#: includes/helper/functions-acfw.php:1164
+#: includes/helper/functions-acfw.php:1276
+#, php-format
 msgid "Shows from %s"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/helper/functions-acfw.php:1167
+#: includes/helper/functions-acfw.php:1279
+#, php-format
 msgid "Ended on %s"
 msgstr ""
 
 #. translators: 1: roles the item is for, 2: the customer's roles.
-#: includes/helper/functions-acfw.php:1170
+#: includes/helper/functions-acfw.php:1282
+#, php-format
 msgid "Only for %1$s (this customer is %2$s)"
 msgstr ""
 
+#. translators: 1: roles the item is hidden from, 2: the customer's roles.
+#: includes/helper/functions-acfw.php:1285
+#, php-format
+msgid "Hidden from %1$s (this customer is %2$s)"
+msgstr ""
+
+#. translators: %d: number of customers.
+#: includes/helper/functions-acfw.php:1289
+#, php-format
+msgid "Only for %d chosen customer"
+msgid_plural "Only for %d chosen customers"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %s: product name.
-#: includes/helper/functions-acfw.php:1175
+#: includes/helper/functions-acfw.php:1294
+#, php-format
 msgid "Only after buying %s"
 msgstr ""
 
 #. translators: %d: number of products.
-#: includes/helper/functions-acfw.php:1178
+#: includes/helper/functions-acfw.php:1297
+#, php-format
 msgid "Only after buying one of %d products"
 msgstr ""
 
 #. translators: 1: orders needed, 2: orders the customer has.
-#: includes/helper/functions-acfw.php:1181
+#: includes/helper/functions-acfw.php:1300
+#, php-format
 msgid "Needs %1$d+ order (has %2$d)"
 msgid_plural "Needs %1$d+ orders (has %2$d)"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: orders the customer has.
-#: includes/helper/functions-acfw.php:1185
+#: includes/helper/functions-acfw.php:1304
+#, php-format
 msgid "Only for customers with no orders yet (has %d)"
 msgstr ""
 
 #. translators: 1: most orders allowed, 2: orders the customer has.
-#: includes/helper/functions-acfw.php:1188
+#: includes/helper/functions-acfw.php:1307
+#, php-format
 msgid "Only up to %1$d order (has %2$d)"
 msgid_plural "Only up to %1$d orders (has %2$d)"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: days.
-#: includes/helper/functions-acfw.php:1192
+#: includes/helper/functions-acfw.php:1311
+#, php-format
 msgid "Only when the last order is over %d day old (no orders yet)"
 msgid_plural "Only when the last order is over %d days old (no orders yet)"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: days needed, 2: days since the last order.
-#: includes/helper/functions-acfw.php:1196
+#: includes/helper/functions-acfw.php:1315
+#, php-format
 msgid "Only when the last order is over %1$d day old (the last was %2$d days ago)"
 msgid_plural "Only when the last order is over %1$d days old (the last was %2$d days ago)"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: amount needed, 2: amount the customer spent.
-#: includes/helper/functions-acfw.php:1199
+#: includes/helper/functions-acfw.php:1318
+#, php-format
 msgid "Needs %1$s spent (has %2$s)"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1216
+#: includes/helper/functions-acfw.php:1335
 msgid "no role"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1232
-#: includes/helper/functions-acfw.php:1743
+#: includes/helper/functions-acfw.php:1351
+#: includes/helper/functions-acfw.php:1864
 msgid "First name"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1237
-#: includes/helper/functions-acfw.php:1744
+#: includes/helper/functions-acfw.php:1356
+#: includes/helper/functions-acfw.php:1865
 msgid "Last name"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1242
-#: includes/helper/functions-acfw.php:1746
+#: includes/helper/functions-acfw.php:1361
+#: includes/helper/functions-acfw.php:1867
 msgid "Email address"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1247
+#: includes/helper/functions-acfw.php:1366
 msgid "Phone number"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1252
+#: includes/helper/functions-acfw.php:1371
+#: includes/helper/functions-acfw.php:1879
 msgid "Billing address"
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/helper/functions-acfw.php:1297
+#: includes/helper/functions-acfw.php:1416
+#, php-format
 msgid "%d to pay"
 msgid_plural "%d to pay"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of orders.
-#: includes/helper/functions-acfw.php:1299
+#: includes/helper/functions-acfw.php:1418
+#, php-format
 msgid "%d order is waiting for payment"
 msgid_plural "%d orders are waiting for payment"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of return requests.
-#: includes/helper/functions-acfw.php:1310
+#: includes/helper/functions-acfw.php:1429
+#, php-format
 msgid "%d open"
 msgid_plural "%d open"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of return requests.
-#: includes/helper/functions-acfw.php:1312
+#: includes/helper/functions-acfw.php:1431
+#, php-format
 msgid "%d return is open"
 msgid_plural "%d returns are open"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: list of missing details.
-#: includes/helper/functions-acfw.php:1339
+#: includes/helper/functions-acfw.php:1458
+#, php-format
 msgid "Still missing: %s"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1366
+#: includes/helper/functions-acfw.php:1485
 msgid "Notice"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1367
+#: includes/helper/functions-acfw.php:1486
 msgid "Written under Settings → General."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1370
+#: includes/helper/functions-acfw.php:1489
 msgid "WooCommerce greeting"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1374
+#: includes/helper/functions-acfw.php:1493
 msgid "Shows when the Heading above is filled in."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1390
-#: includes/helper/functions-acfw.php:1394
+#: includes/helper/functions-acfw.php:1509
+#: includes/helper/functions-acfw.php:1513
 msgid "Switched on under Settings → General."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1397
+#: includes/helper/functions-acfw.php:1516
 msgid "Other plugins"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1398
+#: includes/helper/functions-acfw.php:1517
 msgid "What other plugins add to the dashboard."
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1742
+#: includes/helper/functions-acfw.php:1863
 msgid "Display name"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1745
+#: includes/helper/functions-acfw.php:1866
 msgid "Username"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1747
+#: includes/helper/functions-acfw.php:1868
 msgid "Site title"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1748
+#: includes/helper/functions-acfw.php:1869
 msgid "Order count"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1749
+#: includes/helper/functions-acfw.php:1870
 msgid "Download count"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1750
+#: includes/helper/functions-acfw.php:1871
 msgid "Last login date"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1751
+#: includes/helper/functions-acfw.php:1872
 msgid "Registration date"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1754
+#: includes/helper/functions-acfw.php:1875
 msgid "Billing phone"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1755
+#: includes/helper/functions-acfw.php:1876
 msgid "Billing city"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1756
+#: includes/helper/functions-acfw.php:1877
 msgid "Billing country"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1757
+#: includes/helper/functions-acfw.php:1878
+msgid "Billing company"
+msgstr ""
+
+#: includes/helper/functions-acfw.php:1880
+msgid "Shipping company"
+msgstr ""
+
+#: includes/helper/functions-acfw.php:1881
+msgid "Shipping address"
+msgstr ""
+
+#: includes/helper/functions-acfw.php:1882
+msgid "Customer ID"
+msgstr ""
+
+#: includes/helper/functions-acfw.php:1883
 msgid "Points balance"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1758
+#: includes/helper/functions-acfw.php:1884
 msgid "Membership plan"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1759
+#: includes/helper/functions-acfw.php:1885
+msgid "Today’s date"
+msgstr ""
+
+#: includes/helper/functions-acfw.php:1886
+msgid "Current time"
+msgstr ""
+
+#: includes/helper/functions-acfw.php:1887
 msgid "My Account URL"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1760
+#: includes/helper/functions-acfw.php:1888
 msgid "Shop URL"
 msgstr ""
 
-#: includes/helper/functions-acfw.php:1761
+#: includes/helper/functions-acfw.php:1889
 msgid "Site URL"
 msgstr ""
 
+#. translators: %d: template ID.
+#: includes/helper/functions-acfw.php:2328
+#, php-format
+msgid "Template #%d"
+msgstr ""
+
 #. translators: %s: field label.
-#: includes/helper/functions-acfw.php:2156
+#: includes/helper/functions-acfw.php:2493
+#, php-format
 msgid "%s is a required field."
 msgstr ""
 
 #. translators: %s: field label.
-#: includes/helper/functions-acfw.php:2178
+#: includes/helper/functions-acfw.php:2515
+#, php-format
 msgid "%s: enter a valid value."
 msgstr ""
 
