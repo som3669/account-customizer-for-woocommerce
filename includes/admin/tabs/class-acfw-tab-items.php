@@ -268,10 +268,15 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 						}
 						$roles       = isset( $data['usr_roles'] ) ? array_map( 'sanitize_key', (array) $data['usr_roles'] ) : array();
 						$icon_source = isset( $data['icon_source'] ) ? sanitize_key( $data['icon_source'] ) : 'choose';
-						$editor_type = ( isset( $data['editor_type'] ) && 'block' === $data['editor_type'] ) ? 'block' : 'classic';
+						$editor_type = acfw_item_editor_type( $data );
 						// Block markup keeps its `<!-- wp: -->` delimiters ( wp_kses_post would strip them ).
 						$raw_content = isset( $data['content'] ) ? (string) $data['content'] : '';
 						$content     = ( 'block' === $editor_type && current_user_can( 'unfiltered_html' ) ) ? $raw_content : wp_kses_post( $raw_content );
+						if ( 'elementor' === $editor_type ) {
+							// The editors are hidden while Elementor is chosen: keep what they held.
+							$stored  = get_option( 'acfw_item_' . $key, array() );
+							$content = is_array( $stored ) && isset( $stored['content'] ) ? (string) $stored['content'] : '';
+						}
 
 						$items->save_item(
 							$key,
@@ -285,6 +290,7 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 								'active'            => ! empty( $data['active'] ),
 								'content'           => $content,
 								'editor_type'       => $editor_type,
+								'elementor_id'      => isset( $data['elementor_id'] ) ? absint( $data['elementor_id'] ) : 0,
 								'content_position'  => ( ! $items->is_default( $key ) )
 									? 'override'
 									: ( isset( $data['content_position'] ) ? sanitize_key( $data['content_position'] ) : 'before' ),
@@ -935,6 +941,42 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 		}
 
 		/**
+		 * The Elementor template picker of an endpoint's Content section.
+		 *
+		 * @param string $name Field name prefix.
+		 * @param string $uid  Unique ID prefix.
+		 * @param array  $item Item options.
+		 */
+		protected function elementor_field( $name, $uid, $item ) {
+			$templates = acfw_elementor_templates();
+			$current   = absint( $item['elementor_id'] ?? 0 );
+			$field_id  = $uid . '-elementor';
+			?>
+			<div class="acfw_elementor_wrapper">
+				<?php if ( ! acfw_elementor_active() ) : ?>
+					<p class="acfw-hint"><?php esc_html_e( 'Elementor is not active, so this page shows what it would without custom content.', 'my-account-dashboard-builder' ); ?></p>
+				<?php else : ?>
+					<label for="<?php echo esc_attr( $field_id ); ?>"><?php esc_html_e( 'Elementor template', 'my-account-dashboard-builder' ); ?></label>
+					<select id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( $name ); ?>[elementor_id]">
+						<option value="0"><?php esc_html_e( 'Choose a template', 'my-account-dashboard-builder' ); ?></option>
+						<?php foreach ( $templates as $template_id => $template_title ) : ?>
+							<option value="<?php echo esc_attr( $template_id ); ?>" <?php selected( $current, $template_id ); ?>><?php echo esc_html( $template_title ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<p class="acfw-hint">
+						<?php esc_html_e( 'A saved Elementor page, section or container template. Smart tags in its text work too.', 'my-account-dashboard-builder' ); ?>
+						<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=elementor_library' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Manage templates', 'my-account-dashboard-builder' ); ?></a>
+						<?php if ( $current && isset( $templates[ $current ] ) ) : ?>
+							· <a href="<?php echo esc_url( admin_url( 'post.php?post=' . $current . '&action=elementor' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Edit this template', 'my-account-dashboard-builder' ); ?></a>
+						<?php endif; ?>
+					</p>
+				<?php endif; ?>
+				<input type="hidden" name="<?php echo esc_attr( $name ); ?>[elementor_id]" value="<?php echo esc_attr( $current ); ?>"<?php disabled( acfw_elementor_active() ); ?> />
+			</div>
+			<?php
+		}
+
+		/**
 		 * The address an item points to, shown in the inspector.
 		 *
 		 * @param string $key  Item key.
@@ -1137,10 +1179,12 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 
 				<?php if ( 'endpoint' === $type ) : ?>
 					<?php
-					$ukey        = str_replace( '-', '_', $key );
-					$eid         = 'acfw_content_' . $ukey;
-					$editor_type = ( isset( $item['editor_type'] ) && 'block' === $item['editor_type'] ) ? 'block' : 'classic';
-					$is_block    = 'block' === $editor_type;
+					$ukey         = str_replace( '-', '_', $key );
+					$eid          = 'acfw_content_' . $ukey;
+					$editor_type  = acfw_item_editor_type( $item );
+					$is_block     = 'block' === $editor_type;
+					$is_elementor = 'elementor' === $editor_type;
+					$elementor_on = acfw_elementor_active();
 					?>
 					<?php // ---- Content ---- ?>
 					<section class="acfw-section" id="<?php echo esc_attr( $uid . '-content' ); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr( $uid . '-tab-content' ); ?>" data-section="content">
@@ -1156,11 +1200,17 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 									<input type="radio" class="acfw_editor_type_radio" name="<?php echo esc_attr( $name ); ?>[editor_type]" value="block" data-endpoint="<?php echo esc_attr( $ukey ); ?>" <?php checked( $editor_type, 'block' ); ?> />
 									<?php echo wp_kses( acfw_ui_icon( 'block' ), acfw_svg_kses() ); ?><span class="acfw-radio-text"><?php esc_html_e( 'Block', 'my-account-dashboard-builder' ); ?></span>
 								</label>
+								<?php if ( $elementor_on || $is_elementor ) : ?>
+								<label class="acfw-radio-box acfw_choose_icon_type_inner_wrapper <?php echo $is_elementor ? 'is-active active' : ''; ?>">
+									<input type="radio" class="acfw_editor_type_radio" name="<?php echo esc_attr( $name ); ?>[editor_type]" value="elementor" data-endpoint="<?php echo esc_attr( $ukey ); ?>" <?php checked( $editor_type, 'elementor' ); ?> />
+									<?php echo wp_kses( acfw_ui_icon( 'builder' ), acfw_svg_kses() ); ?><span class="acfw-radio-text"><?php esc_html_e( 'Elementor', 'my-account-dashboard-builder' ); ?></span>
+								</label>
+								<?php endif; ?>
 							</div>
 						</div>
 						<div class="acfw-field acfw-field-wide">
 							<span class="acfw-field-label"><?php esc_html_e( 'Custom content', 'my-account-dashboard-builder' ); ?></span>
-							<div class="acfw-content-wrap">
+							<div class="acfw-content-wrap<?php echo $is_elementor ? ' is-elementor' : ''; ?>" data-endpoint="<?php echo esc_attr( $ukey ); ?>">
 								<div class="acfw_classic_editor_wrapper <?php echo $is_block ? 'acfw_hidden' : ''; ?>" data-endpoint="<?php echo esc_attr( $ukey ); ?>">
 									<?php
 									wp_editor(
@@ -1180,6 +1230,9 @@ if ( ! class_exists( 'ACFW_Tab_Items' ) ) {
 									<textarea id="acfw_block_content_<?php echo esc_attr( $ukey ); ?>" name="<?php echo esc_attr( $name ); ?>[content]" class="acfw_block_editor_input" style="display:none;" <?php disabled( $is_block, false ); ?>><?php echo esc_textarea( $item['content'] ?? '' ); ?></textarea>
 									<div class="acfw_block_editor" data-endpoint="<?php echo esc_attr( $ukey ); ?>" data-textarea="acfw_block_content_<?php echo esc_attr( $ukey ); ?>" data-autoinit="<?php echo $is_block ? '1' : '0'; ?>"></div>
 								</div>
+								<?php if ( $elementor_on || $is_elementor ) : ?>
+									<?php $this->elementor_field( $name, $uid, $item ); ?>
+								<?php endif; ?>
 							</div>
 							<p class="acfw-hint"><?php esc_html_e( 'Shortcodes and smart tags work here. Smart tags such as {first_name} insert customer details as plain text only.', 'my-account-dashboard-builder' ); ?></p>
 						</div>

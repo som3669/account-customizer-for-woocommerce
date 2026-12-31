@@ -2161,7 +2161,7 @@ function acfw_default_endpoint_options( $key = '' ) {
 		'icon_source'      => 'choose',
 		'active'           => true,
 		'content'          => '',
-		'editor_type'      => 'classic', // classic | block.
+		'editor_type'      => 'classic', // classic | block | elementor.
 		// Custom endpoints have no WooCommerce body; default to replace so the
 		// dashboard never appears underneath. Built-in pages still use before.
 		'content_position' => 'override', // before | after | override.
@@ -2173,6 +2173,98 @@ function acfw_default_endpoint_options( $key = '' ) {
 		'banner_position'  => 'top',    // top | bottom.
 		'badge'            => '',       // Custom pill text; replaces the item count.
 	) + acfw_default_rule_options();
+}
+
+/**
+ * The editor an item's content was written in.
+ *
+ * @param array $item Item options.
+ * @return string classic | block | elementor.
+ */
+function acfw_item_editor_type( $item ) {
+	$type = isset( $item['editor_type'] ) ? (string) $item['editor_type'] : 'classic';
+	return in_array( $type, array( 'classic', 'block', 'elementor' ), true ) ? $type : 'classic';
+}
+
+/**
+ * Whether an item has custom content to show on its page.
+ *
+ * An Elementor template counts only while Elementor is active; the page then
+ * shows what it would without custom content.
+ *
+ * @param array $item Item options.
+ * @return bool
+ */
+function acfw_item_has_content( $item ) {
+	if ( 'elementor' === acfw_item_editor_type( $item ) ) {
+		return ! empty( $item['elementor_id'] ) && acfw_elementor_active();
+	}
+	return ! empty( $item['content'] );
+}
+
+/**
+ * Is Elementor loaded?
+ *
+ * @return bool
+ */
+function acfw_elementor_active() {
+	return did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' );
+}
+
+/**
+ * Saved Elementor templates an account page can show.
+ *
+ * @return array Template ID => title.
+ */
+function acfw_elementor_templates() {
+	if ( ! acfw_elementor_active() ) {
+		return array();
+	}
+
+	/**
+	 * Filters the Elementor template types offered for account pages.
+	 *
+	 * @param string[] $types Template types ( Elementor's _elementor_template_type ).
+	 */
+	$types = apply_filters( 'acfw_elementor_template_types', array( 'page', 'section', 'container' ) );
+	$posts = get_posts(
+		array(
+			'post_type'     => 'elementor_library',
+			'post_status'   => 'publish',
+			'numberposts'   => 100,
+			'orderby'       => 'title',
+			'order'         => 'ASC',
+			'no_found_rows' => true,
+			'meta_query'    => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- admin screen only, Elementor's own template type key.
+				array(
+					'key'     => '_elementor_template_type',
+					'value'   => (array) $types,
+					'compare' => 'IN',
+				),
+			),
+		)
+	);
+
+	$list = array();
+	foreach ( $posts as $post ) {
+		/* translators: %d: template ID. */
+		$list[ (int) $post->ID ] = '' !== $post->post_title ? $post->post_title : sprintf( __( 'Template #%d', 'my-account-dashboard-builder' ), $post->ID );
+	}
+	return $list;
+}
+
+/**
+ * A published Elementor template, rendered with its CSS inline.
+ *
+ * @param int $template_id Template post ID.
+ * @return string Empty when Elementor is off or the template is not a published one.
+ */
+function acfw_elementor_content( $template_id ) {
+	$id = absint( $template_id );
+	if ( ! $id || ! acfw_elementor_active() || 'elementor_library' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+		return '';
+	}
+	return (string) \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $id, true );
 }
 
 /**
@@ -2465,6 +2557,7 @@ function acfw_ui_icon( $name ) {
 		// Sheet of paper with lines: the classic editor.
 		'classic'  => '<path d="M5 2.8h6.4L16 7.2v10a1.6 1.6 0 0 1-1.6 1.6H5A1.6 1.6 0 0 1 3.4 17V4.4A1.6 1.6 0 0 1 5 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.2 3v4.4H16M6.4 11h7M6.4 14h4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
 		// Cube: the block editor.
+		'builder'  => '<circle cx="10" cy="10" r="7.4" stroke="currentColor" stroke-width="1.6"/><path d="M7.6 6.8v6.4M10.6 6.8h2.2M10.6 10h2.2M10.6 13.2h2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
 		'block'    => '<path d="m10 2.6 6.4 3.6v7.6L10 17.4 3.6 13.8V6.2L10 2.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3.8 6.3 6.2 3.5 6.2-3.5M10 17.2V9.8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
 		// Solid dot, used to colour the notice-style options.
 		'dot'      => '<circle cx="10" cy="10" r="5" fill="currentColor"/>',

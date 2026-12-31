@@ -1208,7 +1208,7 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 				add_action( 'woocommerce_account_' . $key . '_endpoint', '__return_null' );
 			}
 
-			if ( empty( $item['content'] ) ) {
+			if ( ! acfw_item_has_content( $item ) ) {
 				return;
 			}
 
@@ -1236,14 +1236,17 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 		 */
 		public function render_endpoint_content() {
 			$item = $this->current_item();
-			if ( empty( $item['content'] ) ) {
+			if ( ! acfw_item_has_content( $item ) ) {
 				return;
 			}
 
-			$user    = wp_get_current_user();
-			$content = acfw_apply_smart_tags( $item['content'], $user );
+			$user   = wp_get_current_user();
+			$editor = acfw_item_editor_type( $item );
 
-			if ( 'block' === ( $item['editor_type'] ?? 'classic' ) ) {
+			if ( 'elementor' === $editor ) {
+				$content = acfw_apply_smart_tags( acfw_elementor_content( $item['elementor_id'] ), $user );
+			} elseif ( 'block' === $editor ) {
+				$content = acfw_apply_smart_tags( $item['content'], $user );
 				// Serialized Gutenberg block markup → rendered HTML.
 				$content = do_blocks( $content );
 				global $wp_embed;
@@ -1255,7 +1258,7 @@ if ( ! class_exists( 'ACFW_Frontend' ) ) {
 				}
 				$content = do_shortcode( $content );
 			} else {
-				$content = do_shortcode( wpautop( $content ) );
+				$content = do_shortcode( wpautop( acfw_apply_smart_tags( $item['content'], $user ) ) );
 			}
 
 			$content = apply_filters( 'acfw_endpoint_content', $content, $item, $user );

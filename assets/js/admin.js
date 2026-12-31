@@ -355,7 +355,7 @@
 				return;
 			}
 			// Nothing to do while the wrapper is still hidden.
-			if ( $( el ).closest( '.acfw_classic_editor_wrapper' ).hasClass( 'acfw_hidden' ) ) {
+			if ( $( el ).closest( '.acfw_classic_editor_wrapper' ).hasClass( 'acfw_hidden' ) || $( el ).closest( '.acfw-content-wrap' ).hasClass( 'is-elementor' ) ) {
 				return;
 			}
 
@@ -396,6 +396,27 @@
 		}
 
 		window.acfwRepaintClassic = repaintClassicEditor;
+
+		/* Elementor as an endpoint's editor hides both content editors. These
+		 * listen in the capture phase, before the block editor script shows the
+		 * Classic editor and asks for its repaint. That script ticks the radio
+		 * itself on a chip click, so no change event follows one. */
+		function syncElementorEditor( radio ) {
+			$( '.acfw-content-wrap[data-endpoint="' + radio.getAttribute( 'data-endpoint' ) + '"]' ).toggleClass( 'is-elementor', 'elementor' === radio.value );
+		}
+		document.addEventListener( 'change', function ( e ) {
+			var radio = e.target;
+			if ( radio && radio.classList && radio.classList.contains( 'acfw_editor_type_radio' ) && radio.checked ) {
+				syncElementorEditor( radio );
+			}
+		}, true );
+		document.addEventListener( 'click', function ( e ) {
+			var chip  = e.target && e.target.closest ? e.target.closest( '.acfw_choose_icon_type_inner_wrapper' ) : null;
+			var radio = chip && chip.querySelector( '.acfw_editor_type_radio' );
+			if ( radio ) {
+				syncElementorEditor( radio );
+			}
+		}, true );
 
 		/* ---- Select a row → show its detail form ---- */
 		function byKey( selector, key ) {

@@ -1942,6 +1942,23 @@ body:has(.acfw-studio.is-dirty) .acfw-toast-wrap {
 	width: 100%;
 }
 
+.acfw-content-wrap.is-elementor > .acfw_classic_editor_wrapper,
+.acfw-content-wrap.is-elementor > .acfw_block_editor_wrapper,
+.acfw-content-wrap:not(.is-elementor) > .acfw_elementor_wrapper {
+	display: none !important;
+}
+
+.acfw_elementor_wrapper label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.acfw_elementor_wrapper select {
+	width: 100%;
+	max-width: 420px;
+}
+
 .acfw-content-wrap .wp-editor-wrap,
 .acfw-content-wrap .wp-editor-container {
 	width: 100%;
