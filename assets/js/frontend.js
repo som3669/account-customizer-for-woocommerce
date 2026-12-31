@@ -307,9 +307,6 @@
 		/* ---- Mobile nav drawer ---- */
 		var $nav = $( '.woocommerce-MyAccount-navigation.acfw-menu' );
 		function closeDrawer() {
-			if ( $nav.hasClass( 'is-open' ) && $nav[ 0 ].contains( document.activeElement ) ) {
-				$( '.acfw-nav-toggle' ).trigger( 'focus' );
-			}
 			$nav.removeClass( 'is-open' );
 			$( 'body' ).removeClass( 'acfw-nav-open' );
 			$( '.acfw-nav-toggle' ).attr( 'aria-expanded', 'false' );

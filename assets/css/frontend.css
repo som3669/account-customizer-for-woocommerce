@@ -208,7 +208,7 @@
   transition: color 0.18s ease;
 }
 
-.acfw-menu .acfw-icon.dashicons {
+.acfw-menu .acfw-icon.dashicons:not(.dashicons-menu-alt) {
   vertical-align: text-bottom;
 }
 
@@ -536,13 +536,10 @@
     box-shadow: 2px 0 24px rgba(16, 24, 40, 0.18);
     overflow-y: auto;
     transform: translateX(-100%);
-    visibility: hidden;
-    transition: transform 0.28s ease, visibility 0s linear 0.28s;
+    transition: transform 0.28s ease;
   }
   .woocommerce-MyAccount-navigation.acfw-menu.is-open {
     transform: translateX(0);
-    visibility: visible;
-    transition: transform 0.28s ease;
   }
   .acfw-menu.is-open .acfw-nav-backdrop {
     display: block;
